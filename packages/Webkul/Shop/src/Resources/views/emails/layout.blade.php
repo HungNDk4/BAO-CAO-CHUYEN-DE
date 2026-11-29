@@ -26,22 +26,31 @@
         <div style="max-width: 640px; margin-left: auto; margin-right: auto;">
             <div style="padding: 30px;">
                 <!-- Email Header -->
-                <div style="margin-bottom: 65px;">
-                    <a href="{{ route('shop.home.index') }}">
-                        @if ($logo = core()->getCurrentChannel()->logo_url)
+                <div style="margin-bottom: 48px;">
+                    @php
+                        $logo = core()->getCurrentChannel()->logo_url;
+                        $localLogoPath = Storage::disk('public')->exists('channel/1/logo.png')
+                            ? Storage::disk('public')->path('channel/1/logo.png')
+                            : null;
+                        $isLocalHost = $logo && (str_contains($logo, 'localhost') || str_contains($logo, '127.0.0.1') || str_contains($logo, 'bagisto-store.com'));
+                    @endphp
+                    <a href="{{ route('shop.home.index') }}" style="text-decoration: none;">
+                        @if (isset($message) && $localLogoPath && file_exists($localLogoPath))
+                            <img
+                                src="{{ $message->embed($localLogoPath) }}"
+                                alt="{{ core()->getCurrentChannel()->logo_alt ?: config('app.name') }}"
+                                style="max-height: 44px; width: auto;"
+                            />
+                        @elseif ($logo && ! $isLocalHost)
                             <img
                                 src="{{ $logo }}"
                                 alt="{{ core()->getCurrentChannel()->logo_alt ?: config('app.name') }}"
-                                style="height: 40px; width: 110px;"
+                                style="max-height: 44px; width: auto;"
                             />
                         @else
-                            <img
-                                src="{{ bagisto_asset('images/logo.svg', 'shop') }}"
-                                alt="{{ config('app.name') }}"
-                                width="131"
-                                height="29"
-                                style="width: 156px;height: 40px;"
-                            />
+                            <span style="font-family: Georgia, 'Times New Roman', serif; font-size: 26px; font-weight: 700; letter-spacing: 2px; color: #A6864C;">
+                                MAISON P&amp;H
+                            </span>
                         @endif
                     </a>
                 </div>

@@ -1,4 +1,4 @@
-@component('shop::emails.layout')
+﻿@component('shop::emails.layout', ['message' => $message ?? null])
     <!-- Header Section -->
     <div style="margin-bottom: 40px;">
         <h1 style="font-size: 28px; font-weight: 700; color: #121A26; margin: 0 0 20px 0;">
@@ -6,7 +6,7 @@
         </h1>
         
         <p style="font-size: 16px; color: #5E5E5E; line-height: 26px; margin: 0 0 16px 0;">
-            @lang('shop::app.rma.mail.customer-rma-create.hello', ['name' => $rma->order->customer->name]), 👋
+            @lang('shop::app.rma.mail.customer-rma-create.hello', ['name' => $rma->order->customer->name]), ðŸ‘‹
         </p>
 
         <p style="font-size: 16px; color: #5E5E5E; line-height: 26px; margin: 0;">

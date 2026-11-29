@@ -4723,7 +4723,7 @@ return [
                     'instructions' => 'Hướng dẫn',
                     'logo' => 'Logo',
                     'logo-information' => 'Kích thước khuyến nghị: 55 × 45 pixels.',
-                    'mailing-address' => 'Gửi séc thanh toán đến',
+                    'mailing-address' => 'Thông tin tài khoản nhận thanh toán',
                     'merchant-description' => 'Mô tả người bán',
                     'merchant-id' => 'Mã định danh người bán (Merchant ID)',
                     'merchant-key' => 'Khóa người bán (Merchant Key)',

@@ -1,11 +1,11 @@
-@component('shop::emails.layout')
+﻿@component('shop::emails.layout', ['message' => $message ?? null])
     <div style="margin-bottom: 34px;">
         <span style="font-size: 22px;font-weight: 600;color: #121A26">
             @lang('shop::app.emails.orders.created.title')
         </span> <br>
 
         <p style="font-size: 16px;color: #5E5E5E;line-height: 24px;">
-            @lang('shop::app.emails.dear', ['customer_name' => $order->customer_full_name]),👋
+            @lang('shop::app.emails.dear', ['customer_name' => $order->customer_full_name]),ðŸ‘‹
         </p>
 
         <p style="font-size: 16px;color: #5E5E5E;line-height: 24px;">

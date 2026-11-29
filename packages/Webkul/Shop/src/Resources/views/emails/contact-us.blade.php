@@ -1,4 +1,4 @@
-@component('shop::emails.layout')
+﻿@component('shop::emails.layout', ['message' => $message ?? null])
     <div style="margin-bottom: 34px;">
         <p style="font-size: 16px;color: #384860;line-height: 24px;">
             {{ $contactUs['message'] }}
