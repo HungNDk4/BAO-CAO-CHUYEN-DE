@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 use Webkul\Sales\Models\Order;
 use Webkul\Sales\Repositories\InvoiceRepository;
 use Webkul\Sales\Repositories\OrderTransactionRepository;
@@ -58,7 +60,7 @@ class SepayPaymentService
             'currency' => 'VND',
             'order_amount' => $amount,
             'operation' => 'PURCHASE',
-            'order_description' => 'Thanh toan don hang '.$order->increment_id,
+            'order_description' => $this->gatewayDescription($order),
             'payment_method' => 'BANK_TRANSFER',
             'order_invoice_number' => $invoiceNumber,
             'customer_id' => $order->customer_id ? (string) $order->customer_id : '',
@@ -72,6 +74,57 @@ class SepayPaymentService
         $fields['signature'] = $this->signGatewayFields($fields, $secretKey);
 
         return $fields;
+    }
+
+    /**
+     * Bind a checkout to this installation and order even when demo databases reuse IDs.
+     */
+    private function gatewayDescription(Order $order): string
+    {
+        $reference = substr(hash_hmac('sha256', $order->id.'|'.$order->created_at, config('app.key')), 0, 16);
+
+        return 'Thanh toan don hang '.$order->increment_id.' - '.$reference;
+    }
+
+    /**
+     * Reconcile local sandbox orders when the gateway cannot reach the local IPN URL.
+     */
+    public function reconcileSandboxOrder(Order $order): void
+    {
+        if (! app()->environment('local') || config('perfume_payment.sepay.gateway.environment') !== 'sandbox' || ! $order->canInvoice()) {
+            return;
+        }
+
+        $invoice = 'DH'.$order->increment_id;
+        try {
+            $response = Http::withBasicAuth(
+                config('perfume_payment.sepay.gateway.merchant_id'),
+                config('perfume_payment.sepay.gateway.secret_key')
+            )->acceptJson()->withoutRedirecting()->timeout(5)->get('https://pgapi-sandbox.sepay.vn/v1/order', [
+                'q' => $invoice,
+                'order_status' => 'CAPTURED',
+            ]);
+        } catch (ConnectionException) {
+            return;
+        }
+
+        if (! $response->successful()) {
+            return;
+        }
+
+        foreach ($response->json('data') ?? [] as $record) {
+            if (($record['order_invoice_number'] ?? '') === $invoice
+                && ($record['order_status'] ?? '') === 'CAPTURED'
+                && ($record['order_currency'] ?? '') === 'VND'
+                && ($record['order_description'] ?? '') === $this->gatewayDescription($order)
+                && ! empty($record['order_id'])
+                && (float) ($record['order_amount'] ?? 0) === (float) $order->grand_total
+            ) {
+                $this->confirmOrderPayment($order->increment_id, (float) $record['order_amount'], $record['order_id'], 'sepay_sandbox_api', $record);
+
+                return;
+            }
+        }
     }
 
     /**

@@ -34,7 +34,11 @@
 				@endif
 			</p>
 
-			<p class="font-medium md:text-2xl">
+			@if ($order->payment?->method === 'moneytransfer')
+                <p role="status">{{ $order->transactions->contains(fn ($transaction) => $transaction->status === 'paid' && $transaction->payment_method === 'moneytransfer' && $transaction->invoice_id) ? trans('perfume.vietqr.paid_badge') : trans('perfume.vietqr.waiting_status') }}</p>
+            @endif
+
+            <p class="font-medium md:text-2xl">
 				@lang('shop::app.checkout.success.thanks')
 			</p>
 

@@ -28,8 +28,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Giờ xanh · Maison P&amp;H</title>
-    <meta name="title" content="{{ $channel->home_seo['meta_title'] ?? 'Giờ xanh · Maison P&H' }}">
+    <title>{{ trans('landing.title') }} · Maison P&amp;H</title>
+    <meta name="title" content="{{ $channel->home_seo['meta_title'] ?? trans('landing.title').' · Maison P&H' }}">
     <meta name="description" content="{{ $channel->home_seo['meta_description'] ?? '' }}">
     <link rel="icon" sizes="16x16" href="{{ $channel->favicon_url ?? bagisto_asset('images/favicon.ico') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,7 +37,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/ocean/ocean-story.css') }}?v=6">
     <script defer src="{{ asset('themes/shop/default/maison/ocean/ocean-story.js') }}?v=4"></script>
-    <script defer src="{{ asset('themes/shop/default/maison/ocean/ocean-audio.js') }}"></script>
+    <script defer src="{{ asset('themes/shop/default/maison/ocean/ocean-audio.js') }}?v=2"></script>
 </head>
 <body>
     <div class="backdrop" aria-hidden="true">
@@ -62,70 +62,75 @@
 
     <audio id="surface-sound" src="{{ route('shop.maison.media', 'ocean/preview-media/surface.m4a') }}" loop preload="none"></audio>
     <audio id="water-sound" src="{{ route('shop.maison.media', 'ocean/preview-media/underwater.m4a') }}" loop preload="none"></audio>
-    <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Âm thanh">Bật âm thanh</button>
+    <button class="sound-toggle" type="button" aria-pressed="false" data-on="{{ trans('landing.sound_on') }}" data-off="{{ trans('landing.sound_off') }}">{{ trans('landing.sound_on') }}</button>
 
     <header>
         <a class="brand" href="#surface">Maison P&amp;H</a>
-        <a href="{{ route('shop.cabinet.index') }}">Ghé shop khám phá ↗</a>
+        <nav>
+            <a href="{{ request()->fullUrlWithQuery(['locale' => 'vi']) }}" lang="vi" hreflang="vi">VI</a> /
+            <a href="{{ request()->fullUrlWithQuery(['locale' => 'en']) }}" lang="en" hreflang="en">EN</a>
+        </nav>
+        <a href="{{ route('shop.cabinet.index') }}">{{ trans('landing.explore') }} ↗</a>
     </header>
 
     <main>
         <section id="surface" aria-labelledby="title">
             <div class="copy">
-                <h1 id="title">Giờ <i>xanh.</i></h1>
-                <p>Giữa lòng biển đêm,<br>một mùi hương đang ngủ.</p>
+                <h1 id="title">{{ trans('landing.hour') }} <i>{{ trans('landing.blue') }}</i></h1>
+                <p>{{ trans('landing.intro') }}<br>{{ trans('landing.intro_end') }}</p>
             </div>
             <div class="plane target-plane">
-                <button id="gem" aria-label="Chạm vào ngọc để khám phá Acqua di Giò Profondo">
-                    <span>Chạm vào ngọc</span>
+                <button id="gem" aria-label="{{ trans('landing.gem_label') }}">
+                    <span>{{ trans('landing.gem') }}</span>
                 </button>
             </div>
             <p class="status" role="status"></p>
-            <a href="#profondo" class="down">↓ &nbsp; Lặn xuống</a>
+            <a href="#profondo" class="down">↓ &nbsp; {{ trans('landing.dive') }}</a>
         </section>
 
         <div class="crossing" aria-hidden="true"></div>
 
         <section class="chapter" id="profondo">
             <div>
-                <p class="place">Ngay dưới mặt nước</p>
+                <p class="place">{{ trans('landing.surface') }}</p>
                 <h2>Acqua di Giò<br><i>Profondo</i></h2>
-                <p>Nhìn lên, mặt biển như một tấm bạc đang thở. Bọt sóng vừa tan trên cổ tay, hơi muối vẫn còn ở đó.</p>
+                <p>{{ trans('landing.surface_story') }}</p>
                 <a class="product" href="{{ $productUrls['PERFUME-0104'] ?? route('shop.cabinet.index') }}">
                     <img src="{{ asset('themes/shop/default/maison/ocean/acqua-di-gio-profondo.png') }}" alt="">
-                    Khám phá Profondo ↗
+                    {{ trans('landing.discover') }} Profondo ↗
                 </a>
             </div>
         </section>
 
         <section class="chapter" id="bleu">
             <div>
-                <p class="place">Trong khe đá</p>
+                <p class="place">{{ trans('landing.rift') }}</p>
                 <h2>Bleu de <i>Chanel</i></h2>
-                <p>Vệt trăng thu lại bằng bề ngang một ngón tay. Giữa hai vách đá, tiếng sóng xa dần. Một thoáng hương gỗ đi cùng ta qua khoảng tối.</p>
+                <p>{{ trans('landing.rift_story') }}</p>
                 <a class="product" href="{{ $productUrls['PERFUME-0102'] ?? route('shop.cabinet.index') }}">
                     <img src="{{ asset('themes/shop/default/maison/ocean/bleu-de-chanel-parfum.png') }}" alt="">
-                    Khám phá Bleu de Chanel ↗
+                    {{ trans('landing.discover') }} Bleu de Chanel ↗
                 </a>
             </div>
         </section>
 
         <section class="chapter" id="santal">
             <div>
-                <p class="place">Dưới đáy biển</p>
+                <p class="place">{{ trans('landing.floor') }}</p>
                 <h2>Santal <i>33</i></h2>
-                <p>Một mẩu gỗ nằm yên dưới cát. Nước đã mài nhẵn từng góc cạnh, nhưng trong vân gỗ còn chút ấm của khu rừng cũ.</p>
+                <p>{{ trans('landing.floor_story') }}</p>
                 <a class="product" href="{{ $productUrls['PERFUME-0153'] ?? route('shop.cabinet.index') }}">
                     <img src="{{ asset('themes/shop/default/maison/ocean/le-labo-santal-33.png') }}" alt="">
-                    Khám phá Santal 33 ↗
+                    {{ trans('landing.discover') }} Santal 33 ↗
                 </a>
             </div>
         </section>
     </main>
 
     <footer>
+        <a href="{{ route('shop.order_tracking.index') }}">{{ trans('perfume.tracking.title') }}</a>
         <span>Maison P&amp;H</span>
-        <a href="{{ route('shop.cabinet.index') }}">Ghé shop khám phá ↗</a>
+        <a href="{{ route('shop.cabinet.index') }}">{{ trans('landing.explore') }} ↗</a>
     </footer>
 </body>
 </html>

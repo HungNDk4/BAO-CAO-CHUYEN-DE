@@ -52,9 +52,7 @@ class SepayWebhookController extends Controller
      */
     public function checkout(string $incrementId, SepayPaymentService $sepayPaymentService): View|RedirectResponse
     {
-        $order = Order::query()
-            ->where('increment_id', $incrementId)
-            ->firstOrFail();
+        $order = $this->checkoutOrder($incrementId);
 
         if (! $order->canInvoice()) {
             session()->flash('order_id', $order->id);
@@ -82,34 +80,15 @@ class SepayWebhookController extends Controller
     /**
      * Handle return URLs (success, error, cancel) from SePay Payment Gateway.
      */
-    public function gatewayReturn(Request $request, string $status, SepayPaymentService $sepayPaymentService): RedirectResponse
+    public function gatewayReturn(Request $request, string $status, SepayPaymentService $payments): RedirectResponse
     {
         $incrementId = trim((string) $request->query('order', ''));
 
-        if ($incrementId !== '') {
-            $order = Order::query()->where('increment_id', $incrementId)->first();
-
-            if ($order) {
-                if (
-                    $status === 'success'
-                    && $order->canInvoice()
-                    && app()->environment('local')
-                    && config('perfume_payment.sepay.gateway.environment') === 'sandbox'
-                ) {
-                    $sepayPaymentService->simulateDemoPayment($order->increment_id);
-                } elseif (
-                    $status === 'cancel'
-                    && $order->canInvoice()
-                    && $order->canCancel()
-                ) {
-                    app(OrderRepository::class)->cancel($order->id);
-                }
-
-                session()->flash('order_id', $order->id);
-            }
-        }
+        $order = $this->checkoutOrder($incrementId);
+        session()->flash('order_id', $order->id);
 
         if ($status === 'success') {
+            $payments->reconcileSandboxOrder($order);
             session()->flash('success', __('perfume.vietqr.gateway_return_success'));
         } elseif ($status === 'error') {
             session()->flash('error', __('perfume.vietqr.gateway_return_error'));
@@ -125,15 +104,8 @@ class SepayWebhookController extends Controller
      */
     public function status(string $incrementId): JsonResponse
     {
-        $order = Order::query()
-            ->where('increment_id', $incrementId)
-            ->first(['id', 'increment_id', 'status']);
-
-        if (! $order) {
-            return response()->json(['paid' => false], 404);
-        }
-
-        $paid = ! $order->canInvoice();
+        $order = $this->checkoutOrder($incrementId);
+        $paid = $order->transactions->contains(fn ($transaction) => $transaction->status === 'paid' && $transaction->invoice_id && $transaction->payment_method === 'moneytransfer');
 
         if ($paid) {
             session()->flash('order_id', $order->id);
@@ -161,7 +133,8 @@ class SepayWebhookController extends Controller
             'increment_id' => ['required', 'string', 'max:64'],
         ]);
 
-        $result = $sepayPaymentService->simulateDemoPayment($validated['increment_id']);
+        $order = $this->checkoutOrder($validated['increment_id']);
+        $result = $sepayPaymentService->simulateDemoPayment($order->increment_id);
 
         if (isset($result['order_id'])) {
             session()->flash('order_id', $result['order_id']);
@@ -176,5 +149,24 @@ class SepayWebhookController extends Controller
         }
 
         return redirect()->route('shop.checkout.onepage.success');
+    }
+
+    /**
+     * Resolve a transfer order belonging to this checkout session or customer.
+     */
+    private function checkoutOrder(string $incrementId): Order
+    {
+        $order = app(OrderRepository::class)->findOneByField('increment_id', $incrementId);
+
+        abort_unless($order && $order->payment?->method === 'moneytransfer', 404);
+
+        $owner = auth()->guard('customer')->id();
+        abort_unless(
+            session()->get('sepay_orders.'.$order->id) === true
+            || ($owner && (int) $order->customer_id === (int) $owner),
+            404
+        );
+
+        return $order;
     }
 }

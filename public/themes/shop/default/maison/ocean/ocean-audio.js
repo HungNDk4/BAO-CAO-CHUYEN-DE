@@ -49,7 +49,7 @@ async function startAmbience() {
 
 function setSound(enabled) {
     soundOn = enabled;
-    soundButton.textContent = enabled ? 'Tắt âm thanh' : 'Bật âm thanh';
+    soundButton.textContent = enabled ? soundButton.dataset.off : soundButton.dataset.on;
     soundButton.setAttribute('aria-pressed', String(enabled));
     if (enabled && !document.hidden) startAmbience();
     else silence();
