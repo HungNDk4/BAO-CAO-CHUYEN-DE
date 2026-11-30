@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use Illuminate\Pagination\Paginator;
+use Webkul\Attribute\Repositories\AttributeOptionRepository;
 use Webkul\CartRule\Repositories\CartRuleRepository;
 use Webkul\Product\Repositories\ProductRepository;
 
@@ -41,7 +42,8 @@ class MaisonCatalogService
      */
     public function __construct(
         protected ProductRepository $productRepository,
-        protected CartRuleRepository $cartRuleRepository
+        protected CartRuleRepository $cartRuleRepository,
+        protected AttributeOptionRepository $attributeOptionRepository
     ) {}
 
     /**
@@ -250,6 +252,85 @@ class MaisonCatalogService
             }
         }
 
-        return ['key' => 'niche', 'label' => 'Tuyển chọn'];
+        return [
+            'key' => 'niche',
+            'label' => 'Tuyển chọn',
+        ];
+    }
+
+    /**
+     * Resolve EAV fragrance attributes and inferred brand for a product.
+     */
+    public function getProductAttributes(object $product): array
+    {
+        return [
+            'brand' => $this->inferBrand((string) $product->name),
+            'capacity' => $this->resolveOptionLabel($product->capacity ?? null),
+            'concentration' => $this->resolveOptionLabel($product->concentration ?? null),
+            'fragranceFamily' => $this->resolveOptionLabel($product->fragrance_family ?? null),
+        ];
+    }
+
+    /**
+     * Resolve an EAV attribute option label by option ID.
+     */
+    protected function resolveOptionLabel(mixed $optionId): string
+    {
+        if (! $optionId) {
+            return '';
+        }
+
+        $option = $this->attributeOptionRepository->find((int) $optionId);
+
+        if (! $option) {
+            return '';
+        }
+
+        return trim((string) ($option->label ?: $option->admin_name));
+    }
+
+    /**
+     * Infer perfume house brand from product title.
+     */
+    protected function inferBrand(string $name): string
+    {
+        $brands = [
+            'Giorgio Armani' => 'GIORGIO ARMANI',
+            'Acqua Di Gio' => 'GIORGIO ARMANI',
+            'Jean Paul Gaultier' => 'JEAN PAUL GAULTIER',
+            'Maison Francis Kurkdjian' => 'MAISON FRANCIS KURKDJIAN',
+            'Baccarat Rouge' => 'MAISON FRANCIS KURKDJIAN',
+            'Maison Margiela' => 'MAISON MARGIELA',
+            'Dolce & Gabbana' => 'DOLCE & GABBANA',
+            'Narciso Rodriguez' => 'NARCISO RODRIGUEZ',
+            'Narciso' => 'NARCISO RODRIGUEZ',
+            'Tom Ford' => 'TOM FORD',
+            'Le Labo' => 'LE LABO',
+            'Jo Malone' => 'JO MALONE',
+            'Chanel' => 'CHANEL',
+            'Dior' => 'CHRISTIAN DIOR',
+            'Creed' => 'CREED',
+            'Versace' => 'VERSACE',
+            'YSL' => 'YVES SAINT LAURENT',
+            'Bvlgari' => 'BVLGARI',
+            'Montblanc' => 'MONTBLANC',
+            'Prada' => 'PRADA',
+            'Armaf' => 'ARMAF',
+            'Byredo' => 'BYREDO',
+            'Kilian' => 'KILIAN PARIS',
+            'Lancome' => 'LANCÔME',
+            'Lancôme' => 'LANCÔME',
+            'Gucci' => 'GUCCI',
+            'Hermes' => 'HERMÈS',
+            'Hermès' => 'HERMÈS',
+        ];
+
+        foreach ($brands as $needle => $label) {
+            if (stripos($name, $needle) !== false) {
+                return $label;
+            }
+        }
+
+        return 'MAISON P&H';
     }
 }

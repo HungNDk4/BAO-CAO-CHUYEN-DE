@@ -9,6 +9,7 @@
     $catalog = $maisonCatalogService->getCabinetCatalog();
     $bagistoProducts = $catalog['bySku'];
     $decantProduct = $maisonCatalogService->getDecantForSku((string) $product->sku, $bagistoProducts);
+    $eavAttributes = $maisonCatalogService->getProductAttributes($product);
 
     $currentProductData = [
         'id'               => $product->id,
@@ -20,6 +21,10 @@
         'description'      => trim(strip_tags((string) $product->description)),
         'inStock'          => $bagistoProducts[$product->sku]['inStock'] ?? $product->isSaleable(),
         'decantProduct'    => $decantProduct,
+        'brand'            => $eavAttributes['brand'],
+        'capacity'         => $eavAttributes['capacity'],
+        'concentration'    => $eavAttributes['concentration'],
+        'fragranceFamily'  => $eavAttributes['fragranceFamily'],
     ];
 @endphp
 <!doctype html>
@@ -36,7 +41,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/shop-shell.css') }}">
-    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/product-detail-demo.css') }}">
+    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/product-detail-demo.css') }}?v=2">
     <script>
         window.MAISON_BAGISTO = {
             csrfToken: '{{ csrf_token() }}',
@@ -55,8 +60,9 @@
         };
     </script>
     <script defer src="{{ asset('themes/shop/default/maison/js/catalog-data.js') }}?v=4"></script>
+    <script defer src="{{ asset('themes/shop/default/maison/js/cutout-map.js') }}?v=2"></script>
     <script defer src="{{ asset('themes/shop/default/maison/js/shop-shell.js') }}?v=6"></script>
-    <script defer src="{{ asset('themes/shop/default/maison/js/product-detail-bagisto.js') }}?v=5"></script>
+    <script defer src="{{ asset('themes/shop/default/maison/js/product-detail-bagisto.js') }}?v=6"></script>
 </head>
 <body id="top">
     <div class="grain" aria-hidden="true"></div>

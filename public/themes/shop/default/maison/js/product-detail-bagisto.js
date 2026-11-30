@@ -5,16 +5,42 @@
     if (!current) return;
 
     const meta = catalog.find((p) => p.sku === current.sku) || null;
+    const cutouts = window.MAISON_CUTOUTS || {};
     const formatVND = window.MaisonShell ? window.MaisonShell.formatVND : (n) => Number(n).toLocaleString('vi-VN') + ' ₫';
+
+    function escapeHtml(value) {
+        return String(value || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function splitDisplayTitle(fullName) {
+        const clean = String(fullName || '').trim();
+        const words = clean.split(/\s+/);
+        if (words.length <= 2) {
+            return { main: clean, italic: '' };
+        }
+        const splitAt = Math.max(2, Math.ceil(words.length / 2));
+        return {
+            main: words.slice(0, splitAt).join(' '),
+            italic: words.slice(splitAt).join(' ')
+        };
+    }
 
     const bcCategory = document.getElementById('bc-category');
     const bcName = document.getElementById('bc-name');
     if (bcCategory && meta) bcCategory.textContent = meta.categoryLabel;
     if (bcName) bcName.textContent = meta ? meta.fullName : current.name;
 
-    const bottleImg = meta && meta.transparent ? meta.image : (current.baseImage || (meta ? meta.image : ''));
-    const boxImg = current.baseImage || (meta ? (meta.boxImage || meta.image) : '');
-    const isTransparent = Boolean(meta && meta.transparent);
+    const cutoutImg = cutouts[current.sku] || '';
+    const bottleImg = (meta && meta.transparent)
+        ? meta.image
+        : (cutoutImg || current.baseImage || (meta ? meta.image : ''));
+    const boxImg = current.baseImage || (meta ? (meta.boxImage || meta.image) : '') || bottleImg;
+    const isTransparent = Boolean((meta && meta.transparent) || cutoutImg);
 
     const heroBottle = document.getElementById('hero-bottle');
     const stageInner = document.getElementById('bottle-stage-inner');
@@ -34,7 +60,7 @@
         } else if (mode === 'box') {
             heroBottle.src = boxImg;
             heroBottle.alt = `${current.name} - chai và hộp`;
-            stageInner.classList.add('studio-mode');
+            stageInner.classList.toggle('studio-mode', !cutouts[current.sku] && !isTransparent);
         } else if (mode === 'macro') {
             heroBottle.src = bottleImg;
             heroBottle.alt = `${current.name} - cận cảnh nhãn`;
@@ -65,24 +91,53 @@
     const priceEl = document.getElementById('p-price');
     const chaptersEl = document.getElementById('p-chapters');
 
-    if (meta) {
-        if (eyebrowEl) eyebrowEl.textContent = `${meta.brand} · ${meta.collection}`;
-        if (titleEl) titleEl.innerHTML = `${meta.name}<br><i>${meta.italicPart}</i>`;
-        if (subtitleEl) subtitleEl.textContent = meta.subtitle;
-        if (descEl) descEl.textContent = current.shortDescription || meta.description;
-        if (notesEl) {
-            notesEl.innerHTML = `
-                <span><b>ĐẦU</b> <em>${meta.notes.top}</em></span>
-                <span><b>GIỮA</b> <em>${meta.notes.heart}</em></span>
-                <span><b>CUỐI</b> <em>${meta.notes.base}</em></span>
-            `;
-        }
+    const resolvedBrand = (meta && meta.brand && meta.brand !== 'MAISON P&H')
+        ? meta.brand
+        : (current.brand || meta?.brand || 'MAISON P&H');
+    const resolvedVolume = (meta && meta.volume) || current.capacity || '100 ml';
+    const resolvedConcentration = (meta && meta.concentration) || current.concentration || 'Chính hãng';
+    const resolvedFamily = current.fragranceFamily || meta?.categoryLabel || current.sku;
+    const hasEditorial = Boolean(meta && meta.name && meta.italicPart);
+
+    if (hasEditorial) {
+        if (eyebrowEl) eyebrowEl.textContent = `${resolvedBrand} · ${meta.collection || resolvedFamily}`;
+        if (titleEl) titleEl.innerHTML = `${escapeHtml(meta.name)}<br><i>${escapeHtml(meta.italicPart)}</i>`;
+        if (subtitleEl) subtitleEl.textContent = meta.subtitle || current.shortDescription || 'Tuyển chọn chính hãng tại Maison P&H.';
+        if (descEl) descEl.textContent = current.description || current.shortDescription || meta.description || '';
     } else {
-        if (eyebrowEl) eyebrowEl.textContent = `MAISON P&H · ${current.sku}`;
-        if (titleEl) titleEl.textContent = current.name;
-        if (subtitleEl) subtitleEl.textContent = 'Tuyển chọn chính hãng tại Maison P&H.';
-        if (descEl) descEl.textContent = current.shortDescription || current.description || '';
-        if (notesEl) notesEl.hidden = true;
+        const splitTitle = splitDisplayTitle(current.name);
+        if (eyebrowEl) eyebrowEl.textContent = `${resolvedBrand} · ${resolvedFamily}`;
+        if (titleEl) {
+            titleEl.innerHTML = splitTitle.italic
+                ? `${escapeHtml(splitTitle.main)}<br><i>${escapeHtml(splitTitle.italic)}</i>`
+                : escapeHtml(splitTitle.main);
+        }
+        if (subtitleEl) subtitleEl.textContent = current.shortDescription || 'Tuyển chọn chính hãng tại Maison P&H.';
+        if (descEl) descEl.textContent = current.description || current.shortDescription || '';
+    }
+
+    if (notesEl) {
+        const hasNotes = Boolean(meta && meta.notes && (meta.notes.top || meta.notes.heart || meta.notes.base));
+        if (hasNotes) {
+            notesEl.hidden = false;
+            notesEl.innerHTML = `
+                <span><b>ĐẦU</b> <em>${escapeHtml(meta.notes.top || '—')}</em></span>
+                <span><b>GIỮA</b> <em>${escapeHtml(meta.notes.heart || '—')}</em></span>
+                <span><b>CUỐI</b> <em>${escapeHtml(meta.notes.base || '—')}</em></span>
+            `;
+        } else {
+            const specRows = [
+                current.fragranceFamily ? `<span><b>NHÓM HƯƠNG</b> <em>${escapeHtml(current.fragranceFamily)}</em></span>` : '',
+                current.concentration ? `<span><b>NỒNG ĐỘ</b> <em>${escapeHtml(current.concentration)}</em></span>` : '',
+                current.capacity ? `<span><b>DUNG TÍCH</b> <em>${escapeHtml(current.capacity)}</em></span>` : ''
+            ].filter(Boolean);
+            if (specRows.length > 0) {
+                notesEl.hidden = false;
+                notesEl.innerHTML = specRows.join('');
+            } else {
+                notesEl.hidden = true;
+            }
+        }
     }
 
     const basePrice = Number(current.price) || (meta ? meta.price : 0);
@@ -91,9 +146,9 @@
             productId: current.id,
             available: current.inStock,
             sku: current.sku,
-            label: meta ? `${meta.volume} · ${meta.concentration}` : 'Bản tiêu chuẩn',
-            title: meta ? meta.volume : 'Fullbox',
-            sub: meta ? meta.concentration : 'Chính hãng',
+            label: `${resolvedVolume} · ${resolvedConcentration}`,
+            title: resolvedVolume,
+            sub: resolvedConcentration,
             price: basePrice
         }
     ];
@@ -201,16 +256,21 @@
             .sort((a, b) => (meta && a.category === meta.category ? -1 : 1))
             .slice(0, 3);
 
-        relatedEl.innerHTML = others.map((p, idx) => `
-            <a class="related-card reveal" style="--reveal-delay:${idx * 90}ms" href="${p.url || (bagisto.searchUrl ? `${bagisto.searchUrl}?query=${encodeURIComponent(p.fullName)}` : '#')}">
-                <div class="related-thumb ${p.transparent ? '' : 'studio'}">
-                    <img src="${p.image}" alt="${p.fullName}" loading="lazy">
+        relatedEl.innerHTML = others.map((p, idx) => {
+            const relCutout = cutouts[p.sku] || '';
+            const relTransparent = Boolean(p.transparent || relCutout);
+            const relImg = p.transparent ? p.image : (relCutout || p.image);
+            return `
+            <a class="related-card reveal" style="--reveal-delay:${idx * 90}ms" href="${escapeHtml(p.url || (bagisto.searchUrl ? `${bagisto.searchUrl}?query=${encodeURIComponent(p.fullName)}` : '#'))}">
+                <div class="related-thumb ${relTransparent ? '' : 'studio'}">
+                    <img src="${escapeHtml(relImg)}" alt="${escapeHtml(p.fullName)}" loading="lazy">
                 </div>
-                <small>${p.brand}</small>
-                <strong>${p.fullName}</strong>
-                <span>${formatVND(p.price)}</span>
+                <small>${escapeHtml(p.brand)}</small>
+                <strong>${escapeHtml(p.fullName)}</strong>
+                <span>${escapeHtml(formatVND(p.price))}</span>
             </a>
-        `).join('');
+        `;
+        }).join('');
     }
 
     window.MaisonShell?.observeReveals?.();

@@ -87,9 +87,10 @@
 }
 
 .bottle-stage-inner.studio-mode img {
-    background: #f5f2eb;
-    padding: 22px;
-    border: 1px solid rgba(212, 182, 124, 0.45);
+    background: rgba(8, 19, 32, 0.35);
+    padding: 0;
+    border: 1px solid rgba(212, 182, 124, 0.28);
+    border-radius: 6px;
     box-shadow: 0 24px 36px rgba(0, 0, 0, 0.58);
     max-height: min(50vh, 390px);
     max-width: min(74%, 390px);
@@ -134,7 +135,7 @@
     width: 66px;
     height: 66px;
     border: 1px solid var(--border-subtle);
-    background: #f2eee6;
+    background: rgba(11, 24, 39, 0.85);
     padding: 4px;
     opacity: 0.72;
     transition: opacity 0.2s, border-color 0.2s, transform 0.2s;
@@ -486,8 +487,10 @@
 }
 
 .related-thumb.studio {
-    background: #f5f2eb;
-    padding: 14px;
+    background: rgba(8, 19, 32, 0.35);
+    border: 1px solid rgba(212, 182, 124, 0.24);
+    border-radius: 6px;
+    padding: 10px;
 }
 
 .related-thumb img {

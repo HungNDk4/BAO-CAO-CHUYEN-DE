@@ -1,4 +1,5 @@
 window.MAISON_CUTOUTS = {
+    "PERFUME-0101": "/themes/shop/default/maison/cutouts/dior-sauvage-edp-100ml-58d723.png",
     "PERFUME-0104": "/themes/shop/default/maison/cutouts/acqua-di-gio-profondo-beb8be.png",
     "PERFUME-0102": "/themes/shop/default/maison/cutouts/bleu-de-chanel-parfum-d4e59e.png",
     "PERFUME-0153": "/themes/shop/default/maison/cutouts/le-labo-santal-33-b0edce.png",
