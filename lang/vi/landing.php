@@ -1,12 +1,12 @@
 <?php
 
 return [
-    'title' => 'Giờ xanh',
+    'title' => 'Giò Xanh',
     'sound_on' => 'Bật âm thanh',
     'sound_off' => 'Tắt âm thanh',
     'explore' => 'Ghé shop khám phá',
-    'hour' => 'Giờ',
-    'blue' => 'xanh.',
+    'hour' => 'Giò',
+    'blue' => 'Xanh.',
     'intro' => 'Giữa lòng biển đêm,',
     'intro_end' => 'một mùi hương đang ngủ.',
     'gem_label' => 'Chạm vào ngọc để khám phá Acqua di Giò Profondo',

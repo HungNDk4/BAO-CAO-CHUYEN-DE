@@ -43,8 +43,8 @@
     </script>
     <script defer src="{{ asset('themes/shop/default/maison/js/catalog-data.js') }}?v=4"></script>
     <script defer src="{{ asset('themes/shop/default/maison/js/cutout-map.js') }}?v=2"></script>
-    <script defer src="{{ asset('themes/shop/default/maison/js/shop-shell.js') }}?v=7"></script>
-    <script defer src="{{ asset('themes/shop/default/maison/js/shop-home-demo.js') }}?v=9"></script>
+    <script defer src="{{ asset('themes/shop/default/maison/js/shop-shell.js') }}?v=8"></script>
+    <script defer src="{{ asset('themes/shop/default/maison/js/shop-home-demo.js') }}?v=10"></script>
 </head>
 <body id="top">
     <div class="grain" aria-hidden="true"></div>

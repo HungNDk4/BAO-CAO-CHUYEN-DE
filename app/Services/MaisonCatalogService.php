@@ -54,6 +54,7 @@ class MaisonCatalogService
         $items = [];
         $page = 1;
         $channelId = core()->getCurrentChannel()?->id;
+        $optionLabels = $this->loadOptionLabelMap();
 
         try {
             do {
@@ -70,11 +71,20 @@ class MaisonCatalogService
                     $category = $this->resolveCategoryKey($product);
                     $baseImage = product_image()->getProductBaseImage($product);
                     $price = (float) ($product->getTypeInstance()->getMinimalPrice() ?? $product->price ?? 0);
+                    $capacity = $optionLabels[(int) ($product->capacity ?? 0)] ?? '';
+                    $concentration = $optionLabels[(int) ($product->concentration ?? 0)] ?? '';
+                    $fragranceFamily = $optionLabels[(int) ($product->fragrance_family ?? 0)] ?? '';
+                    $notes = $this->extractNotesFromHtml((string) ($product->description ?? ''));
 
                     $items[] = [
                         'id' => $product->id,
                         'sku' => $product->sku,
                         'fullName' => $product->name,
+                        'brand' => $this->inferBrand((string) $product->name),
+                        'volume' => $capacity,
+                        'concentration' => $concentration,
+                        'fragranceFamily' => $fragranceFamily,
+                        'notes' => $notes,
                         'url' => $product->url_key
                             ? route('shop.product_or_category.index', $product->url_key)
                             : route('shop.search.index', ['query' => $product->name]),
@@ -374,6 +384,46 @@ class MaisonCatalogService
         }
 
         return trim((string) ($option->label ?: $option->admin_name));
+    }
+
+    /**
+     * Preload all EAV attribute option labels indexed by option ID to avoid N+1 queries.
+     */
+    protected function loadOptionLabelMap(): array
+    {
+        $map = [];
+
+        foreach ($this->attributeOptionRepository->all() as $option) {
+            $map[(int) $option->id] = trim((string) ($option->label ?: $option->admin_name));
+        }
+
+        return $map;
+    }
+
+    /**
+     * Extract 3-tier fragrance notes from structured product HTML descriptions.
+     */
+    protected function extractNotesFromHtml(string $rawHtml): array
+    {
+        $notes = ['top' => '', 'heart' => '', 'base' => ''];
+
+        if (preg_match('/<div[^>]*notes-section[^>]*>(.*?)<\/div>/is', $rawHtml, $m)) {
+            if (preg_match_all('/<li[^>]*>(.*?)<\/li>/is', $m[1], $items)) {
+                foreach ($items[1] as $li) {
+                    $line = trim(html_entity_decode(strip_tags($li), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+
+                    if (preg_match('/Hương đầu[^:]*:\s*(.+)$/iu', $line, $nm)) {
+                        $notes['top'] = trim($nm[1]);
+                    } elseif (preg_match('/Hương giữa[^:]*:\s*(.+)$/iu', $line, $nm)) {
+                        $notes['heart'] = trim($nm[1]);
+                    } elseif (preg_match('/Hương cuối[^:]*:\s*(.+)$/iu', $line, $nm)) {
+                        $notes['base'] = trim($nm[1]);
+                    }
+                }
+            }
+        }
+
+        return $notes;
     }
 
     /**

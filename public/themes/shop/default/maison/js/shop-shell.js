@@ -21,12 +21,15 @@
                 transparent: Boolean(ed.transparent),
                 category: dbItem.category || ed.category || 'niche',
                 categoryLabel: dbItem.categoryLabel || ed.categoryLabel || 'Tuyển chọn',
-                brand: ed.brand || 'MAISON P&H',
-                concentration: ed.concentration || '',
-                volume: ed.volume || '',
+                brand: ed.brand || dbItem.brand || 'MAISON P&H',
+                concentration: ed.concentration || dbItem.concentration || '',
+                volume: ed.volume || dbItem.volume || '',
+                fragranceFamily: dbItem.fragranceFamily || '',
                 hoverNote: ed.hoverNote || dbItem.shortDescription || 'Tuyển chọn chính hãng tại Maison P&H.',
                 moods: ed.moods || [],
-                notes: ed.notes || { top: '', heart: '', base: '' }
+                notes: (ed.notes && (ed.notes.top || ed.notes.heart || ed.notes.base))
+                    ? ed.notes
+                    : (dbItem.notes || { top: '', heart: '', base: '' })
             };
         });
         window.MAISON_CATALOG = catalog;

@@ -60,7 +60,7 @@
         const canOrder = canOrderProduct(p);
         const subtitle = p.concentration
             ? `${p.concentration}${p.volume ? ` · ${p.volume}` : ''}`
-            : (p.categoryLabel || 'Chính hãng');
+            : (p.volume ? `${p.categoryLabel || 'Chính hãng'} · ${p.volume}` : (p.categoryLabel || 'Chính hãng'));
         const url = p.url || `product-detail-demo.html?sku=${encodeURIComponent(p.sku)}`;
         const hasNotes = Boolean(p.notes && (p.notes.top || p.notes.heart || p.notes.base));
         const pyramidHTML = hasNotes
@@ -78,7 +78,20 @@
                     <p>${escapeHtml(p.notes.base || '—')}</p>
                 </div>
             `
-            : `<p class="spotlight-hover-fallback">${escapeHtml(p.hoverNote || 'Tuyển chọn đặc trưng tại Maison P&H')}</p>`;
+            : `
+                <div class="spotlight-tier">
+                    <span>Nhóm hương</span>
+                    <p>${escapeHtml(p.fragranceFamily || p.categoryLabel || 'Tuyển chọn')}</p>
+                </div>
+                <div class="spotlight-tier">
+                    <span>Nồng độ</span>
+                    <p>${escapeHtml(p.concentration || 'Eau de Parfum')}</p>
+                </div>
+                <div class="spotlight-tier">
+                    <span>Dung tích</span>
+                    <p>${escapeHtml(p.volume || 'Tiêu chuẩn')}</p>
+                </div>
+            `;
 
         vitrineSpotlight.innerHTML = `
             <div class="spotlight-head">
