@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use Carbon\Carbon;
+use Webkul\CartRule\Repositories\CartRuleRepository;
 use Webkul\Sales\Repositories\OrderCommentRepository;
 
 /**
@@ -66,8 +68,54 @@ class MaisonGiftService
      * Create a new gift service instance.
      */
     public function __construct(
-        protected OrderCommentRepository $orderCommentRepository
+        protected OrderCommentRepository $orderCommentRepository,
+        protected CartRuleRepository $cartRuleRepository
     ) {}
+
+    /**
+     * Return active public coupon vouchers configured in Admin Cart Rules.
+     */
+    public function getActivePublicVouchers(): array
+    {
+        $now = Carbon::now();
+        $rules = $this->cartRuleRepository
+            ->with('cart_rule_coupon')
+            ->findWhere([
+                'status' => 1,
+                'coupon_type' => 1,
+            ]);
+
+        $vouchers = [];
+
+        foreach ($rules as $rule) {
+            if ($rule->starts_from && $now->lt(Carbon::parse($rule->starts_from))) {
+                continue;
+            }
+
+            if ($rule->ends_till && $now->gt(Carbon::parse($rule->ends_till))) {
+                continue;
+            }
+
+            $coupon = $rule->cart_rule_coupon;
+
+            if (! $coupon || empty($coupon->code)) {
+                continue;
+            }
+
+            $discountLabel = $rule->action_type === 'by_percent'
+                ? 'Giảm '.rtrim(rtrim(number_format((float) $rule->discount_amount, 2, '.', ''), '0'), '.').'%'
+                : 'Giảm '.core()->currency((float) $rule->discount_amount);
+
+            $vouchers[] = [
+                'code' => (string) $coupon->code,
+                'name' => (string) $rule->name,
+                'discount' => $discountLabel,
+                'endsTill' => $rule->ends_till ? Carbon::parse($rule->ends_till)->format('d/m/Y') : null,
+            ];
+        }
+
+        return $vouchers;
+    }
 
     /**
      * Return all complimentary gift tiers for frontend display.

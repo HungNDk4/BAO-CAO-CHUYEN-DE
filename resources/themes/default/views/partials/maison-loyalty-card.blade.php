@@ -1,6 +1,7 @@
 @php
     $customer = auth()->guard('customer')->user();
     $loyalty = $customer ? app(\App\Services\MaisonLoyaltyService::class)->evaluateCustomer($customer, true) : null;
+    $publicVouchers = app(\App\Services\MaisonGiftService::class)->getActivePublicVouchers();
 @endphp
 
 @if ($loyalty)
@@ -67,5 +68,25 @@
                 </p>
             </div>
         </div>
+
+        @if (! empty($publicVouchers))
+            <div style="margin-top: 16px; padding: 14px 16px; border-radius: 10px; border: 1px solid rgba(212, 182, 124, 0.22); background: rgba(8, 19, 32, 0.72);">
+                <p style="margin: 0 0 10px; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #d4b67c;">Kho Voucher Ưu Đãi Đang Mở</p>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                    @foreach ($publicVouchers as $voucher)
+                        <div style="display: inline-flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 8px; border: 1px dashed rgba(212, 182, 124, 0.45); background: rgba(7, 17, 29, 0.8);">
+                            <span style="font-size: 12px; color: #f3efe6;"><strong style="color: #ead2a1; letter-spacing: 0.08em;">{{ $voucher['code'] }}</strong> · {{ $voucher['discount'] }}</span>
+                            <button
+                                type="button"
+                                onclick="navigator.clipboard?.writeText('{{ $voucher['code'] }}'); this.textContent = 'Đã chép'; setTimeout(() => { this.textContent = 'Sao chép'; }, 1800);"
+                                style="border: 1px solid rgba(212, 182, 124, 0.5); background: rgba(212, 182, 124, 0.16); color: #ead2a1; padding: 3px 9px; border-radius: 6px; font-size: 11px; cursor: pointer;"
+                            >
+                                Sao chép
+                            </button>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        @endif
     </div>
 @endif

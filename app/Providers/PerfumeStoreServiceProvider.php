@@ -37,7 +37,7 @@ class PerfumeStoreServiceProvider extends ServiceProvider
         font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif !important;
     }
     .font-dmserif, .dmserif {
-        font-family: 'Playfair Display', Georgia, 'Times New Roman', serif !important;
+        font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif !important;
     }
 </style>
 HTML;

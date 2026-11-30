@@ -108,7 +108,7 @@
     function syncArcTransforms() {
         if (!vitrineArc) return;
         const compact = window.innerWidth <= 640;
-        const stepX = compact ? 142 : 210;
+        const stepX = compact ? 176 : 278;
         const total = filteredItems.length;
         const nodes = vitrineArc.querySelectorAll('.vitrine-item');
 
@@ -122,7 +122,7 @@
 
             if (hidden) {
                 const sign = offset < 0 ? -1 : 1;
-                node.style.setProperty('--v-x', `${sign * stepX * 3.15}px`);
+                node.style.setProperty('--v-x', `${sign * stepX * 3.25}px`);
                 node.style.setProperty('--v-y', '0px');
                 node.style.setProperty('--v-z', '-280px');
                 node.style.setProperty('--v-rot', `${sign * -40}deg`);
@@ -134,7 +134,7 @@
                 return;
             }
 
-            const curveX = offset === 0 ? 0 : offset * stepX * (1 - abs * 0.065);
+            const curveX = offset === 0 ? 0 : offset * stepX * (1 - abs * 0.045);
             const curveZ = abs === 0 ? 150 : abs === 1 ? 80 : abs === 2 ? 30 : 0;
             const rotY = offset * -13;
             const scale = abs === 0 ? 1.04 : abs === 1 ? 0.84 : abs === 2 ? 0.66 : 0.50;
