@@ -1,6 +1,7 @@
 (function () {
     const canvas = document.getElementById('ocean-canvas');
     const ctx = canvas ? canvas.getContext('2d') : null;
+    const plane = canvas?.parentElement || null;
     const idleVideo = document.getElementById('idle');
     const revealVideo = document.getElementById('reveal');
     const bottleVideo = document.getElementById('bottle');
@@ -26,7 +27,132 @@
         { id: 'santal', frame: frameCount - 1 },
     ];
 
-    const allVideos = [idleVideo, revealVideo, bottleVideo, shallowVideo, riftVideo, floorVideo].filter(Boolean);
+    function createSeamlessDeck(primaryVideo) {
+        if (!primaryVideo || !plane) return null;
+
+        primaryVideo.loop = false;
+        const echoVideo = document.createElement('video');
+        echoVideo.muted = true;
+        echoVideo.playsInline = true;
+        echoVideo.loop = false;
+        echoVideo.preload = 'metadata';
+        echoVideo.setAttribute('aria-hidden', 'true');
+        echoVideo.src = primaryVideo.getAttribute('src') || primaryVideo.currentSrc;
+        plane.insertBefore(echoVideo, canvas);
+
+        let activeDeck = primaryVideo;
+        let standbyDeck = echoVideo;
+        let running = false;
+        let fading = false;
+        let rafId = null;
+
+        function hideEl(el) {
+            el.classList.remove('current', 'loop-echo');
+            el.style.opacity = '0';
+            el.style.zIndex = '0';
+        }
+
+        function showAsBase(el) {
+            el.classList.remove('loop-echo');
+            el.classList.add('current');
+            el.style.opacity = '1';
+            el.style.zIndex = '1';
+        }
+
+        function tick() {
+            if (!running) return;
+            const dur = activeDeck.duration;
+
+            if (Number.isFinite(dur) && dur > 1 && !reducedMotion.matches) {
+                const fadeSec = Math.min(1.6, Math.max(0.9, dur * 0.26));
+
+                if (!fading && activeDeck.currentTime >= dur - fadeSec) {
+                    fading = true;
+                    standbyDeck.preload = 'auto';
+                    try {
+                        standbyDeck.currentTime = 0;
+                    } catch {
+                    }
+                    standbyDeck.classList.add('loop-echo');
+                    standbyDeck.style.zIndex = '2';
+                    standbyDeck.style.opacity = '0';
+                    standbyDeck.play().catch(() => {});
+                }
+
+                if (fading) {
+                    const standbyProgress = standbyDeck.currentTime > 0.01
+                        ? standbyDeck.currentTime / fadeSec
+                        : (activeDeck.currentTime - (dur - fadeSec)) / fadeSec;
+                    const u = Math.max(0, Math.min(1, standbyProgress));
+                    const alpha = 0.5 - 0.5 * Math.cos(Math.PI * u);
+                    standbyDeck.style.opacity = String(alpha);
+
+                    if (u >= 1 || activeDeck.ended) {
+                        const finishedDeck = activeDeck;
+                        activeDeck = standbyDeck;
+                        standbyDeck = finishedDeck;
+                        fading = false;
+
+                        showAsBase(activeDeck);
+                        standbyDeck.pause();
+                        hideEl(standbyDeck);
+                        try {
+                            standbyDeck.currentTime = 0;
+                        } catch {
+                        }
+                    }
+                }
+            }
+
+            rafId = requestAnimationFrame(tick);
+        }
+
+        return {
+            warm() {
+                if (activeDeck.preload !== 'auto') activeDeck.preload = 'auto';
+                if (!document.hidden && !reducedMotion.matches) {
+                    activeDeck.play().catch(() => {});
+                }
+            },
+            start() {
+                running = true;
+                fading = false;
+                hideEl(standbyDeck);
+                standbyDeck.pause();
+                showAsBase(activeDeck);
+                if (!document.hidden && !reducedMotion.matches) {
+                    activeDeck.play().catch(() => {});
+                } else {
+                    activeDeck.pause();
+                }
+                if (rafId) cancelAnimationFrame(rafId);
+                rafId = requestAnimationFrame(tick);
+            },
+            stop(hide) {
+                running = false;
+                fading = false;
+                if (rafId) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+                activeDeck.pause();
+                standbyDeck.pause();
+                if (hide) {
+                    hideEl(activeDeck);
+                    hideEl(standbyDeck);
+                }
+            },
+        };
+    }
+
+    const decks = [
+        createSeamlessDeck(idleVideo),
+        createSeamlessDeck(shallowVideo),
+        createSeamlessDeck(riftVideo),
+        createSeamlessDeck(floorVideo),
+    ];
+
+    const singleVideos = [revealVideo, bottleVideo].filter(Boolean);
 
     let opened = false;
     let revealComplete = false;
@@ -134,34 +260,60 @@
         }
     }
 
-    function videoForChapter(index) {
-        if (index === 0) {
-            if (opened) {
-                return revealComplete ? bottleVideo : revealVideo;
-            }
-            return idleVideo;
-        }
-        if (index === 1) return shallowVideo;
-        if (index === 2) return riftVideo;
-        return floorVideo;
+    function hideSingleVideo(vid) {
+        if (!vid) return;
+        vid.pause();
+        vid.classList.remove('current');
+        vid.style.opacity = '0';
+        vid.style.zIndex = '0';
     }
 
-    function activateRestingVideo(index, keepPausedOthers) {
+    function showSingleVideo(vid, allowPlay) {
+        if (!vid) return;
+        vid.classList.add('current');
+        vid.style.opacity = '1';
+        vid.style.zIndex = '1';
+        if (allowPlay || vid === revealVideo) {
+            vid.play().catch(() => {});
+        } else {
+            vid.pause();
+        }
+    }
+
+    function activateRestingMedia(index) {
         const allowPlay = !document.hidden && !reducedMotion.matches;
-        const target = videoForChapter(index);
-        allVideos.forEach((vid) => {
-            const isTarget = vid === target;
-            vid.classList.toggle('current', isTarget);
-            if (isTarget) {
-                if (allowPlay || vid === revealVideo) {
-                    vid.play().catch(() => {});
-                } else {
-                    vid.pause();
-                }
-            } else if (keepPausedOthers) {
-                vid.pause();
+        const useGemVideos = index === 0 && opened;
+
+        decks.forEach((deck, idx) => {
+            if (!deck) return;
+            if (!useGemVideos && idx === index) {
+                deck.start();
+            } else {
+                deck.stop(true);
             }
         });
+
+        singleVideos.forEach((vid) => {
+            if (useGemVideos && ((revealComplete && vid === bottleVideo) || (!revealComplete && vid === revealVideo))) {
+                showSingleVideo(vid, allowPlay);
+            } else {
+                hideSingleVideo(vid);
+            }
+        });
+    }
+
+    function pauseAllMedia() {
+        decks.forEach((deck) => deck?.stop(false));
+        singleVideos.forEach((vid) => vid.pause());
+    }
+
+    function warmChapterMedia(index) {
+        if (index === 0 && opened) {
+            const vid = revealComplete ? bottleVideo : revealVideo;
+            if (vid && !document.hidden) vid.play().catch(() => {});
+            return;
+        }
+        decks[index]?.warm();
     }
 
     function setActiveSlide(index) {
@@ -193,7 +345,7 @@
         if (canvas) {
             canvas.style.opacity = '0';
         }
-        activateRestingVideo(targetIndex, true);
+        activateRestingMedia(targetIndex);
         setActiveSlide(targetIndex);
         document.body.dataset.oceanDepth = String(Math.min(1, (currentFramePos / (frameCount - 1)) * 3.1));
         if (gem) {
@@ -230,13 +382,10 @@
         const endFrame = chapterConfig[clamped].frame;
         const distance = Math.abs(clamped - currentChapter);
         const duration = distance === 1 ? 2250 : distance === 2 ? 3200 : 3900;
-        const destVideo = videoForChapter(clamped);
 
-        if (destVideo && !document.hidden) {
-            destVideo.play().catch(() => {});
-        }
+        warmChapterMedia(clamped);
 
-        let swappedVideo = false;
+        let swappedMedia = false;
         let revealedSlide = false;
         const startTime = performance.now();
 
@@ -257,9 +406,9 @@
             }
             canvas.style.opacity = String(canvasAlpha);
 
-            if (!swappedVideo && rawT >= 0.48) {
-                swappedVideo = true;
-                activateRestingVideo(clamped, false);
+            if (!swappedMedia && rawT >= 0.48) {
+                swappedMedia = true;
+                activateRestingMedia(clamped);
             }
 
             if (!revealedSlide && rawT >= 0.74) {
@@ -348,13 +497,13 @@
         revealComplete = false;
         gem.hidden = true;
         if (statusText) statusText.textContent = '';
-        activateRestingVideo(0, true);
+        activateRestingMedia(0);
         if (revealVideo) {
             revealVideo.currentTime = 0;
             revealVideo.play().catch(() => {
                 opened = false;
                 gem.hidden = false;
-                activateRestingVideo(0, true);
+                activateRestingMedia(0);
                 if (statusText) statusText.textContent = retryGemText;
             });
         }
@@ -363,7 +512,7 @@
     revealVideo?.addEventListener('ended', () => {
         revealComplete = true;
         if (currentChapter === 0 && !isTransitioning) {
-            activateRestingVideo(0, true);
+            activateRestingMedia(0);
         }
     });
 
@@ -371,15 +520,15 @@
 
     document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
-            allVideos.forEach((vid) => vid.pause());
+            pauseAllMedia();
         } else if (!isTransitioning) {
-            activateRestingVideo(currentChapter, true);
+            activateRestingMedia(currentChapter);
         }
     });
 
     reducedMotion.addEventListener('change', () => {
         if (!isTransitioning) {
-            activateRestingVideo(currentChapter, true);
+            activateRestingMedia(currentChapter);
         }
     });
 

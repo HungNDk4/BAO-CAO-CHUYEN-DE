@@ -70,13 +70,17 @@ button:focus-visible {
     height: 100%;
     object-fit: cover;
     opacity: 0;
-    transition: opacity 0.65s ease;
+    z-index: 0;
     pointer-events: none;
 }
 
 .plane video.current {
     opacity: 1;
     z-index: 1;
+}
+
+.plane video.loop-echo {
+    z-index: 2;
 }
 
 #ocean-canvas {
