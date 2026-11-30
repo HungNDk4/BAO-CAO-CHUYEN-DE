@@ -83,12 +83,16 @@ button:focus-visible {
     z-index: 2;
 }
 
+.plane video.tx-active {
+    z-index: 3;
+}
+
 #ocean-canvas {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    z-index: 3;
+    z-index: 4;
     opacity: 0;
     pointer-events: none;
     will-change: opacity;
@@ -97,7 +101,7 @@ button:focus-visible {
 .veil {
     position: absolute;
     inset: 0;
-    z-index: 4;
+    z-index: 5;
     background:
         linear-gradient(90deg, rgba(5, 18, 36, 0.65), transparent 76%),
         linear-gradient(0deg, rgba(2, 8, 24, 0.54), transparent 26%);

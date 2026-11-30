@@ -40,8 +40,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/ocean/ocean-story.css') }}?v=11">
-    <script defer src="{{ asset('themes/shop/default/maison/ocean/ocean-story.js') }}?v=9"></script>
+    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/ocean/ocean-story.css') }}?v=12">
+    <script defer src="{{ asset('themes/shop/default/maison/ocean/ocean-story.js') }}?v=10"></script>
     <script defer src="{{ asset('themes/shop/default/maison/ocean/ocean-audio.js') }}?v=3"></script>
 </head>
 <body class="guided-ocean" data-ocean-depth="0">
@@ -53,6 +53,14 @@
             <video id="shallow" src="{{ route('shop.maison.media', 'ocean/preview-media/shallow-loop.mp4') }}" muted playsinline preload="metadata"></video>
             <video id="rift" src="{{ route('shop.maison.media', 'ocean/rift-anchored.mp4') }}" muted playsinline preload="metadata"></video>
             <video id="floor" src="{{ route('shop.maison.media', 'ocean/floor-anchored.mp4') }}" muted playsinline preload="metadata"></video>
+            <video id="tx-submerge" class="tx-video" src="{{ route('shop.maison.media', 'ocean/preview-media/submerge.mp4') }}" muted playsinline preload="auto"></video>
+            <video id="tx-bottle-submerge" class="tx-video" src="{{ route('shop.maison.media', 'ocean/preview-media/bottle-submerge.mp4') }}" muted playsinline preload="none"></video>
+            <video id="tx-approach-rift" class="tx-video" src="{{ route('shop.maison.media', 'ocean/approach-rift.mp4') }}" muted playsinline preload="none"></video>
+            <video id="tx-approach-floor" class="tx-video" src="{{ route('shop.maison.media', 'ocean/approach-floor.mp4') }}" muted playsinline preload="none"></video>
+            <video id="tx-rise-surface" class="tx-video" src="{{ route('shop.maison.media', 'ocean/preview-media/rise-to-surface.mp4') }}" muted playsinline preload="none"></video>
+            <video id="tx-rise-bottle" class="tx-video" src="{{ route('shop.maison.media', 'ocean/preview-media/rise-to-bottle.mp4') }}" muted playsinline preload="none"></video>
+            <video id="tx-rise-rift" class="tx-video" src="{{ route('shop.maison.media', 'ocean/rise-from-rift.mp4') }}" muted playsinline preload="none"></video>
+            <video id="tx-rise-floor" class="tx-video" src="{{ route('shop.maison.media', 'ocean/rise-from-floor.mp4') }}" muted playsinline preload="none"></video>
             <canvas
                 id="ocean-canvas"
                 data-frame-base="{{ asset('themes/shop/default/maison/ocean/frames/frame_') }}"

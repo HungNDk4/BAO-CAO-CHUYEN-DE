@@ -14,6 +14,18 @@
     const jumpTriggers = [...document.querySelectorAll('[data-chapter-jump]')];
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
+    const txVideos = {
+        submerge: document.getElementById('tx-submerge'),
+        bottleSubmerge: document.getElementById('tx-bottle-submerge'),
+        approachRift: document.getElementById('tx-approach-rift'),
+        approachFloor: document.getElementById('tx-approach-floor'),
+        riseSurface: document.getElementById('tx-rise-surface'),
+        riseBottle: document.getElementById('tx-rise-bottle'),
+        riseRift: document.getElementById('tx-rise-rift'),
+        riseFloor: document.getElementById('tx-rise-floor'),
+    };
+    const allTxVideos = Object.values(txVideos).filter(Boolean);
+
     const frameBase = canvas?.dataset.frameBase || '';
     const frameCount = Math.max(1, Number(canvas?.dataset.frameCount || 138));
     const retryGemText = canvas?.dataset.retryGem || 'Chạm vào ngọc để thử lại.';
@@ -159,6 +171,7 @@
     let currentChapter = 0;
     let isTransitioning = false;
     let animRaf = null;
+    let activeTxVideo = null;
     let lastWheelAt = 0;
     let touchStartY = null;
     let currentFramePos = 0;
@@ -180,13 +193,13 @@
 
     function preloadSequence() {
         chapterConfig.forEach((cfg) => loadFrame(cfg.frame));
-        for (let i = 0; i < frameCount; i += 6) {
+        for (let i = 0; i < frameCount; i += 8) {
             loadFrame(i);
         }
 
         let cursor = 0;
         function loadBatch() {
-            const batchSize = 8;
+            const batchSize = 6;
             let loadedInBatch = 0;
             while (cursor < frameCount && loadedInBatch < batchSize) {
                 if (!frames[cursor]) {
@@ -197,13 +210,13 @@
             }
             if (cursor < frameCount) {
                 if ('requestIdleCallback' in window) {
-                    requestIdleCallback(loadBatch, { timeout: 200 });
+                    requestIdleCallback(loadBatch, { timeout: 240 });
                 } else {
-                    setTimeout(loadBatch, 50);
+                    setTimeout(loadBatch, 60);
                 }
             }
         }
-        setTimeout(loadBatch, 80);
+        setTimeout(loadBatch, 400);
     }
 
     function findNearestLoaded(index) {
@@ -223,7 +236,7 @@
         if (canvas.width !== w || canvas.height !== h) {
             canvas.width = w;
             canvas.height = h;
-            if (isTransitioning) {
+            if (isTransitioning && !activeTxVideo) {
                 drawSequenceFrame(currentFramePos);
             }
         }
@@ -280,6 +293,60 @@
         }
     }
 
+    function resetAllTxVideos() {
+        activeTxVideo = null;
+        allTxVideos.forEach((vid) => {
+            vid.pause();
+            vid.classList.remove('tx-active');
+            vid.style.opacity = '0';
+        });
+    }
+
+    function resolveAdjacentTransition(fromIdx, toIdx) {
+        if (fromIdx === 0 && toIdx === 1) {
+            return opened
+                ? { video: txVideos.bottleSubmerge, maxSec: 3.72, rate: 0.92, fadeIn: 0.42, fadeOut: 0.7 }
+                : { video: txVideos.submerge, maxSec: 3.85, rate: 0.88, fadeIn: 0.45, fadeOut: 0.72 };
+        }
+        if (fromIdx === 1 && toIdx === 2) {
+            return { video: txVideos.approachRift, maxSec: 3.25, rate: 0.94, fadeIn: 0.4, fadeOut: 0.65 };
+        }
+        if (fromIdx === 2 && toIdx === 3) {
+            return { video: txVideos.approachFloor, maxSec: 2.78, rate: 0.94, fadeIn: 0.4, fadeOut: 0.65 };
+        }
+        if (fromIdx === 3 && toIdx === 2) {
+            return { video: txVideos.riseFloor, maxSec: 2.78, rate: 0.94, fadeIn: 0.4, fadeOut: 0.65 };
+        }
+        if (fromIdx === 2 && toIdx === 1) {
+            return { video: txVideos.riseRift, maxSec: 3.25, rate: 0.94, fadeIn: 0.4, fadeOut: 0.65 };
+        }
+        if (fromIdx === 1 && toIdx === 0) {
+            return opened
+                ? { video: txVideos.riseBottle, maxSec: 3.72, rate: 0.94, fadeIn: 0.42, fadeOut: 0.7 }
+                : { video: txVideos.riseSurface, maxSec: 3.72, rate: 0.94, fadeIn: 0.42, fadeOut: 0.7 };
+        }
+        return null;
+    }
+
+    function primeVideo(vid) {
+        if (!vid || vid.preload === 'auto') return;
+        vid.preload = 'auto';
+        if (vid.readyState === 0) {
+            vid.load();
+        }
+    }
+
+    function preloadAdjacentMedia(index) {
+        if (index < chapterConfig.length - 1) {
+            const downTx = resolveAdjacentTransition(index, index + 1);
+            primeVideo(downTx?.video);
+        }
+        if (index > 0) {
+            const upTx = resolveAdjacentTransition(index, index - 1);
+            primeVideo(upTx?.video);
+        }
+    }
+
     function activateRestingMedia(index) {
         const allowPlay = !document.hidden && !reducedMotion.matches;
         const useGemVideos = index === 0 && opened;
@@ -305,6 +372,7 @@
     function pauseAllMedia() {
         decks.forEach((deck) => deck?.stop(false));
         singleVideos.forEach((vid) => vid.pause());
+        if (activeTxVideo) activeTxVideo.pause();
     }
 
     function warmChapterMedia(index) {
@@ -338,6 +406,11 @@
     }
 
     function finishChapterSettlement(targetIndex) {
+        if (animRaf) {
+            cancelAnimationFrame(animRaf);
+            animRaf = null;
+        }
+        resetAllTxVideos();
         currentChapter = targetIndex;
         currentFramePos = chapterConfig[targetIndex].frame;
         isTransitioning = false;
@@ -352,38 +425,16 @@
             gem.hidden = opened || targetIndex !== 0;
         }
         updateHash(targetIndex);
+        preloadAdjacentMedia(targetIndex);
     }
 
-    function goToChapter(targetIndex, instant) {
-        const clamped = Math.max(0, Math.min(chapterConfig.length - 1, targetIndex));
-        if (clamped === currentChapter && !instant) return;
-        if (isTransitioning) return;
+    function runCanvasTransition(fromIndex, toIndex) {
+        const startFrame = chapterConfig[fromIndex].frame;
+        const endFrame = chapterConfig[toIndex].frame;
+        const distance = Math.abs(toIndex - fromIndex);
+        const duration = distance === 1 ? 2600 : distance === 2 ? 3300 : 3900;
 
-        if (clamped > 0 && opened) {
-            revealComplete = true;
-        }
-
-        if (instant || reducedMotion.matches || !canvas || !ctx) {
-            finishChapterSettlement(clamped);
-            return;
-        }
-
-        isTransitioning = true;
-        document.body.classList.add('is-diving');
-        if (gem) gem.hidden = true;
-        if (statusText) statusText.textContent = '';
-
-        slides.forEach((slide) => {
-            slide.classList.remove('is-active');
-            slide.setAttribute('aria-hidden', 'true');
-        });
-
-        const startFrame = chapterConfig[currentChapter].frame;
-        const endFrame = chapterConfig[clamped].frame;
-        const distance = Math.abs(clamped - currentChapter);
-        const duration = distance === 1 ? 2250 : distance === 2 ? 3200 : 3900;
-
-        warmChapterMedia(clamped);
+        warmChapterMedia(toIndex);
 
         let swappedMedia = false;
         let revealedSlide = false;
@@ -408,12 +459,12 @@
 
             if (!swappedMedia && rawT >= 0.48) {
                 swappedMedia = true;
-                activateRestingMedia(clamped);
+                activateRestingMedia(toIndex);
             }
 
             if (!revealedSlide && rawT >= 0.74) {
                 revealedSlide = true;
-                setActiveSlide(clamped);
+                setActiveSlide(toIndex);
             }
 
             const progress = currentFramePos / (frameCount - 1);
@@ -423,12 +474,115 @@
                 animRaf = requestAnimationFrame(step);
             } else {
                 animRaf = null;
-                finishChapterSettlement(clamped);
+                finishChapterSettlement(toIndex);
             }
         }
 
         if (animRaf) cancelAnimationFrame(animRaf);
         animRaf = requestAnimationFrame(step);
+    }
+
+    function runNativeVideoTransition(fromIndex, toIndex, tx) {
+        const vid = tx.video;
+        activeTxVideo = vid;
+        primeVideo(vid);
+        warmChapterMedia(toIndex);
+
+        try {
+            vid.currentTime = 0;
+        } catch {
+        }
+        vid.playbackRate = tx.rate;
+        vid.classList.add('tx-active');
+        vid.style.opacity = '0';
+
+        const startDepth = Math.min(1, (chapterConfig[fromIndex].frame / (frameCount - 1)) * 3.1);
+        const endDepth = Math.min(1, (chapterConfig[toIndex].frame / (frameCount - 1)) * 3.1);
+
+        let swappedMedia = false;
+        let revealedSlide = false;
+        const startWall = performance.now();
+
+        function monitor() {
+            if (!isTransitioning || activeTxVideo !== vid) return;
+
+            const rawDur = Number.isFinite(vid.duration) && vid.duration > 0.5 ? vid.duration : tx.maxSec;
+            const targetEnd = Math.min(rawDur - 0.04, tx.maxSec);
+            const cur = vid.currentTime;
+            const elapsedWall = (performance.now() - startWall) / 1000;
+            const effectiveTime = cur > 0.01 ? cur : Math.min(targetEnd, elapsedWall * tx.rate);
+            const ratio = Math.max(0, Math.min(1, effectiveTime / Math.max(0.5, targetEnd)));
+
+            let alpha = 1;
+            if (effectiveTime < tx.fadeIn) {
+                alpha = easeInOutSine(effectiveTime / tx.fadeIn);
+            } else if (effectiveTime > targetEnd - tx.fadeOut) {
+                const outU = Math.max(0, Math.min(1, (effectiveTime - (targetEnd - tx.fadeOut)) / tx.fadeOut));
+                alpha = 1 - easeInOutSine(outU);
+            }
+            vid.style.opacity = String(alpha);
+
+            if (!swappedMedia && ratio >= 0.45) {
+                swappedMedia = true;
+                activateRestingMedia(toIndex);
+            }
+
+            if (!revealedSlide && ratio >= 0.78) {
+                revealedSlide = true;
+                setActiveSlide(toIndex);
+            }
+
+            document.body.dataset.oceanDepth = String(startDepth + (endDepth - startDepth) * easeInOutSine(ratio));
+
+            if (effectiveTime >= targetEnd || vid.ended || elapsedWall > (tx.maxSec / tx.rate) + 1.8) {
+                finishChapterSettlement(toIndex);
+                return;
+            }
+
+            animRaf = requestAnimationFrame(monitor);
+        }
+
+        vid.play().then(() => {
+            if (!isTransitioning || activeTxVideo !== vid) return;
+            animRaf = requestAnimationFrame(monitor);
+        }).catch(() => {
+            resetAllTxVideos();
+            runCanvasTransition(fromIndex, toIndex);
+        });
+    }
+
+    function goToChapter(targetIndex, instant) {
+        const clamped = Math.max(0, Math.min(chapterConfig.length - 1, targetIndex));
+        if (clamped === currentChapter && !instant) return;
+        if (isTransitioning) return;
+
+        if (clamped > 0 && opened) {
+            revealComplete = true;
+        }
+
+        if (instant || reducedMotion.matches) {
+            finishChapterSettlement(clamped);
+            return;
+        }
+
+        isTransitioning = true;
+        document.body.classList.add('is-diving');
+        if (gem) gem.hidden = true;
+        if (statusText) statusText.textContent = '';
+
+        slides.forEach((slide) => {
+            slide.classList.remove('is-active');
+            slide.setAttribute('aria-hidden', 'true');
+        });
+
+        const tx = resolveAdjacentTransition(currentChapter, clamped);
+        if (tx?.video) {
+            runNativeVideoTransition(currentChapter, clamped, tx);
+        } else if (canvas && ctx) {
+            runCanvasTransition(currentChapter, clamped);
+        } else {
+            finishChapterSettlement(clamped);
+        }
     }
 
     jumpTriggers.forEach((trigger) => {
@@ -444,7 +598,7 @@
         event.preventDefault();
         if (isTransitioning) return;
         const now = performance.now();
-        if (now - lastWheelAt < 1400) return;
+        if (now - lastWheelAt < 1200) return;
         if (Math.abs(event.deltaY) < 18) return;
         lastWheelAt = now;
         if (event.deltaY > 0 && currentChapter < chapterConfig.length - 1) {
@@ -497,6 +651,7 @@
         revealComplete = false;
         gem.hidden = true;
         if (statusText) statusText.textContent = '';
+        primeVideo(txVideos.bottleSubmerge);
         activateRestingMedia(0);
         if (revealVideo) {
             revealVideo.currentTime = 0;
