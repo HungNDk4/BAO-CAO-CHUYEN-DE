@@ -7,18 +7,21 @@ let audioEpoch = 0;
 let mixTimer = null;
 
 function mixAmbience() {
-    const shot = document.querySelector('.backdrop video.incoming, .backdrop video.current');
-    const incoming = document.querySelector('.backdrop video.incoming') || shot;
-    if (!incoming) return;
-    const t = incoming.currentTime;
-    let depth = 1;
-    if (['idle', 'reveal', 'bottle'].includes(incoming.id)) depth = 0;
-    if (['dive','diveBottle'].includes(incoming.id)) depth = Math.min(1, t / 3);
-    if (['riseSurface','riseBottle'].includes(incoming.id)) depth = Math.max(0, 1 - t / 3.5);
-    const gemAudible = incoming === breakingGem;
-    breakingGem.muted = !gemAudible;
-    breakingGem.volume = 0.72;
-    const surfaceGain = gemAudible ? 0 : 0.85 * (1-depth);
+    const activeVideo = document.querySelector('.backdrop video.current');
+    const depthAttr = Number(document.body.dataset.oceanDepth);
+    let depth = Number.isFinite(depthAttr) ? Math.max(0, Math.min(1, depthAttr)) : 0;
+
+    if (!Number.isFinite(depthAttr) && activeVideo) {
+        depth = ['idle', 'reveal', 'bottle'].includes(activeVideo.id) ? 0 : 1;
+    }
+
+    const gemAudible = Boolean(breakingGem && activeVideo === breakingGem && !breakingGem.paused);
+    if (breakingGem) {
+        breakingGem.muted = !gemAudible;
+        breakingGem.volume = 0.72;
+    }
+
+    const surfaceGain = gemAudible ? 0 : 0.85 * (1 - depth);
     oceanBed.volume += (surfaceGain - oceanBed.volume) * 0.24;
     waterBed.volume += (0.76 * depth - waterBed.volume) * 0.24;
 }
@@ -26,7 +29,9 @@ function mixAmbience() {
 function silence() {
     audioEpoch++;
     clearInterval(mixTimer);
-    breakingGem.muted = true;
+    if (breakingGem) {
+        breakingGem.muted = true;
+    }
     for (const track of [oceanBed, waterBed]) {
         track.pause();
         track.volume = 0;
@@ -54,7 +59,9 @@ function setSound(enabled) {
     if (enabled && !document.hidden) startAmbience();
     else silence();
 }
-soundButton.addEventListener('click', () => setSound(!soundOn));
+
+soundButton?.addEventListener('click', () => setSound(!soundOn));
+
 document.addEventListener('visibilitychange', () => {
     if (document.hidden) silence();
     else if (soundOn) startAmbience();
