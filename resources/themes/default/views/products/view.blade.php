@@ -10,6 +10,7 @@
     $bagistoProducts = $catalog['bySku'];
     $decantProduct = $maisonCatalogService->getDecantForSku((string) $product->sku, $bagistoProducts);
     $eavAttributes = $maisonCatalogService->getProductAttributes($product);
+    $productDossier = $maisonCatalogService->parseProductDossier($product, $eavAttributes);
 
     $currentProductData = [
         'id'               => $product->id,
@@ -25,6 +26,7 @@
         'capacity'         => $eavAttributes['capacity'],
         'concentration'    => $eavAttributes['concentration'],
         'fragranceFamily'  => $eavAttributes['fragranceFamily'],
+        'dossier'          => $productDossier,
     ];
 @endphp
 <!doctype html>
@@ -41,7 +43,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/shop-shell.css') }}">
-    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/product-detail-demo.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/product-detail-demo.css') }}?v=3">
     <script>
         window.MAISON_BAGISTO = {
             csrfToken: '{{ csrf_token() }}',
@@ -62,7 +64,7 @@
     <script defer src="{{ asset('themes/shop/default/maison/js/catalog-data.js') }}?v=4"></script>
     <script defer src="{{ asset('themes/shop/default/maison/js/cutout-map.js') }}?v=2"></script>
     <script defer src="{{ asset('themes/shop/default/maison/js/shop-shell.js') }}?v=6"></script>
-    <script defer src="{{ asset('themes/shop/default/maison/js/product-detail-bagisto.js') }}?v=6"></script>
+    <script defer src="{{ asset('themes/shop/default/maison/js/product-detail-bagisto.js') }}?v=7"></script>
 </head>
 <body id="top">
     <div class="grain" aria-hidden="true"></div>
@@ -197,6 +199,8 @@
             </div>
             <div class="chapters" id="p-chapters"></div>
         </section>
+
+        <section class="dossier" id="dossier"></section>
 
         <section class="related" id="related">
             <div class="related-head">

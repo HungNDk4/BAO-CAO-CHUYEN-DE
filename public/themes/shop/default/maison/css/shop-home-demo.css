@@ -453,8 +453,17 @@
 }
 
 .vitrine-item .bottle-stage {
-    height: 310px;
-    padding-bottom: 6px;
+    height: 300px;
+    padding-bottom: 8px;
+}
+
+.vitrine-item .bottle-stage img.cutout {
+    height: auto;
+    width: auto;
+    max-height: 252px;
+    max-width: 218px;
+    object-fit: contain;
+    image-rendering: -webkit-optimize-contrast;
 }
 
 .vitrine-item:not(.is-active) .bottle-stage img.cutout,

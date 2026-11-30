@@ -135,11 +135,11 @@
             }
 
             const curveX = offset === 0 ? 0 : offset * stepX * (1 - abs * 0.065);
-            const curveZ = abs === 0 ? 180 : abs === 1 ? 95 : abs === 2 ? 35 : 0;
-            const rotY = offset * -14;
-            const scale = abs === 0 ? 1.06 : abs === 1 ? 0.83 : abs === 2 ? 0.64 : 0.49;
-            const opacity = abs === 0 ? 1 : abs === 1 ? 0.78 : abs === 2 ? 0.46 : 0.18;
-            const blur = abs === 0 ? 0 : abs === 1 ? 0.5 : abs === 2 ? 1.5 : 2.6;
+            const curveZ = abs === 0 ? 150 : abs === 1 ? 80 : abs === 2 ? 30 : 0;
+            const rotY = offset * -13;
+            const scale = abs === 0 ? 1.04 : abs === 1 ? 0.84 : abs === 2 ? 0.66 : 0.50;
+            const opacity = abs === 0 ? 1 : abs === 1 ? 0.84 : abs === 2 ? 0.52 : 0.22;
+            const blur = abs <= 1 ? 0 : abs === 2 ? 0.8 : 1.6;
             const zIndex = 12 - abs * 2;
 
             node.style.setProperty('--v-x', `${Math.round(curveX)}px`);

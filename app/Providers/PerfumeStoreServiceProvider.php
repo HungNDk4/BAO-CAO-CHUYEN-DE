@@ -8,14 +8,19 @@ use Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
+use Webkul\CartRule\Repositories\CartRuleCouponRepository;
+use Webkul\CartRule\Repositories\CartRuleCouponUsageRepository;
+use Webkul\CartRule\Repositories\CartRuleCustomerRepository;
+use Webkul\CartRule\Repositories\CartRuleRepository;
+use Webkul\Customer\Repositories\CustomerAddressRepository;
 
 /**
- * Register custom Perfume Store routes and Vietnamese font overrides.
+ * Register custom Perfume Store routes, Vietnamese font overrides, and order lifecycle hooks.
  */
 class PerfumeStoreServiceProvider extends ServiceProvider
 {
     /**
-     * Bootstrap custom storefront routes and head font overrides.
+     * Bootstrap custom storefront routes, head font overrides, and order hooks.
      */
     public function boot(): void
     {
@@ -36,5 +41,105 @@ class PerfumeStoreServiceProvider extends ServiceProvider
 HTML;
             $viewRenderEventManager->addTemplate($html);
         });
+
+        Event::listen('sales.order.cancel.after', function (object $order): void {
+            $this->restoreVoucherUsageOnCancel($order);
+        });
+
+        Event::listen('checkout.order.save.after', function (object $order): void {
+            $this->rememberFirstCustomerAddress($order);
+        });
+    }
+
+    /**
+     * Restore CartRule and coupon usage counters when an order is canceled.
+     */
+    protected function restoreVoucherUsageOnCancel(object $order): void
+    {
+        $cartRuleIds = array_unique(array_filter(explode(',', (string) ($order->applied_cart_rule_ids ?? ''))));
+
+        if (! empty($cartRuleIds)) {
+            $cartRuleRepository = app(CartRuleRepository::class);
+            $cartRuleCustomerRepository = app(CartRuleCustomerRepository::class);
+
+            foreach ($cartRuleIds as $ruleId) {
+                $rule = $cartRuleRepository->find((int) $ruleId);
+
+                if ($rule && $rule->times_used > 0) {
+                    $rule->decrement('times_used');
+                }
+
+                if (! empty($order->customer_id)) {
+                    $ruleCustomer = $cartRuleCustomerRepository->findOneWhere([
+                        'customer_id' => $order->customer_id,
+                        'cart_rule_id' => (int) $ruleId,
+                    ]);
+
+                    if ($ruleCustomer && $ruleCustomer->times_used > 0) {
+                        $ruleCustomer->decrement('times_used');
+                    }
+                }
+            }
+        }
+
+        if (! empty($order->coupon_code)) {
+            $couponRepository = app(CartRuleCouponRepository::class);
+            $couponUsageRepository = app(CartRuleCouponUsageRepository::class);
+            $coupon = $couponRepository->findOneByField('code', $order->coupon_code);
+
+            if ($coupon && $coupon->times_used > 0) {
+                $coupon->decrement('times_used');
+            }
+
+            if ($coupon && ! empty($order->customer_id)) {
+                $couponUsage = $couponUsageRepository->findOneWhere([
+                    'customer_id' => $order->customer_id,
+                    'cart_rule_coupon_id' => $coupon->id,
+                ]);
+
+                if ($couponUsage && $couponUsage->times_used > 0) {
+                    $couponUsage->decrement('times_used');
+                }
+            }
+        }
+    }
+
+    /**
+     * Persist a customer's checkout billing address into their address book if none is saved yet.
+     */
+    protected function rememberFirstCustomerAddress(object $order): void
+    {
+        if (empty($order->customer_id)) {
+            return;
+        }
+
+        $addressRepository = app(CustomerAddressRepository::class);
+        $existing = $addressRepository->findWhere(['customer_id' => $order->customer_id]);
+
+        if ($existing->isNotEmpty()) {
+            return;
+        }
+
+        $billing = $order->billing_address;
+
+        if (! $billing) {
+            return;
+        }
+
+        $addressRepository->create([
+            'customer_id' => $order->customer_id,
+            'company_name' => $billing->company_name ?? '',
+            'first_name' => $billing->first_name ?? '',
+            'last_name' => $billing->last_name ?? '',
+            'email' => $billing->email ?? $order->customer_email ?? '',
+            'address' => is_array($billing->address) ? implode("\n", $billing->address) : (string) ($billing->address ?? ''),
+            'country' => $billing->country ?? 'VN',
+            'state' => $billing->state ?? '',
+            'city' => $billing->city ?? '',
+            'postcode' => $billing->postcode ?? '',
+            'phone' => $billing->phone ?? '',
+            'vat_id' => $billing->vat_id ?? '',
+            'default_address' => 1,
+        ]);
     }
 }

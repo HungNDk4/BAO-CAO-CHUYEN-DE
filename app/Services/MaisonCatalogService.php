@@ -272,6 +272,93 @@ class MaisonCatalogService
     }
 
     /**
+     * Parse structured story, fragrance notes, technical specs, usage, and guarantee from HTML description.
+     */
+    public function parseProductDossier(object $product, array $attributes): array
+    {
+        $rawHtml = (string) ($product->description ?? '');
+        $story = '';
+        $notes = ['top' => '', 'heart' => '', 'base' => ''];
+        $specs = [];
+        $usage = '';
+        $guarantee = '';
+
+        if (preg_match('/<div[^>]*story-section[^>]*>.*?<p[^>]*>(.*?)<\/p>/is', $rawHtml, $m)) {
+            $story = trim(html_entity_decode(strip_tags($m[1]), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+        }
+
+        if (preg_match('/<div[^>]*notes-section[^>]*>(.*?)<\/div>/is', $rawHtml, $m)) {
+            if (preg_match_all('/<li[^>]*>(.*?)<\/li>/is', $m[1], $items)) {
+                foreach ($items[1] as $li) {
+                    $line = trim(html_entity_decode(strip_tags($li), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+                    if (preg_match('/Hương đầu[^:]*:\s*(.+)$/iu', $line, $nm)) {
+                        $notes['top'] = trim($nm[1]);
+                    } elseif (preg_match('/Hương giữa[^:]*:\s*(.+)$/iu', $line, $nm)) {
+                        $notes['heart'] = trim($nm[1]);
+                    } elseif (preg_match('/Hương cuối[^:]*:\s*(.+)$/iu', $line, $nm)) {
+                        $notes['base'] = trim($nm[1]);
+                    }
+                }
+            }
+        }
+
+        if (preg_match_all('/<div>\s*<strong>([^<]+)<\/strong>\s*([^<]+)<\/div>/iu', $rawHtml, $specMatches, PREG_SET_ORDER)) {
+            foreach ($specMatches as $sm) {
+                $label = rtrim(trim(html_entity_decode($sm[1], ENT_QUOTES | ENT_HTML5, 'UTF-8')), ':');
+                $value = trim(html_entity_decode($sm[2], ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+                if ($label !== '' && $value !== '') {
+                    $specs[] = ['label' => $label, 'value' => $value];
+                }
+            }
+        }
+
+        if (preg_match('/<div[^>]*guarantee-section[^>]*>(.*?)<\/div>\s*<\/div>/is', $rawHtml, $m)) {
+            if (preg_match('/<p[^>]*>(.*?)<\/p>/is', $m[1], $pm)) {
+                $usage = trim(html_entity_decode(strip_tags($pm[1]), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+            }
+            if (preg_match('/<div[^>]*bg-green[^>]*>(.*?)<\/div>/is', $m[1], $gm)) {
+                $guarantee = trim(html_entity_decode(strip_tags($gm[1]), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+            }
+        }
+
+        if ($story === '') {
+            $plain = trim(html_entity_decode(strip_tags($rawHtml), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+            $story = $plain !== '' ? $plain : trim(html_entity_decode(strip_tags((string) $product->short_description), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+        }
+
+        if (empty($specs)) {
+            if (! empty($attributes['brand'])) {
+                $specs[] = ['label' => 'Thương hiệu', 'value' => $attributes['brand']];
+            }
+            if (! empty($attributes['concentration'])) {
+                $specs[] = ['label' => 'Nồng độ', 'value' => $attributes['concentration']];
+            }
+            if (! empty($attributes['capacity'])) {
+                $specs[] = ['label' => 'Dung tích', 'value' => $attributes['capacity']];
+            }
+            if (! empty($attributes['fragranceFamily'])) {
+                $specs[] = ['label' => 'Nhóm hương', 'value' => $attributes['fragranceFamily']];
+            }
+        }
+
+        if ($usage === '') {
+            $usage = 'Xịt trực tiếp lên các điểm mạch ấm như cổ tay, sau gáy và xương quai xanh cách da 12–15 cm; không chà xát để giữ trọn cấu trúc 3 tầng hương.';
+        }
+
+        if ($guarantee === '') {
+            $guarantee = 'Cam kết 100% sản phẩm chính hãng nguyên seal hoặc chiết trực tiếp từ chai gốc. Bồi hoàn 200% nếu phát hiện hàng giả.';
+        }
+
+        return [
+            'story' => $story,
+            'notes' => $notes,
+            'specs' => $specs,
+            'usage' => $usage,
+            'guarantee' => $guarantee,
+        ];
+    }
+
+    /**
      * Resolve an EAV attribute option label by option ID.
      */
     protected function resolveOptionLabel(mixed $optionId): string

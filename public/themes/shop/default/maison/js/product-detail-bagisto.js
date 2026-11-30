@@ -98,12 +98,15 @@
     const resolvedConcentration = (meta && meta.concentration) || current.concentration || 'Chính hãng';
     const resolvedFamily = current.fragranceFamily || meta?.categoryLabel || current.sku;
     const hasEditorial = Boolean(meta && meta.name && meta.italicPart);
+    const dossier = current.dossier || null;
+    const dossierNotes = dossier?.notes || {};
+    const conciseDesc = current.shortDescription || (meta ? meta.description : '') || (dossier?.story || '');
 
     if (hasEditorial) {
         if (eyebrowEl) eyebrowEl.textContent = `${resolvedBrand} · ${meta.collection || resolvedFamily}`;
         if (titleEl) titleEl.innerHTML = `${escapeHtml(meta.name)}<br><i>${escapeHtml(meta.italicPart)}</i>`;
-        if (subtitleEl) subtitleEl.textContent = meta.subtitle || current.shortDescription || 'Tuyển chọn chính hãng tại Maison P&H.';
-        if (descEl) descEl.textContent = current.description || current.shortDescription || meta.description || '';
+        if (subtitleEl) subtitleEl.textContent = meta.subtitle || 'Tuyển chọn chính hãng tại Maison P&H.';
+        if (descEl) descEl.textContent = conciseDesc;
     } else {
         const splitTitle = splitDisplayTitle(current.name);
         if (eyebrowEl) eyebrowEl.textContent = `${resolvedBrand} · ${resolvedFamily}`;
@@ -112,18 +115,24 @@
                 ? `${escapeHtml(splitTitle.main)}<br><i>${escapeHtml(splitTitle.italic)}</i>`
                 : escapeHtml(splitTitle.main);
         }
-        if (subtitleEl) subtitleEl.textContent = current.shortDescription || 'Tuyển chọn chính hãng tại Maison P&H.';
-        if (descEl) descEl.textContent = current.description || current.shortDescription || '';
+        if (subtitleEl) subtitleEl.textContent = `${resolvedBrand} · ${resolvedConcentration}`;
+        if (descEl) descEl.textContent = conciseDesc;
     }
 
+    const effectiveNotes = {
+        top: (meta?.notes?.top) || dossierNotes.top || '',
+        heart: (meta?.notes?.heart) || dossierNotes.heart || '',
+        base: (meta?.notes?.base) || dossierNotes.base || ''
+    };
+
     if (notesEl) {
-        const hasNotes = Boolean(meta && meta.notes && (meta.notes.top || meta.notes.heart || meta.notes.base));
+        const hasNotes = Boolean(effectiveNotes.top || effectiveNotes.heart || effectiveNotes.base);
         if (hasNotes) {
             notesEl.hidden = false;
             notesEl.innerHTML = `
-                <span><b>ĐẦU</b> <em>${escapeHtml(meta.notes.top || '—')}</em></span>
-                <span><b>GIỮA</b> <em>${escapeHtml(meta.notes.heart || '—')}</em></span>
-                <span><b>CUỐI</b> <em>${escapeHtml(meta.notes.base || '—')}</em></span>
+                <span><b>ĐẦU</b> <em>${escapeHtml(effectiveNotes.top || '—')}</em></span>
+                <span><b>GIỮA</b> <em>${escapeHtml(effectiveNotes.heart || '—')}</em></span>
+                <span><b>CUỐI</b> <em>${escapeHtml(effectiveNotes.base || '—')}</em></span>
             `;
         } else {
             const specRows = [
@@ -242,11 +251,84 @@
         chaptersEl.innerHTML = chapters.map((ch, idx) => `
             <article class="reveal" style="--reveal-delay:${idx * 90}ms">
                 <span class="number">0${idx + 1}</span>
-                <p class="moment">${ch.moment}</p>
-                <h3>${ch.title}</h3>
-                <p>${ch.text}</p>
+                <p class="moment">${escapeHtml(ch.moment)}</p>
+                <h3>${escapeHtml(ch.title)}</h3>
+                <p>${escapeHtml(ch.text)}</p>
             </article>
         `).join('');
+    }
+
+    const dossierEl = document.getElementById('dossier');
+    if (dossierEl && dossier) {
+        const specsList = Array.isArray(dossier.specs) ? dossier.specs : [];
+        const hasDossierNotes = Boolean(effectiveNotes.top || effectiveNotes.heart || effectiveNotes.base);
+        const pyramidBlock = hasDossierNotes
+            ? `
+                <div class="dossier-pyramid reveal">
+                    <p class="dossier-label">KIM TỰ THÁP 3 TẦNG HƯƠNG</p>
+                    <div class="dossier-pyramid-list">
+                        <div class="dossier-tier">
+                            <span class="dossier-tier-num">01</span>
+                            <span class="dossier-tier-name">Hương đầu</span>
+                            <span class="dossier-tier-notes">${escapeHtml(effectiveNotes.top || '—')}</span>
+                        </div>
+                        <div class="dossier-tier">
+                            <span class="dossier-tier-num">02</span>
+                            <span class="dossier-tier-name">Hương giữa</span>
+                            <span class="dossier-tier-notes">${escapeHtml(effectiveNotes.heart || '—')}</span>
+                        </div>
+                        <div class="dossier-tier">
+                            <span class="dossier-tier-num">03</span>
+                            <span class="dossier-tier-name">Hương cuối</span>
+                            <span class="dossier-tier-notes">${escapeHtml(effectiveNotes.base || '—')}</span>
+                        </div>
+                    </div>
+                </div>
+            `
+            : '';
+
+        const specsBlock = specsList.length
+            ? `
+                <div class="dossier-specs reveal" style="--reveal-delay:90ms">
+                    <p class="dossier-label">THÔNG SỐ KỸ THUẬT &amp; HOÀN CẢNH SỬ DỤNG</p>
+                    <div class="dossier-specs-grid">
+                        ${specsList.map((spec) => `
+                            <div class="dossier-spec-item">
+                                <span>${escapeHtml(spec.label)}</span>
+                                <strong>${escapeHtml(spec.value)}</strong>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `
+            : '';
+
+        dossierEl.innerHTML = `
+            <div class="dossier-inner">
+                <div class="dossier-header reveal">
+                    <div>
+                        <p class="eyebrow"><span></span> ATELIER DOSSIER · HỒ SƠ ĐIỀU HƯƠNG</p>
+                        <h2>Câu chuyện &amp; bản sắc của <i>${escapeHtml(current.name)}</i></h2>
+                    </div>
+                    <span class="dossier-stamp">SKU · ${escapeHtml(current.sku)}</span>
+                </div>
+                <div class="dossier-grid">
+                    <div class="dossier-story-card reveal">
+                        <p class="dossier-label">CÂU CHUYỆN &amp; CẢM HỨNG MÙI HƯƠNG</p>
+                        <blockquote class="dossier-quote">${escapeHtml(dossier.story || conciseDesc)}</blockquote>
+                        <div class="dossier-ritual">
+                            <p class="dossier-label">NGHI THỨC LƯU HƯƠNG &amp; BẢO QUẢN</p>
+                            <p>${escapeHtml(dossier.usage || '')}</p>
+                        </div>
+                        <div class="dossier-guarantee">${escapeHtml(dossier.guarantee || '')}</div>
+                    </div>
+                    <div class="dossier-right">
+                        ${pyramidBlock}
+                        ${specsBlock}
+                    </div>
+                </div>
+            </div>
+        `;
     }
 
     const relatedEl = document.getElementById('related-shelf');
