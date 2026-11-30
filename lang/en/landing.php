@@ -25,4 +25,5 @@ return [
     'floor' => 'On the seabed',
     'floor_story' => 'A piece of wood rests in the sand. Water has smoothed every edge, but its grain still holds the warmth of the forest.',
     'discover' => 'Discover',
+    'rotate_hint' => 'Glide cursor to rotate 360°',
 ];

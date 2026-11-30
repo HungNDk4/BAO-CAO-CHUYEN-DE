@@ -12,6 +12,7 @@
     const statusText = document.querySelector('.status');
     const slides = [...document.querySelectorAll('.chapter-slide')];
     const jumpTriggers = [...document.querySelectorAll('[data-chapter-jump]')];
+    const bottleStageEls = [...document.querySelectorAll('.bottle-stage')];
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
     const txVideos = {
@@ -38,6 +39,215 @@
         { id: 'bleu', frame: 92 },
         { id: 'santal', frame: frameCount - 1 },
     ];
+
+    function createBottleTurntable(stageEl) {
+        const bCanvas = stageEl.querySelector('.bottle-360-canvas');
+        const bCtx = bCanvas ? bCanvas.getContext('2d') : null;
+        const base = stageEl.dataset.frameBase || '';
+        const count = Math.max(1, Number(stageEl.dataset.frameCount || 48));
+        const chapterIndex = Number(stageEl.dataset.chapterIndex || 0);
+        const imgs = new Array(count).fill(null);
+        const loaded = new Array(count).fill(false);
+
+        let startedPreload = false;
+        let active = false;
+        let hovering = false;
+        let dragging = false;
+        let lastPointerX = 0;
+        let currentAngle = 0;
+        let targetAngle = 0;
+        let dragOffset = 0;
+        let rafId = null;
+
+        function pad2(n) {
+            return String(n).padStart(2, '0');
+        }
+
+        function loadSingle(idx) {
+            if (!base || idx < 0 || idx >= count || imgs[idx]) return;
+            const img = new Image();
+            img.decoding = 'async';
+            img.onload = () => {
+                loaded[idx] = true;
+                if (idx === 0 || active) {
+                    drawAngle(currentAngle);
+                }
+            };
+            img.src = `${base}${pad2(idx)}.webp`;
+            imgs[idx] = img;
+        }
+
+        function preloadAll() {
+            if (startedPreload) return;
+            startedPreload = true;
+            for (let i = 0; i < count; i += 4) {
+                loadSingle(i);
+            }
+            let cursor = 0;
+            function stepLoad() {
+                let batch = 0;
+                while (cursor < count && batch < 8) {
+                    if (!imgs[cursor]) {
+                        loadSingle(cursor);
+                        batch += 1;
+                    }
+                    cursor += 1;
+                }
+                if (cursor < count) {
+                    setTimeout(stepLoad, 35);
+                }
+            }
+            setTimeout(stepLoad, 40);
+        }
+
+        function nearestLoaded(idx) {
+            const wrapped = ((idx % count) + count) % count;
+            if (loaded[wrapped]) return imgs[wrapped];
+            for (let d = 1; d < count; d += 1) {
+                const prev = ((wrapped - d) % count + count) % count;
+                if (loaded[prev]) return imgs[prev];
+                const next = (wrapped + d) % count;
+                if (loaded[next]) return imgs[next];
+            }
+            return null;
+        }
+
+        function drawAngle(angle) {
+            if (!bCtx || !bCanvas) return;
+            const wrapped = ((angle % count) + count) % count;
+            const nearestIdx = Math.round(wrapped) % count;
+            const img = nearestLoaded(nearestIdx);
+            if (!img) return;
+
+            bCtx.clearRect(0, 0, bCanvas.width, bCanvas.height);
+            bCtx.globalAlpha = 1;
+            bCtx.drawImage(img, 0, 0, bCanvas.width, bCanvas.height);
+        }
+
+        function shortestDelta(fromVal, toVal) {
+            let diff = ((toVal - fromVal) % count + count) % count;
+            if (diff > count / 2) diff -= count;
+            return diff;
+        }
+
+        function tick(now) {
+            if (!active) {
+                rafId = null;
+                return;
+            }
+
+            let desired = targetAngle;
+            if (!hovering && !dragging) {
+                const sway = reducedMotion.matches ? 0 : Math.sin(now / 1650 + chapterIndex) * 1.45;
+                desired = dragOffset + sway;
+            }
+
+            const delta = shortestDelta(currentAngle, desired);
+            const damping = dragging ? 0.24 : hovering ? 0.085 : 0.045;
+            if (Math.abs(delta) > 0.004) {
+                currentAngle = ((currentAngle + delta * damping) % count + count) % count;
+                drawAngle(currentAngle);
+            } else if (!hovering && !dragging) {
+                currentAngle = ((desired) % count + count) % count;
+                drawAngle(currentAngle);
+            }
+
+            rafId = requestAnimationFrame(tick);
+        }
+
+        function updateTiltAndGlow(clientX, clientY) {
+            const rect = stageEl.getBoundingClientRect();
+            const nx = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
+            const ny = Math.max(0, Math.min(1, (clientY - rect.top) / Math.max(1, rect.height)));
+            stageEl.style.setProperty('--mx', `${(nx * 100).toFixed(1)}%`);
+            stageEl.style.setProperty('--my', `${(ny * 100).toFixed(1)}%`);
+            stageEl.style.setProperty('--tilt-x', `${((0.5 - ny) * 9).toFixed(2)}deg`);
+            stageEl.style.setProperty('--tilt-y', `${((nx - 0.5) * 10).toFixed(2)}deg`);
+            return nx;
+        }
+
+        stageEl.addEventListener('pointerenter', (event) => {
+            if (event.pointerType !== 'mouse') return;
+            preloadAll();
+            hovering = true;
+            stageEl.classList.add('is-hovering', 'has-interacted');
+            const nx = updateTiltAndGlow(event.clientX, event.clientY);
+            targetAngle = dragOffset + (nx - 0.5) * count;
+        });
+
+        stageEl.addEventListener('pointermove', (event) => {
+            if (dragging) {
+                const dx = event.clientX - lastPointerX;
+                lastPointerX = event.clientX;
+                dragOffset = ((dragOffset + dx * 0.14) % count + count) % count;
+                targetAngle = dragOffset;
+                updateTiltAndGlow(event.clientX, event.clientY);
+                return;
+            }
+            if (!hovering || event.pointerType !== 'mouse') return;
+            const nx = updateTiltAndGlow(event.clientX, event.clientY);
+            targetAngle = dragOffset + (nx - 0.5) * count;
+        });
+
+        stageEl.addEventListener('pointerleave', () => {
+            hovering = false;
+            dragging = false;
+            stageEl.classList.remove('is-hovering');
+            stageEl.style.setProperty('--tilt-x', '0deg');
+            stageEl.style.setProperty('--tilt-y', '0deg');
+            targetAngle = dragOffset;
+        });
+
+        stageEl.addEventListener('pointerdown', (event) => {
+            preloadAll();
+            dragging = true;
+            lastPointerX = event.clientX;
+            stageEl.classList.add('is-hovering', 'has-interacted');
+            try {
+                stageEl.setPointerCapture(event.pointerId);
+            } catch {
+            }
+        });
+
+        stageEl.addEventListener('pointerup', (event) => {
+            dragging = false;
+            try {
+                stageEl.releasePointerCapture(event.pointerId);
+            } catch {
+            }
+        });
+
+        loadSingle(0);
+
+        return {
+            chapterIndex,
+            preloadAll,
+            setActive(isActive) {
+                active = isActive && !document.hidden;
+                if (active) {
+                    preloadAll();
+                    drawAngle(currentAngle);
+                    if (!rafId) {
+                        rafId = requestAnimationFrame(tick);
+                    }
+                } else if (rafId) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+            },
+        };
+    }
+
+    const turntables = bottleStageEls.map(createBottleTurntable);
+
+    function syncTurntables(chapterIdx) {
+        turntables.forEach((tt) => {
+            tt.setActive(tt.chapterIndex === chapterIdx);
+            if (tt.chapterIndex === chapterIdx + 1 || tt.chapterIndex === chapterIdx) {
+                tt.preloadAll();
+            }
+        });
+    }
 
     function createSeamlessDeck(primaryVideo) {
         if (!primaryVideo || !plane) return null;
@@ -174,6 +384,7 @@
     let activeTxVideo = null;
     let lastWheelAt = 0;
     let touchStartY = null;
+    let touchStartX = null;
     let currentFramePos = 0;
 
     function padFrame(index) {
@@ -373,6 +584,7 @@
         decks.forEach((deck) => deck?.stop(false));
         singleVideos.forEach((vid) => vid.pause());
         if (activeTxVideo) activeTxVideo.pause();
+        turntables.forEach((tt) => tt.setActive(false));
     }
 
     function warmChapterMedia(index) {
@@ -420,6 +632,7 @@
         }
         activateRestingMedia(targetIndex);
         setActiveSlide(targetIndex);
+        syncTurntables(targetIndex);
         document.body.dataset.oceanDepth = String(Math.min(1, (currentFramePos / (frameCount - 1)) * 3.1));
         if (gem) {
             gem.hidden = opened || targetIndex !== 0;
@@ -465,6 +678,7 @@
             if (!revealedSlide && rawT >= 0.74) {
                 revealedSlide = true;
                 setActiveSlide(toIndex);
+                syncTurntables(toIndex);
             }
 
             const progress = currentFramePos / (frameCount - 1);
@@ -530,6 +744,7 @@
             if (!revealedSlide && ratio >= 0.78) {
                 revealedSlide = true;
                 setActiveSlide(toIndex);
+                syncTurntables(toIndex);
             }
 
             document.body.dataset.oceanDepth = String(startDepth + (endDepth - startDepth) * easeInOutSine(ratio));
@@ -567,6 +782,7 @@
 
         isTransitioning = true;
         document.body.classList.add('is-diving');
+        turntables.forEach((tt) => tt.setActive(false));
         if (gem) gem.hidden = true;
         if (statusText) statusText.textContent = '';
 
@@ -629,18 +845,22 @@
     window.addEventListener('touchstart', (event) => {
         if (event.touches.length !== 1) return;
         touchStartY = event.touches[0].clientY;
+        touchStartX = event.touches[0].clientX;
     }, { passive: true });
 
     window.addEventListener('touchend', (event) => {
         if (touchStartY === null || isTransitioning) return;
         const endY = event.changedTouches[0]?.clientY;
-        if (typeof endY !== 'number') return;
-        const delta = touchStartY - endY;
+        const endX = event.changedTouches[0]?.clientX;
+        if (typeof endY !== 'number' || typeof endX !== 'number') return;
+        const deltaY = touchStartY - endY;
+        const deltaX = Math.abs(touchStartX - endX);
         touchStartY = null;
-        if (Math.abs(delta) < 42) return;
-        if (delta > 0 && currentChapter < chapterConfig.length - 1) {
+        touchStartX = null;
+        if (deltaX > Math.abs(deltaY) || Math.abs(deltaY) < 42) return;
+        if (deltaY > 0 && currentChapter < chapterConfig.length - 1) {
             goToChapter(currentChapter + 1, false);
-        } else if (delta < 0 && currentChapter > 0) {
+        } else if (deltaY < 0 && currentChapter > 0) {
             goToChapter(currentChapter - 1, false);
         }
     }, { passive: true });
@@ -678,12 +898,14 @@
             pauseAllMedia();
         } else if (!isTransitioning) {
             activateRestingMedia(currentChapter);
+            syncTurntables(currentChapter);
         }
     });
 
     reducedMotion.addEventListener('change', () => {
         if (!isTransitioning) {
             activateRestingMedia(currentChapter);
+            syncTurntables(currentChapter);
         }
     });
 

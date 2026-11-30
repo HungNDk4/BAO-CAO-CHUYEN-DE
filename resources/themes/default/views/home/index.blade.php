@@ -40,8 +40,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/ocean/ocean-story.css') }}?v=12">
-    <script defer src="{{ asset('themes/shop/default/maison/ocean/ocean-story.js') }}?v=10"></script>
+    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/ocean/ocean-story.css') }}?v=15">
+    <script defer src="{{ asset('themes/shop/default/maison/ocean/ocean-story.js') }}?v=13"></script>
     <script defer src="{{ asset('themes/shop/default/maison/ocean/ocean-audio.js') }}?v=3"></script>
 </head>
 <body class="guided-ocean" data-ocean-depth="0">
@@ -51,8 +51,8 @@
             <video id="reveal" src="{{ route('shop.maison.media', 'ocean/preview-media/fracture.mp4') }}" muted playsinline preload="auto"></video>
             <video id="bottle" src="{{ route('shop.maison.media', 'ocean/preview-media/bottle-loop.mp4') }}" muted loop playsinline preload="metadata"></video>
             <video id="shallow" src="{{ route('shop.maison.media', 'ocean/preview-media/shallow-loop.mp4') }}" muted playsinline preload="metadata"></video>
-            <video id="rift" src="{{ route('shop.maison.media', 'ocean/rift-anchored.mp4') }}" muted playsinline preload="metadata"></video>
-            <video id="floor" src="{{ route('shop.maison.media', 'ocean/floor-anchored.mp4') }}" muted playsinline preload="metadata"></video>
+            <video id="rift" src="{{ route('shop.maison.media', 'ocean/rift-anchored.mp4') }}?v=2" muted playsinline preload="metadata"></video>
+            <video id="floor" src="{{ route('shop.maison.media', 'ocean/floor-anchored.mp4') }}?v=2" muted playsinline preload="metadata"></video>
             <video id="tx-submerge" class="tx-video" src="{{ route('shop.maison.media', 'ocean/preview-media/submerge.mp4') }}" muted playsinline preload="auto"></video>
             <video id="tx-bottle-submerge" class="tx-video" src="{{ route('shop.maison.media', 'ocean/preview-media/bottle-submerge.mp4') }}" muted playsinline preload="none"></video>
             <video id="tx-approach-rift" class="tx-video" src="{{ route('shop.maison.media', 'ocean/approach-rift.mp4') }}" muted playsinline preload="none"></video>
@@ -100,7 +100,7 @@
             <a href="#profondo" class="down" data-chapter-jump="1">↓ &nbsp; {{ trans('landing.dive') }}</a>
         </section>
 
-        <section class="chapter-slide" id="profondo" data-chapter="1" aria-hidden="true">
+        <section class="chapter-slide chapter-showcase" id="profondo" data-chapter="1" aria-hidden="true">
             <div class="chapter-inner">
                 <p class="place">{{ trans('landing.surface') }}</p>
                 <h2>Acqua di Giò<br><i>Profondo</i></h2>
@@ -110,9 +110,24 @@
                     <span>{{ trans('landing.discover') }} Profondo ↗</span>
                 </a>
             </div>
+            <div
+                class="bottle-stage bottle-stage--profondo"
+                data-bottle-id="profondo"
+                data-chapter-index="1"
+                data-frame-base="{{ asset('themes/shop/default/maison/ocean/turntable/profondo/f_') }}"
+                data-frame-count="48"
+                aria-label="Acqua di Giò Profondo 360°"
+            >
+                <div class="bottle-aura" aria-hidden="true"></div>
+                <div class="bottle-float-wrap">
+                    <canvas class="bottle-360-canvas" width="420" height="520"></canvas>
+                    <div class="bottle-sheen" aria-hidden="true"></div>
+                </div>
+                <span class="bottle-hint">{{ trans('landing.rotate_hint') }}</span>
+            </div>
         </section>
 
-        <section class="chapter-slide" id="bleu" data-chapter="2" aria-hidden="true">
+        <section class="chapter-slide chapter-showcase" id="bleu" data-chapter="2" aria-hidden="true">
             <div class="chapter-inner">
                 <p class="place">{{ trans('landing.rift') }}</p>
                 <h2>Bleu de <i>Chanel</i></h2>
@@ -122,9 +137,24 @@
                     <span>{{ trans('landing.discover') }} Bleu de Chanel ↗</span>
                 </a>
             </div>
+            <div
+                class="bottle-stage bottle-stage--bleu"
+                data-bottle-id="bleu"
+                data-chapter-index="2"
+                data-frame-base="{{ asset('themes/shop/default/maison/ocean/turntable/bleu/f_') }}"
+                data-frame-count="48"
+                aria-label="Bleu de Chanel Parfum 360°"
+            >
+                <div class="bottle-aura" aria-hidden="true"></div>
+                <div class="bottle-float-wrap">
+                    <canvas class="bottle-360-canvas" width="420" height="520"></canvas>
+                    <div class="bottle-sheen" aria-hidden="true"></div>
+                </div>
+                <span class="bottle-hint">{{ trans('landing.rotate_hint') }}</span>
+            </div>
         </section>
 
-        <section class="chapter-slide" id="santal" data-chapter="3" aria-hidden="true">
+        <section class="chapter-slide chapter-showcase" id="santal" data-chapter="3" aria-hidden="true">
             <div class="chapter-inner">
                 <p class="place">{{ trans('landing.floor') }}</p>
                 <h2>Santal <i>33</i></h2>
@@ -133,6 +163,21 @@
                     <img src="{{ asset('themes/shop/default/maison/ocean/le-labo-santal-33.png') }}" alt="Santal 33">
                     <span>{{ trans('landing.discover') }} Santal 33 ↗</span>
                 </a>
+            </div>
+            <div
+                class="bottle-stage bottle-stage--santal"
+                data-bottle-id="santal"
+                data-chapter-index="3"
+                data-frame-base="{{ asset('themes/shop/default/maison/ocean/turntable/santal/f_') }}"
+                data-frame-count="48"
+                aria-label="Le Labo Santal 33 360°"
+            >
+                <div class="bottle-aura" aria-hidden="true"></div>
+                <div class="bottle-float-wrap">
+                    <canvas class="bottle-360-canvas" width="420" height="520"></canvas>
+                    <div class="bottle-sheen" aria-hidden="true"></div>
+                </div>
+                <span class="bottle-hint">{{ trans('landing.rotate_hint') }}</span>
             </div>
             <div class="seabed-links">
                 <a href="{{ route('shop.order_tracking.index') }}">{{ trans('perfume.tracking.title') }}</a>

@@ -25,4 +25,5 @@ return [
     'floor' => 'Dưới đáy biển',
     'floor_story' => 'Một mẩu gỗ nằm yên dưới cát. Nước đã mài nhẵn từng góc cạnh, nhưng trong vân gỗ còn chút ấm của khu rừng cũ.',
     'discover' => 'Khám phá',
+    'rotate_hint' => 'Lướt chuột để xoay 360°',
 ];
