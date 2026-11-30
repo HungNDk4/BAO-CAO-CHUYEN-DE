@@ -1,0 +1,625 @@
+(function () {
+    const CART_KEY = 'maison_ph_cart_v1';
+    const editorialList = window.MAISON_CATALOG || [];
+    const bagisto = window.MAISON_BAGISTO || null;
+
+    let catalog = editorialList;
+
+    if (bagisto && Array.isArray(bagisto.dbItems) && bagisto.dbItems.length > 0) {
+        const editorialBySku = Object.fromEntries(editorialList.map((item) => [item.sku, item]));
+        catalog = bagisto.dbItems.map((dbItem) => {
+            const ed = editorialBySku[dbItem.sku] || {};
+            return {
+                ...ed,
+                id: dbItem.id,
+                inStock: dbItem.inStock,
+                sku: dbItem.sku,
+                fullName: dbItem.fullName || ed.fullName || dbItem.sku,
+                url: dbItem.url,
+                price: dbItem.price > 0 ? Number(dbItem.price) : (ed.price || 0),
+                image: ed.transparent ? ed.image : (dbItem.image || ed.image || ''),
+                transparent: Boolean(ed.transparent),
+                category: dbItem.category || ed.category || 'niche',
+                categoryLabel: dbItem.categoryLabel || ed.categoryLabel || 'Tuyển chọn',
+                brand: ed.brand || 'MAISON P&H',
+                concentration: ed.concentration || '',
+                volume: ed.volume || '',
+                hoverNote: ed.hoverNote || dbItem.shortDescription || 'Tuyển chọn chính hãng tại Maison P&H.',
+                moods: ed.moods || [],
+                notes: ed.notes || { top: '', heart: '', base: '' }
+            };
+        });
+        window.MAISON_CATALOG = catalog;
+    } else if (bagisto && bagisto.products) {
+        catalog.forEach((item) => {
+            const dbItem = bagisto.products[item.sku];
+            if (dbItem) {
+                item.id = dbItem.id;
+                item.inStock = dbItem.inStock;
+                item.url = dbItem.url;
+                if (dbItem.price > 0) item.price = Number(dbItem.price);
+                if (dbItem.name) item.fullName = dbItem.name;
+            } else if (bagisto.searchUrl) {
+                item.url = `${bagisto.searchUrl}?query=${encodeURIComponent(item.fullName)}`;
+            }
+        });
+    }
+
+    function formatVND(amount) {
+        return Number(amount).toLocaleString('vi-VN') + ' ₫';
+    }
+
+    function getCart() {
+        try {
+            const raw = localStorage.getItem(CART_KEY);
+            return raw ? JSON.parse(raw) : [];
+        } catch {
+            return [];
+        }
+    }
+
+    function saveCart(items) {
+        localStorage.setItem(CART_KEY, JSON.stringify(items));
+        renderCart();
+    }
+
+    async function addToCart(sku, variantLabel, unitPrice, qty = 1) {
+        const product = catalog.find((p) => p.sku === sku);
+        if (!product) return;
+
+        if (bagisto && bagisto.cartStoreUrl) {
+            if (!product.id || product.inStock === false) {
+                showToast('Tạm thời chưa thể đặt sản phẩm này.');
+                return;
+            }
+            try {
+                const res = await fetch(bagisto.cartStoreUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': bagisto.csrfToken
+                    },
+                    body: JSON.stringify({
+                        product_id: product.id,
+                        quantity: qty
+                    })
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    showToast(data.message || `Đã thêm ${product.fullName} vào giỏ hàng`);
+                    await renderBagistoCart();
+                    return;
+                }
+                showToast(data.message || 'Không thể thêm sản phẩm vào giỏ hàng.');
+                return;
+            } catch {
+                showToast('Lỗi kết nối giỏ hàng, vui lòng thử lại.');
+                return;
+            }
+        }
+
+        const items = getCart();
+        const existing = items.find((i) => i.sku === sku && i.variant === variantLabel);
+        if (existing) {
+            existing.qty += qty;
+        } else {
+            items.push({
+                sku,
+                variant: variantLabel,
+                price: unitPrice,
+                qty
+            });
+        }
+        saveCart(items);
+        showToast(`Đã thêm ${product.fullName} (${variantLabel}) vào túi`);
+    }
+
+    let toastTimer;
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    async function renderBagistoCart() {
+        if (!bagisto || !bagisto.cartIndexUrl) return;
+        try {
+            const res = await fetch(bagisto.cartIndexUrl, { headers: { 'Accept': 'application/json' } });
+            const json = await res.json();
+            const cart = json.data;
+            const items = cart?.items || [];
+            const totalQty = cart?.items_qty || items.reduce((s, i) => s + Number(i.quantity || 0), 0);
+            const subtotal = Number(cart?.sub_total || 0);
+
+            document.querySelectorAll('.bag-count').forEach((el) => {
+                el.textContent = totalQty;
+            });
+
+            const container = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-subtotal');
+            const shipTextEl = document.getElementById('cart-shipping-text');
+            const shipFillEl = document.getElementById('cart-shipping-fill');
+            if (!container || !totalEl) return;
+
+            updateShippingBanner(shipTextEl, shipFillEl, subtotal);
+
+            totalEl.textContent = cart?.formatted_sub_total || formatVND(subtotal);
+
+            if (items.length === 0) {
+                container.innerHTML = `
+                    <div class="cart-empty">
+                        <p>Túi hương của bạn đang trống.</p>
+                        <span>Hãy chọn một mùi hương từ tủ nước hoa để bắt đầu.</span>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = items.map((item) => {
+                const matched = catalog.find((c) => c.sku === item.sku);
+                const imgSrc = matched?.image || item.base_image?.small_image_url || '';
+                const rawKey = item.product_url_key || '';
+                const fallbackUrl = rawKey ? (rawKey.startsWith('/') || rawKey.startsWith('http') ? rawKey : `/${rawKey}`) : '#';
+                const url = matched?.url || fallbackUrl;
+                return `
+                    <div class="cart-item" data-cart-row="${item.id}">
+                        <div class="cart-item-img ${matched?.transparent ? '' : 'studio'}">
+                            <img src="${imgSrc}" alt="${item.name}">
+                        </div>
+                        <div class="cart-item-meta">
+                            <small>${matched?.brand || 'MAISON P&H'}</small>
+                            <strong><a href="${url}">${item.name}</a></strong>
+                            <span>${item.formatted_price || formatVND(item.price)}</span>
+                            <div class="cart-item-qty">
+                                <button type="button" data-bg-dec="${item.id}" data-qty="${item.quantity}" aria-label="Giảm">−</button>
+                                <span data-bg-qty="${item.id}">${item.quantity}</span>
+                                <button type="button" data-bg-inc="${item.id}" data-qty="${item.quantity}" aria-label="Tăng">+</button>
+                            </div>
+                        </div>
+                        <div class="cart-item-price">
+                            <strong>${item.formatted_total || formatVND(item.total)}</strong>
+                            <button type="button" class="cart-item-remove" data-bg-remove="${item.id}">Xóa</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            container.querySelectorAll('[data-bg-dec]').forEach((btn) => {
+                btn.addEventListener('click', () => enqueueCartDelta(btn.dataset.bgDec, -1, Number(btn.dataset.qty)));
+            });
+
+            container.querySelectorAll('[data-bg-inc]').forEach((btn) => {
+                btn.addEventListener('click', () => enqueueCartDelta(btn.dataset.bgInc, 1, Number(btn.dataset.qty)));
+            });
+
+            container.querySelectorAll('[data-bg-remove]').forEach((btn) => {
+                btn.addEventListener('click', () => enqueueCartRemove(btn.dataset.bgRemove));
+            });
+        } catch {
+            // Keep UI quiet on network hiccup
+        }
+    }
+
+    const cartItemQueues = new Map();
+    const pendingQtyByItem = new Map();
+    const pendingOpsByItem = new Map();
+
+    function updateShippingBanner(shipTextEl, shipFillEl, subtotal) {
+        if (!shipTextEl || !shipFillEl) return;
+        const info = bagisto?.shippingInfo || {
+            freeShippingThreshold: null,
+            flatRateActive: false,
+            flatRate: 0,
+            flatRateType: 'per_order',
+            flatRateTitle: 'Giao hàng tiêu chuẩn'
+        };
+        const threshold = info.freeShippingThreshold;
+
+        if (threshold === null || threshold === undefined) {
+            if (info.flatRateActive && info.flatRate > 0) {
+                const suffix = info.flatRateType === 'per_unit' ? ' / sản phẩm' : ' / đơn';
+                shipTextEl.textContent = `${info.flatRateTitle}: ${formatVND(info.flatRate)}${suffix}`;
+            } else {
+                shipTextEl.textContent = 'Phí vận chuyển được tính theo phương thức giao hàng khi thanh toán';
+            }
+            shipFillEl.style.width = '0%';
+            return;
+        }
+
+        if (threshold === 0 || subtotal >= threshold) {
+            shipTextEl.innerHTML = 'Bạn đã đạt điều kiện <strong>Miễn phí vận chuyển toàn quốc</strong>';
+            shipFillEl.style.width = '100%';
+        } else if (subtotal === 0) {
+            shipTextEl.textContent = `Miễn phí giao hàng toàn quốc cho đơn từ ${formatVND(threshold)}`;
+            shipFillEl.style.width = '0%';
+        } else {
+            const remain = threshold - subtotal;
+            shipTextEl.innerHTML = `Thêm <strong>${formatVND(remain)}</strong> để được miễn phí vận chuyển`;
+            shipFillEl.style.width = Math.min(100, Math.round((subtotal / threshold) * 100)) + '%';
+        }
+    }
+
+    function enqueueCartTask(id, taskFn) {
+        const key = String(id);
+        pendingOpsByItem.set(key, (pendingOpsByItem.get(key) || 0) + 1);
+        const prev = cartItemQueues.get(key) || Promise.resolve();
+        const next = prev.then(taskFn).catch(() => {}).finally(() => {
+            const left = (pendingOpsByItem.get(key) || 1) - 1;
+            if (left <= 0) {
+                pendingOpsByItem.delete(key);
+                pendingQtyByItem.delete(key);
+                cartItemQueues.delete(key);
+                renderBagistoCart();
+            } else {
+                pendingOpsByItem.set(key, left);
+            }
+        });
+        cartItemQueues.set(key, next);
+    }
+
+    function enqueueCartDelta(id, delta, baseQty) {
+        const key = String(id);
+        const current = pendingQtyByItem.has(key) ? pendingQtyByItem.get(key) : baseQty;
+        const targetQty = Math.max(0, current + delta);
+        pendingQtyByItem.set(key, targetQty);
+
+        const qtySpan = document.querySelector(`[data-bg-qty="${key}"]`);
+        if (qtySpan && targetQty > 0) {
+            qtySpan.textContent = targetQty;
+        }
+
+        enqueueCartTask(key, async () => {
+            if (targetQty <= 0) {
+                const res = await fetch(bagisto.cartDestroyUrl, {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': bagisto.csrfToken },
+                    body: JSON.stringify({ cart_item_id: key })
+                });
+                const data = await res.json().catch(() => null);
+                if (!res.ok) {
+                    showToast(data?.message || 'Không thể xóa sản phẩm khỏi giỏ hàng.');
+                }
+                return;
+            }
+
+            const res = await fetch(bagisto.cartUpdateUrl, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': bagisto.csrfToken },
+                body: JSON.stringify({ qty: { [key]: targetQty } })
+            });
+            const data = await res.json().catch(() => null);
+            if (!res.ok) {
+                showToast(data?.message || 'Số lượng yêu cầu vượt quá tồn kho hiện có.');
+            }
+        });
+    }
+
+    function enqueueCartRemove(id) {
+        const key = String(id);
+        pendingQtyByItem.set(key, 0);
+        enqueueCartTask(key, async () => {
+            const res = await fetch(bagisto.cartDestroyUrl, {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': bagisto.csrfToken },
+                body: JSON.stringify({ cart_item_id: key })
+            });
+            const data = await res.json().catch(() => null);
+            if (!res.ok) {
+                showToast(data?.message || 'Không thể xóa sản phẩm khỏi giỏ hàng.');
+            }
+        });
+    }
+
+    function renderCart() {
+        if (bagisto && bagisto.cartIndexUrl) {
+            renderBagistoCart();
+            return;
+        }
+        const items = getCart();
+        const totalQty = items.reduce((sum, i) => sum + i.qty, 0);
+        const subtotal = items.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+        document.querySelectorAll('.bag-count').forEach((el) => {
+            el.textContent = totalQty;
+        });
+
+        const container = document.getElementById('cart-items');
+        const totalEl = document.getElementById('cart-subtotal');
+        const shipTextEl = document.getElementById('cart-shipping-text');
+        const shipFillEl = document.getElementById('cart-shipping-fill');
+        if (!container || !totalEl) return;
+
+        updateShippingBanner(shipTextEl, shipFillEl, subtotal);
+
+        totalEl.textContent = formatVND(subtotal);
+
+        if (items.length === 0) {
+            container.innerHTML = `
+                <div class="cart-empty">
+                    <p>Túi hương của bạn đang trống.</p>
+                    <span>Hãy chọn một mùi hương từ tủ nước hoa để bắt đầu.</span>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = items.map((item, idx) => {
+            const p = catalog.find((c) => c.sku === item.sku);
+            if (!p) return '';
+            return `
+                <div class="cart-item">
+                    <div class="cart-item-img ${p.transparent ? '' : 'studio'}">
+                        <img src="${p.image}" alt="${p.fullName}">
+                    </div>
+                    <div class="cart-item-meta">
+                        <small>${p.brand}</small>
+                        <strong><a href="product-detail-demo.html?sku=${p.sku}">${p.fullName}</a></strong>
+                        <span>${item.variant}</span>
+                        <div class="cart-item-qty">
+                            <button type="button" data-cart-dec="${idx}" aria-label="Giảm">−</button>
+                            <span>${item.qty}</span>
+                            <button type="button" data-cart-inc="${idx}" aria-label="Tăng">+</button>
+                        </div>
+                    </div>
+                    <div class="cart-item-price">
+                        <strong>${formatVND(item.price * item.qty)}</strong>
+                        <button type="button" class="cart-item-remove" data-cart-remove="${idx}">Xóa</button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        container.querySelectorAll('[data-cart-dec]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const idx = Number(btn.dataset.cartDec);
+                const next = getCart();
+                if (next[idx].qty > 1) {
+                    next[idx].qty -= 1;
+                } else {
+                    next.splice(idx, 1);
+                }
+                saveCart(next);
+            });
+        });
+
+        container.querySelectorAll('[data-cart-inc]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const idx = Number(btn.dataset.cartInc);
+                const next = getCart();
+                next[idx].qty += 1;
+                saveCart(next);
+            });
+        });
+
+        container.querySelectorAll('[data-cart-remove]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const idx = Number(btn.dataset.cartRemove);
+                const next = getCart();
+                next.splice(idx, 1);
+                saveCart(next);
+            });
+        });
+    }
+
+    function openCart() {
+        document.getElementById('cart-backdrop')?.classList.add('open');
+        document.getElementById('cart-drawer')?.classList.add('open');
+    }
+
+    function closeCart() {
+        document.getElementById('cart-backdrop')?.classList.remove('open');
+        document.getElementById('cart-drawer')?.classList.remove('open');
+    }
+
+    function renderSearchOverlay(query = '') {
+        const grid = document.getElementById('overlay-search-results');
+        if (!grid) return;
+        const term = query.trim().toLocaleLowerCase('vi');
+        const matches = catalog.filter((p) => {
+            if (!term) return true;
+            const hay = `${p.fullName} ${p.brand || ''} ${p.categoryLabel || ''} ${(p.moods || []).join(' ')} ${p.notes?.top || ''} ${p.notes?.heart || ''} ${p.notes?.base || ''}`.toLocaleLowerCase('vi');
+            return hay.includes(term);
+        }).slice(0, 12);
+
+        if (matches.length === 0) {
+            const emptyMsg = document.createElement('p');
+            emptyMsg.style.color = 'var(--text-muted)';
+            emptyMsg.style.gridColumn = '1 / -1';
+            emptyMsg.textContent = `Không tìm thấy chai nước hoa phù hợp với "${query}".`;
+            grid.replaceChildren(emptyMsg);
+            return;
+        }
+
+        grid.innerHTML = matches.map((p) => `
+            <a class="search-result-card" href="${p.url || `product-detail-demo.html?sku=${p.sku}`}">
+                <div class="search-result-thumb ${p.transparent ? '' : 'studio'}">
+                    <img src="${p.image}" alt="${p.fullName}">
+                </div>
+                <div class="search-result-info">
+                    <small>${p.brand || 'MAISON P&H'}${p.volume ? ` · ${p.volume}` : ''}</small>
+                    <strong>${p.fullName}</strong>
+                    <span>${formatVND(p.price)}</span>
+                </div>
+            </a>
+        `).join('');
+    }
+
+    function openSearch() {
+        const overlay = document.getElementById('search-overlay');
+        if (!overlay) return;
+        overlay.classList.add('open');
+        renderSearchOverlay(document.getElementById('overlay-search-input')?.value || '');
+        setTimeout(() => document.getElementById('overlay-search-input')?.focus(), 80);
+    }
+
+    function closeSearch() {
+        document.getElementById('search-overlay')?.classList.remove('open');
+    }
+
+    function initShell() {
+        const header = document.querySelector('.maison-header');
+        if (header) {
+            window.addEventListener('scroll', () => {
+                header.classList.toggle('scrolled', window.scrollY > 24);
+            }, { passive: true });
+        }
+
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const navLinks = document.getElementById('nav-links');
+        menuBtn?.addEventListener('click', () => {
+            navLinks?.classList.toggle('mobile-open');
+        });
+
+        document.querySelectorAll('[data-open-search]').forEach((btn) => {
+            btn.addEventListener('click', openSearch);
+        });
+        document.getElementById('close-search-overlay')?.addEventListener('click', closeSearch);
+
+        const overlayInput = document.getElementById('overlay-search-input');
+        overlayInput?.addEventListener('input', () => renderSearchOverlay(overlayInput.value));
+
+        document.querySelectorAll('[data-quick-query]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                if (overlayInput) {
+                    overlayInput.value = btn.dataset.quickQuery;
+                    renderSearchOverlay(overlayInput.value);
+                }
+            });
+        });
+
+        document.querySelectorAll('[data-open-cart]').forEach((btn) => {
+            btn.addEventListener('click', openCart);
+        });
+        document.getElementById('close-cart')?.addEventListener('click', closeCart);
+        document.getElementById('cart-backdrop')?.addEventListener('click', closeCart);
+        document.getElementById('cart-checkout-btn')?.addEventListener('click', () => {
+            if (bagisto && bagisto.checkoutUrl) {
+                window.location.href = bagisto.checkoutUrl;
+                return;
+            }
+            const items = getCart();
+            if (items.length === 0) {
+                showToast('Hãy thêm ít nhất một chai nước hoa trước khi thanh toán.');
+                return;
+            }
+            showToast('Đơn hàng demo đã sẵn sàng — sẽ nối vào /checkout/onepage của Bagisto.');
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                openSearch();
+            }
+            if (e.key === 'Escape') {
+                closeSearch();
+                closeCart();
+            }
+        });
+
+        const newsletterForm = document.getElementById('footer-newsletter-form');
+        newsletterForm?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const emailInput = newsletterForm.querySelector('input[type="email"]');
+            const email = emailInput?.value.trim();
+            if (!email) return;
+
+            if (bagisto && bagisto.subscriptionUrl) {
+                try {
+                    const res = await fetch(bagisto.subscriptionUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                            'Accept': 'application/json',
+                            'X-CSRF-TOKEN': bagisto.csrfToken
+                        },
+                        body: new URLSearchParams({
+                            email,
+                            _token: bagisto.csrfToken
+                        })
+                    });
+                    const data = await res.json().catch(() => null);
+                    if (res.ok && data) {
+                        showToast(data.message || `Đã đăng ký nhận bản tin Maison P&H cho ${email}`);
+                        if (data.ok) {
+                            emailInput.value = '';
+                        }
+                        return;
+                    }
+                    showToast(data?.message || 'Email không hợp lệ hoặc không thể đăng ký lúc này.');
+                    return;
+                } catch {
+                    showToast('Lỗi kết nối, vui lòng thử lại.');
+                    return;
+                }
+            }
+
+            showToast(`Đã ghi nhận thư mời bộ sưu tập mới cho ${email}`);
+            emailInput.value = '';
+        });
+
+        observeReveals();
+        renderCart();
+    }
+
+    let revealObserver;
+    function revealVisibleOrPassed() {
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        document.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top <= vh + 120) {
+                el.classList.add('is-visible');
+                revealObserver?.unobserve(el);
+            }
+        });
+    }
+
+    let scrollRevealBound = false;
+    function observeReveals() {
+        const targets = document.querySelectorAll('.reveal:not(.is-visible)');
+        if (!targets.length) return;
+
+        if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            targets.forEach((el) => el.classList.add('is-visible'));
+            return;
+        }
+
+        if (!revealObserver) {
+            revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight + 120) {
+                        entry.target.classList.add('is-visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.01, rootMargin: '100px 0px 100px 0px' });
+        }
+
+        targets.forEach((el) => revealObserver.observe(el));
+        revealVisibleOrPassed();
+
+        if (!scrollRevealBound) {
+            scrollRevealBound = true;
+            window.addEventListener('scroll', revealVisibleOrPassed, { passive: true });
+        }
+    }
+
+    window.MaisonShell = {
+        formatVND,
+        addToCart,
+        openCart,
+        openSearch,
+        showToast,
+        observeReveals,
+        refreshCart: renderCart
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initShell);
+    } else {
+        initShell();
+    }
+})();
