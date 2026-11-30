@@ -40,8 +40,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/ocean/ocean-story.css') }}?v=9">
-    <script defer src="{{ asset('themes/shop/default/maison/ocean/ocean-story.js') }}?v=7"></script>
+    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/ocean/ocean-story.css') }}?v=10">
+    <script defer src="{{ asset('themes/shop/default/maison/ocean/ocean-story.js') }}?v=8"></script>
     <script defer src="{{ asset('themes/shop/default/maison/ocean/ocean-audio.js') }}?v=3"></script>
 </head>
 <body class="guided-ocean" data-ocean-depth="0">
@@ -65,6 +65,7 @@
 
     <audio id="surface-sound" src="{{ route('shop.maison.media', 'ocean/preview-media/surface.m4a') }}" loop preload="none"></audio>
     <audio id="water-sound" src="{{ route('shop.maison.media', 'ocean/preview-media/underwater.m4a') }}" loop preload="none"></audio>
+    <button class="sound-toggle" type="button" aria-pressed="false" data-on="{{ trans('landing.sound_on') }}" data-off="{{ trans('landing.sound_off') }}">{{ trans('landing.sound_on') }}</button>
 
     <header class="ocean-header">
         <a class="brand" href="#surface" data-chapter-jump="0">Maison P&amp;H</a>
@@ -76,35 +77,9 @@
         <a class="header-cta" href="{{ route('shop.cabinet.index') }}">{{ trans('landing.explore') }} ↗</a>
     </header>
 
-    <nav class="chapter-rail" id="chapter-rail" aria-label="Ocean depth chapters">
-        <div class="chapter-rail-track" aria-hidden="true">
-            <div class="chapter-rail-fill" id="depth-fill"></div>
-            <span class="chapter-rail-needle" id="depth-needle"></span>
-        </div>
-        <div class="chapter-rail-stops">
-            <button type="button" class="chapter-stop is-active" data-chapter-jump="0" aria-current="step">
-                <span class="stop-code">01 · 00m</span>
-                <span class="stop-name">{{ trans('landing.chapter_surface') }}</span>
-            </button>
-            <button type="button" class="chapter-stop" data-chapter-jump="1">
-                <span class="stop-code">02 · 15m</span>
-                <span class="stop-name">Profondo</span>
-            </button>
-            <button type="button" class="chapter-stop" data-chapter-jump="2">
-                <span class="stop-code">03 · 45m</span>
-                <span class="stop-name">Bleu de Chanel</span>
-            </button>
-            <button type="button" class="chapter-stop" data-chapter-jump="3">
-                <span class="stop-code">04 · 90m</span>
-                <span class="stop-name">Santal 33</span>
-            </button>
-        </div>
-    </nav>
-
     <main class="guided-stage" id="guided-stage">
         <section class="chapter-slide is-active" id="surface" data-chapter="0" aria-labelledby="title">
-            <div class="chapter-inner surface-inner">
-                <p class="chapter-kicker">01 / 04 · 00m · {{ trans('landing.chapter_surface') }}</p>
+            <div class="chapter-inner">
                 <h1 id="title">{{ trans('landing.hour') }} <i>{{ trans('landing.blue') }}</i></h1>
                 <p class="chapter-lead">{{ trans('landing.intro') }}<br>{{ trans('landing.intro_end') }}</p>
             </div>
@@ -114,11 +89,12 @@
                 </button>
             </div>
             <p class="status" role="status"></p>
+            <a href="#profondo" class="down" data-chapter-jump="1">↓ &nbsp; {{ trans('landing.dive') }}</a>
         </section>
 
         <section class="chapter-slide" id="profondo" data-chapter="1" aria-hidden="true">
             <div class="chapter-inner">
-                <p class="place">02 / 04 · 15m · {{ trans('landing.surface') }}</p>
+                <p class="place">{{ trans('landing.surface') }}</p>
                 <h2>Acqua di Giò<br><i>Profondo</i></h2>
                 <p class="chapter-lead">{{ trans('landing.surface_story') }}</p>
                 <a class="product" href="{{ $productUrls['PERFUME-0104'] ?? route('shop.cabinet.index') }}">
@@ -130,7 +106,7 @@
 
         <section class="chapter-slide" id="bleu" data-chapter="2" aria-hidden="true">
             <div class="chapter-inner">
-                <p class="place">03 / 04 · 45m · {{ trans('landing.rift') }}</p>
+                <p class="place">{{ trans('landing.rift') }}</p>
                 <h2>Bleu de <i>Chanel</i></h2>
                 <p class="chapter-lead">{{ trans('landing.rift_story') }}</p>
                 <a class="product" href="{{ $productUrls['PERFUME-0102'] ?? route('shop.cabinet.index') }}">
@@ -142,7 +118,7 @@
 
         <section class="chapter-slide" id="santal" data-chapter="3" aria-hidden="true">
             <div class="chapter-inner">
-                <p class="place">04 / 04 · 90m · {{ trans('landing.floor') }}</p>
+                <p class="place">{{ trans('landing.floor') }}</p>
                 <h2>Santal <i>33</i></h2>
                 <p class="chapter-lead">{{ trans('landing.floor_story') }}</p>
                 <a class="product" href="{{ $productUrls['PERFUME-0153'] ?? route('shop.cabinet.index') }}">
@@ -150,45 +126,14 @@
                     <span>{{ trans('landing.discover') }} Santal 33 ↗</span>
                 </a>
             </div>
+            <div class="seabed-links">
+                <a href="{{ route('shop.order_tracking.index') }}">{{ trans('perfume.tracking.title') }}</a>
+                <span aria-hidden="true">·</span>
+                <a href="{{ route('shop.maison.about') }}">{{ trans('landing.about') }}</a>
+                <span aria-hidden="true">·</span>
+                <a href="#surface" data-chapter-jump="0">↑ {{ trans('landing.back_surface') }}</a>
+            </div>
         </section>
     </main>
-
-    <div class="guided-dock" role="region" aria-label="Chapter navigation">
-        <div class="dive-controls">
-            <button
-                type="button"
-                class="dive-btn dive-btn--ghost"
-                id="btn-rise"
-                disabled
-                aria-label="{{ trans('landing.rise') }}"
-            >
-                <span aria-hidden="true">↑</span>
-                <span>{{ trans('landing.rise') }}</span>
-            </button>
-
-            <span class="dive-readout" id="dive-readout" aria-live="polite">01 / 04 · 00m</span>
-
-            <button
-                type="button"
-                class="dive-btn dive-btn--primary"
-                id="btn-dive"
-                data-label-dive="{{ trans('landing.dive') }}"
-                data-label-surface="{{ trans('landing.back_surface') }}"
-            >
-                <span class="dive-btn-arrow" aria-hidden="true">↓</span>
-                <span class="dive-btn-text">{{ trans('landing.dive') }}</span>
-            </button>
-        </div>
-
-        <div class="dock-links">
-            <a href="{{ route('shop.order_tracking.index') }}">{{ trans('perfume.tracking.title') }}</a>
-            <span aria-hidden="true">·</span>
-            <a href="{{ route('shop.maison.about') }}">{{ trans('landing.about') }}</a>
-            <span aria-hidden="true">·</span>
-            <a href="{{ route('shop.cabinet.index') }}">{{ trans('landing.explore') }} ↗</a>
-        </div>
-
-        <button class="sound-toggle" type="button" aria-pressed="false" data-on="{{ trans('landing.sound_on') }}" data-off="{{ trans('landing.sound_off') }}">{{ trans('landing.sound_on') }}</button>
-    </div>
 </body>
 </html>

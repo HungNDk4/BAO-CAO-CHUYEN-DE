@@ -9,13 +9,7 @@
     const floorVideo = document.getElementById('floor');
     const gem = document.getElementById('gem');
     const statusText = document.querySelector('.status');
-    const depthFill = document.getElementById('depth-fill');
-    const depthNeedle = document.getElementById('depth-needle');
-    const readout = document.getElementById('dive-readout');
-    const btnRise = document.getElementById('btn-rise');
-    const btnDive = document.getElementById('btn-dive');
     const slides = [...document.querySelectorAll('.chapter-slide')];
-    const railStops = [...document.querySelectorAll('.chapter-stop')];
     const jumpTriggers = [...document.querySelectorAll('[data-chapter-jump]')];
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -26,10 +20,10 @@
     const loadedFlags = new Array(frameCount).fill(false);
 
     const chapterConfig = [
-        { id: 'surface', frame: 0, depthLabel: '00m', code: '01' },
-        { id: 'profondo', frame: 46, depthLabel: '15m', code: '02' },
-        { id: 'bleu', frame: 92, depthLabel: '45m', code: '03' },
-        { id: 'santal', frame: frameCount - 1, depthLabel: '90m', code: '04' },
+        { id: 'surface', frame: 0 },
+        { id: 'profondo', frame: 46 },
+        { id: 'bleu', frame: 92 },
+        { id: 'santal', frame: frameCount - 1 },
     ];
 
     const allVideos = [idleVideo, revealVideo, bottleVideo, shallowVideo, riftVideo, floorVideo].filter(Boolean);
@@ -135,7 +129,7 @@
         if (!baseImg) return;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         drawCoverImage(baseImg, 1);
-        if (nextImg && frac > 0.02 && frac < 0.98) {
+        if (nextImg && frac > 0.01 && frac < 0.99) {
             drawCoverImage(nextImg, frac);
         }
     }
@@ -170,47 +164,6 @@
         });
     }
 
-    function updateRailProgress(progress, activeIndex) {
-        const pct = `${(Math.max(0, Math.min(1, progress)) * 100).toFixed(2)}%`;
-        if (depthFill) depthFill.style.height = pct;
-        if (depthNeedle) depthNeedle.style.top = pct;
-        document.body.dataset.oceanDepth = String(Math.min(1, progress * 3.1));
-
-        railStops.forEach((btn, idx) => {
-            const isActive = idx === activeIndex;
-            btn.classList.toggle('is-active', isActive);
-            if (isActive) {
-                btn.setAttribute('aria-current', 'step');
-            } else {
-                btn.removeAttribute('aria-current');
-            }
-        });
-    }
-
-    function updateDockControls(index) {
-        const cfg = chapterConfig[index];
-        if (readout && cfg) {
-            readout.textContent = `${cfg.code} / 04 · ${cfg.depthLabel}`;
-        }
-        if (btnRise) {
-            btnRise.disabled = index === 0;
-        }
-        if (btnDive) {
-            const isLast = index === chapterConfig.length - 1;
-            const arrow = btnDive.querySelector('.dive-btn-arrow');
-            const label = btnDive.querySelector('.dive-btn-text');
-            if (arrow) arrow.textContent = isLast ? '↑' : '↓';
-            if (label) {
-                label.textContent = isLast
-                    ? (btnDive.dataset.labelSurface || 'Về mặt nước')
-                    : (btnDive.dataset.labelDive || 'Lặn xuống');
-            }
-        }
-        if (gem) {
-            gem.hidden = opened || index !== 0 || isTransitioning;
-        }
-    }
-
     function setActiveSlide(index) {
         slides.forEach((slide, idx) => {
             const active = idx === index;
@@ -228,10 +181,8 @@
         }
     }
 
-    function easeInOutCubic(t) {
-        return t < 0.5
-            ? 4 * t * t * t
-            : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    function easeInOutSine(t) {
+        return -(Math.cos(Math.PI * t) - 1) / 2;
     }
 
     function finishChapterSettlement(targetIndex) {
@@ -244,8 +195,10 @@
         }
         activateRestingVideo(targetIndex, true);
         setActiveSlide(targetIndex);
-        updateRailProgress(currentFramePos / (frameCount - 1), targetIndex);
-        updateDockControls(targetIndex);
+        document.body.dataset.oceanDepth = String(Math.min(1, (currentFramePos / (frameCount - 1)) * 3.1));
+        if (gem) {
+            gem.hidden = opened || targetIndex !== 0;
+        }
         updateHash(targetIndex);
     }
 
@@ -276,7 +229,7 @@
         const startFrame = chapterConfig[currentChapter].frame;
         const endFrame = chapterConfig[clamped].frame;
         const distance = Math.abs(clamped - currentChapter);
-        const duration = distance === 1 ? 920 : distance === 2 ? 1240 : 1480;
+        const duration = distance === 1 ? 2250 : distance === 2 ? 3200 : 3900;
         const destVideo = videoForChapter(clamped);
 
         if (destVideo && !document.hidden) {
@@ -292,32 +245,30 @@
 
         function step(now) {
             const rawT = Math.min(1, (now - startTime) / duration);
-            const eased = easeInOutCubic(rawT);
+            const eased = easeInOutSine(rawT);
             currentFramePos = startFrame + (endFrame - startFrame) * eased;
             drawSequenceFrame(currentFramePos);
 
             let canvasAlpha = 1;
-            if (rawT < 0.16) {
-                canvasAlpha = rawT / 0.16;
-            } else if (rawT > 0.8) {
-                canvasAlpha = Math.max(0, 1 - (rawT - 0.8) / 0.2);
+            if (rawT < 0.22) {
+                canvasAlpha = easeInOutSine(rawT / 0.22);
+            } else if (rawT > 0.72) {
+                canvasAlpha = Math.max(0, 1 - easeInOutSine((rawT - 0.72) / 0.28));
             }
             canvas.style.opacity = String(canvasAlpha);
 
-            if (!swappedVideo && rawT >= 0.45) {
+            if (!swappedVideo && rawT >= 0.48) {
                 swappedVideo = true;
                 activateRestingVideo(clamped, false);
             }
 
-            if (!revealedSlide && rawT >= 0.78) {
+            if (!revealedSlide && rawT >= 0.74) {
                 revealedSlide = true;
                 setActiveSlide(clamped);
-                updateDockControls(clamped);
             }
 
             const progress = currentFramePos / (frameCount - 1);
-            const railActive = rawT >= 0.5 ? clamped : currentChapter;
-            updateRailProgress(progress, railActive);
+            document.body.dataset.oceanDepth = String(Math.min(1, progress * 3.1));
 
             if (rawT < 1) {
                 animRaf = requestAnimationFrame(step);
@@ -340,22 +291,11 @@
         });
     });
 
-    btnDive?.addEventListener('click', () => {
-        const nextIdx = currentChapter < chapterConfig.length - 1 ? currentChapter + 1 : 0;
-        goToChapter(nextIdx, false);
-    });
-
-    btnRise?.addEventListener('click', () => {
-        if (currentChapter > 0) {
-            goToChapter(currentChapter - 1, false);
-        }
-    });
-
     window.addEventListener('wheel', (event) => {
         event.preventDefault();
         if (isTransitioning) return;
         const now = performance.now();
-        if (now - lastWheelAt < 900) return;
+        if (now - lastWheelAt < 1400) return;
         if (Math.abs(event.deltaY) < 18) return;
         lastWheelAt = now;
         if (event.deltaY > 0 && currentChapter < chapterConfig.length - 1) {
