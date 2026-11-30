@@ -35,8 +35,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/ocean/ocean-story.css') }}?v=7">
-    <script defer src="{{ asset('themes/shop/default/maison/ocean/ocean-story.js') }}?v=4"></script>
+    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/ocean/ocean-story.css') }}?v=8">
+    <script defer src="{{ asset('themes/shop/default/maison/ocean/ocean-story.js') }}?v=6"></script>
     <script defer src="{{ asset('themes/shop/default/maison/ocean/ocean-audio.js') }}?v=2"></script>
 </head>
 <body>
@@ -44,21 +44,28 @@
         <div class="plane">
             <video id="idle" src="{{ route('shop.maison.media', 'ocean/preview-media/maison-ocean.mp4') }}" poster="{{ asset('themes/shop/default/maison/ocean/preview-media/surface.png') }}" muted loop playsinline></video>
             <video id="reveal" src="{{ route('shop.maison.media', 'ocean/preview-media/fracture.mp4') }}" muted playsinline preload="auto"></video>
-            <video id="dive" src="{{ route('shop.maison.media', 'ocean/preview-media/submerge.mp4') }}" muted playsinline preload="auto"></video>
             <video id="bottle" src="{{ route('shop.maison.media', 'ocean/preview-media/bottle-loop.mp4') }}" muted loop playsinline preload="metadata"></video>
-            <video id="shallow" src="{{ route('shop.maison.media', 'ocean/preview-media/shallow-loop.mp4') }}" muted loop playsinline preload="metadata"></video>
-            <video id="approachRift" src="{{ route('shop.maison.media', 'ocean/approach-rift.mp4') }}" muted playsinline preload="metadata"></video>
-            <video id="approachFloor" src="{{ route('shop.maison.media', 'ocean/approach-floor.mp4') }}" muted playsinline preload="metadata"></video>
-            <video id="riseFloor" src="{{ route('shop.maison.media', 'ocean/rise-from-floor.mp4') }}" muted playsinline preload="metadata"></video>
-            <video id="riseRift" src="{{ route('shop.maison.media', 'ocean/rise-from-rift.mp4') }}" muted playsinline preload="metadata"></video>
-            <video id="riseSurface" src="{{ route('shop.maison.media', 'ocean/preview-media/rise-to-surface.mp4') }}" muted playsinline preload="metadata"></video>
-            <video id="diveBottle" src="{{ route('shop.maison.media', 'ocean/preview-media/bottle-submerge.mp4') }}" muted playsinline preload="metadata"></video>
-            <video id="riseBottle" src="{{ route('shop.maison.media', 'ocean/preview-media/rise-to-bottle.mp4') }}" muted playsinline preload="metadata"></video>
-            <video id="rift" src="{{ route('shop.maison.media', 'ocean/rift-anchored.mp4') }}" muted loop playsinline preload="metadata"></video>
-            <video id="floor" src="{{ route('shop.maison.media', 'ocean/floor-anchored.mp4') }}" muted loop playsinline preload="metadata"></video>
+            <canvas
+                id="ocean-canvas"
+                data-frame-base="{{ asset('themes/shop/default/maison/ocean/frames/frame_') }}"
+                data-frame-count="138"
+            ></canvas>
         </div>
         <div class="veil"></div>
     </div>
+
+    <aside class="depth-rail" id="depth-rail" aria-hidden="true">
+        <div class="depth-track">
+            <div class="depth-fill" id="depth-fill"></div>
+            <span class="depth-needle" id="depth-needle"></span>
+        </div>
+        <div class="depth-stops">
+            <a href="#surface" data-depth-stop="0" class="is-active">00m</a>
+            <a href="#profondo" data-depth-stop="1">15m</a>
+            <a href="#bleu" data-depth-stop="2">45m</a>
+            <a href="#santal" data-depth-stop="3">90m</a>
+        </div>
+    </aside>
 
     <audio id="surface-sound" src="{{ route('shop.maison.media', 'ocean/preview-media/surface.m4a') }}" loop preload="none"></audio>
     <audio id="water-sound" src="{{ route('shop.maison.media', 'ocean/preview-media/underwater.m4a') }}" loop preload="none"></audio>

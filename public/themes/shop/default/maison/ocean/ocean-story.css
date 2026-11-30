@@ -41,3 +41,12 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:3re
 .sound-toggle{position:fixed;right:clamp(1rem,4vw,4rem);bottom:1.25rem;z-index:5;border:1px solid #cadcea66;border-radius:1.5rem;background:#071423df;color:#f4efe8;padding:.55rem 1rem;cursor:pointer;font:0.9rem/1.3 'Cormorant Garamond','Times New Roman',serif}
 .sound-toggle:hover{background:#183144}
 footer{padding-bottom:5rem}
+#ocean-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:3;opacity:0;pointer-events:none;will-change:opacity}
+.depth-rail{position:fixed;right:clamp(1rem,2.6vw,2.6rem);top:50%;transform:translateY(-50%);z-index:5;display:flex;align-items:center;gap:12px}
+.depth-track{position:relative;width:1px;height:190px;background:rgba(212,182,124,.24)}
+.depth-fill{position:absolute;top:0;left:0;width:100%;height:0;background:linear-gradient(180deg,#d4b67c,#ead2a1)}
+.depth-needle{position:absolute;left:50%;top:0;width:7px;height:7px;border-radius:50%;background:#ead2a1;box-shadow:0 0 12px rgba(234,210,161,.85);transform:translate(-50%,-50%)}
+.depth-stops{display:flex;flex-direction:column;justify-content:space-between;height:190px}
+.depth-stops a{font:500 10px/1 'Be Vietnam Pro',sans-serif;letter-spacing:.14em;color:rgba(220,232,240,.42);transition:color .2s}
+.depth-stops a.is-active,.depth-stops a:hover{color:#ead2a1}
+@media(max-width:720px){.depth-rail{display:none}}
