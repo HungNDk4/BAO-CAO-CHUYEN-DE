@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/shop-shell.css') }}?v=4">
-    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/shop-home-demo.css') }}?v=7">
+    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/shop-home-demo.css') }}?v=8">
     @if (! empty($categories))
         <script>
             localStorage.setItem('categories', JSON.stringify(@json($categories)));
@@ -42,8 +42,9 @@
         };
     </script>
     <script defer src="{{ asset('themes/shop/default/maison/js/catalog-data.js') }}?v=4"></script>
+    <script defer src="{{ asset('themes/shop/default/maison/js/cutout-map.js') }}?v=2"></script>
     <script defer src="{{ asset('themes/shop/default/maison/js/shop-shell.js') }}?v=6"></script>
-    <script defer src="{{ asset('themes/shop/default/maison/js/shop-home-demo.js') }}?v=7"></script>
+    <script defer src="{{ asset('themes/shop/default/maison/js/shop-home-demo.js') }}?v=8"></script>
 </head>
 <body id="top">
     <div class="grain" aria-hidden="true"></div>

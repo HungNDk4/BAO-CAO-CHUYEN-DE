@@ -182,9 +182,13 @@
         article.dataset.index = String(idx);
         article.dataset.sku = p.sku;
 
-        const visualHTML = p.transparent
-            ? `<img class="cutout" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.fullName)}" loading="lazy" draggable="false">`
-            : `<div class="studio-alcove"><img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.fullName)}" loading="lazy" draggable="false"></div>`;
+        const cutouts = window.MAISON_CUTOUTS || {};
+        const cutoutSrc = p.transparent ? p.image : (cutouts[p.sku] || '');
+        const isCutout = Boolean(cutoutSrc);
+        const imgSrc = cutoutSrc || p.image;
+        const visualHTML = isCutout
+            ? `<img class="cutout" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.fullName)}" loading="lazy" draggable="false">`
+            : `<div class="studio-alcove"><img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.fullName)}" loading="lazy" draggable="false"></div>`;
 
         article.innerHTML = `
             <div class="bottle-stage">
