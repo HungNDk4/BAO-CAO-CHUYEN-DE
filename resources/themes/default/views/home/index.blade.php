@@ -66,9 +66,14 @@
 
     <header>
         <a class="brand" href="#surface">Maison P&amp;H</a>
+        @php
+            $landingBaseQuery = \Illuminate\Support\Arr::except(request()->query(), ['locale']);
+            $landingViUrl = request()->url() . '?' . http_build_query(array_merge($landingBaseQuery, ['locale' => 'vi']));
+            $landingEnUrl = request()->url() . '?' . http_build_query(array_merge($landingBaseQuery, ['locale' => 'en']));
+        @endphp
         <nav>
-            <a href="{{ request()->fullUrlWithQuery(['locale' => 'vi']) }}" lang="vi" hreflang="vi">VI</a> /
-            <a href="{{ request()->fullUrlWithQuery(['locale' => 'en']) }}" lang="en" hreflang="en">EN</a>
+            <a href="{{ $landingViUrl }}" lang="vi" hreflang="vi">VI</a> /
+            <a href="{{ $landingEnUrl }}" lang="en" hreflang="en">EN</a>
         </nav>
         <a href="{{ route('shop.cabinet.index') }}">{{ trans('landing.explore') }} ↗</a>
     </header>
