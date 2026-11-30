@@ -54,9 +54,25 @@
         let hovering = false;
         let dragging = false;
         let lastPointerX = 0;
+        let lastPointerY = 0;
         let currentAngle = 0;
+        let angleVel = 0;
         let targetAngle = 0;
         let dragOffset = 0;
+        let tiltX = 0;
+        let tiltXVel = 0;
+        let targetTiltX = 0;
+        let tiltY = 0;
+        let tiltYVel = 0;
+        let targetTiltY = 0;
+        let rollZ = 0;
+        let rollZVel = 0;
+        let targetRollZ = 0;
+        let driftX = 0;
+        let driftY = 0;
+        let targetDriftX = 0;
+        let targetDriftY = 0;
+        let lastFrameTime = 0;
         let rafId = null;
 
         function pad2(n) {
@@ -70,7 +86,7 @@
             img.onload = () => {
                 loaded[idx] = true;
                 if (idx === 0 || active) {
-                    drawAngle(currentAngle);
+                    drawAngle(currentAngle, 0);
                 }
             };
             img.src = `${base}${pad2(idx)}.webp`;
@@ -94,10 +110,10 @@
                     cursor += 1;
                 }
                 if (cursor < count) {
-                    setTimeout(stepLoad, 35);
+                    setTimeout(stepLoad, 30);
                 }
             }
-            setTimeout(stepLoad, 40);
+            setTimeout(stepLoad, 30);
         }
 
         function nearestLoaded(idx) {
@@ -112,16 +128,33 @@
             return null;
         }
 
-        function drawAngle(angle) {
+        function drawAngle(angle, velocity) {
             if (!bCtx || !bCanvas) return;
             const wrapped = ((angle % count) + count) % count;
-            const nearestIdx = Math.round(wrapped) % count;
-            const img = nearestLoaded(nearestIdx);
-            if (!img) return;
+            const f0 = Math.floor(wrapped);
+            const f1 = (f0 + 1) % count;
+            const frac = wrapped - f0;
+            const fastSpin = Math.abs(velocity) > 0.16;
 
             bCtx.clearRect(0, 0, bCanvas.width, bCanvas.height);
-            bCtx.globalAlpha = 1;
-            bCtx.drawImage(img, 0, 0, bCanvas.width, bCanvas.height);
+
+            if (fastSpin) {
+                const img0 = nearestLoaded(f0);
+                const img1 = loaded[f1] ? imgs[f1] : null;
+                if (!img0) return;
+                bCtx.globalAlpha = 1;
+                bCtx.drawImage(img0, 0, 0, bCanvas.width, bCanvas.height);
+                if (img1 && f1 !== f0 && frac > 0.08 && frac < 0.92) {
+                    bCtx.globalAlpha = frac;
+                    bCtx.drawImage(img1, 0, 0, bCanvas.width, bCanvas.height);
+                    bCtx.globalAlpha = 1;
+                }
+            } else {
+                const img = nearestLoaded(Math.round(wrapped) % count);
+                if (!img) return;
+                bCtx.globalAlpha = 1;
+                bCtx.drawImage(img, 0, 0, bCanvas.width, bCanvas.height);
+            }
         }
 
         function shortestDelta(fromVal, toVal) {
@@ -136,34 +169,69 @@
                 return;
             }
 
-            let desired = targetAngle;
+            const dtScale = lastFrameTime ? Math.min(2.2, Math.max(0.5, (now - lastFrameTime) / 16.67)) : 1;
+            lastFrameTime = now;
+
+            let desiredAngle = targetAngle;
+            let desiredTiltX = targetTiltX;
+            let desiredTiltY = targetTiltY;
+            let desiredRollZ = targetRollZ;
+            let desiredDriftX = targetDriftX;
+            let desiredDriftY = targetDriftY;
+
             if (!hovering && !dragging) {
-                const sway = reducedMotion.matches ? 0 : Math.sin(now / 1650 + chapterIndex) * 1.45;
-                desired = dragOffset + sway;
+                const t = now / 1700 + chapterIndex;
+                desiredAngle = dragOffset + (reducedMotion.matches ? 0 : Math.sin(t) * 1.15);
+                desiredTiltX = reducedMotion.matches ? 0 : Math.cos(t * 0.85) * 3.2;
+                desiredTiltY = reducedMotion.matches ? 0 : Math.sin(t * 0.7) * 2.5;
+                desiredRollZ = 0;
+                desiredDriftX = 0;
+                desiredDriftY = 0;
             }
 
-            const delta = shortestDelta(currentAngle, desired);
-            const damping = dragging ? 0.24 : hovering ? 0.085 : 0.045;
-            if (Math.abs(delta) > 0.004) {
-                currentAngle = ((currentAngle + delta * damping) % count + count) % count;
-                drawAngle(currentAngle);
-            } else if (!hovering && !dragging) {
-                currentAngle = ((desired) % count + count) % count;
-                drawAngle(currentAngle);
-            }
+            const angleDiff = shortestDelta(currentAngle, desiredAngle);
+            const springK = dragging ? 0.14 : hovering ? 0.032 : 0.018;
+            const dragDamp = dragging ? 0.72 : 0.85;
+            angleVel = (angleVel + angleDiff * springK * dtScale) * Math.pow(dragDamp, dtScale);
+            currentAngle = ((currentAngle + angleVel * dtScale) % count + count) % count;
 
+            const tiltK = dragging ? 0.12 : 0.055;
+            const tiltDamp = 0.82;
+            tiltXVel = (tiltXVel + (desiredTiltX - tiltX) * tiltK * dtScale) * Math.pow(tiltDamp, dtScale);
+            tiltX += tiltXVel * dtScale;
+
+            const spinYawBoost = Math.max(-10, Math.min(10, angleVel * 3.8));
+            tiltYVel = (tiltYVel + ((desiredTiltY + spinYawBoost) - tiltY) * tiltK * dtScale) * Math.pow(tiltDamp, dtScale);
+            tiltY += tiltYVel * dtScale;
+
+            const spinRollBoost = Math.max(-6.5, Math.min(6.5, angleVel * 2.4));
+            rollZVel = (rollZVel + ((desiredRollZ + spinRollBoost) - rollZ) * 0.06 * dtScale) * Math.pow(0.84, dtScale);
+            rollZ += rollZVel * dtScale;
+
+            const driftLerp = 1 - Math.pow(0.9, dtScale);
+            driftX += (desiredDriftX - driftX) * driftLerp;
+            driftY += (desiredDriftY - driftY) * driftLerp;
+
+            stageEl.style.setProperty('--tilt-x', `${tiltX.toFixed(2)}deg`);
+            stageEl.style.setProperty('--tilt-y', `${tiltY.toFixed(2)}deg`);
+            stageEl.style.setProperty('--roll-z', `${rollZ.toFixed(2)}deg`);
+            stageEl.style.setProperty('--drift-x', `${driftX.toFixed(2)}px`);
+            stageEl.style.setProperty('--drift-y', `${driftY.toFixed(2)}px`);
+
+            drawAngle(currentAngle, angleVel);
             rafId = requestAnimationFrame(tick);
         }
 
-        function updateTiltAndGlow(clientX, clientY) {
+        function updatePointerTargets(clientX, clientY) {
             const rect = stageEl.getBoundingClientRect();
             const nx = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
             const ny = Math.max(0, Math.min(1, (clientY - rect.top) / Math.max(1, rect.height)));
-            stageEl.style.setProperty('--mx', `${(nx * 100).toFixed(1)}%`);
-            stageEl.style.setProperty('--my', `${(ny * 100).toFixed(1)}%`);
-            stageEl.style.setProperty('--tilt-x', `${((0.5 - ny) * 9).toFixed(2)}deg`);
-            stageEl.style.setProperty('--tilt-y', `${((nx - 0.5) * 10).toFixed(2)}deg`);
-            return nx;
+            targetTiltX = (0.5 - ny) * 44;
+            targetTiltY = (nx - 0.5) * 14;
+            targetRollZ = (nx - 0.5) * 4.5;
+            targetDriftX = (nx - 0.5) * 16;
+            targetDriftY = (ny - 0.5) * 22;
+            return { nx, ny };
         }
 
         stageEl.addEventListener('pointerenter', (event) => {
@@ -171,37 +239,45 @@
             preloadAll();
             hovering = true;
             stageEl.classList.add('is-hovering', 'has-interacted');
-            const nx = updateTiltAndGlow(event.clientX, event.clientY);
-            targetAngle = dragOffset + (nx - 0.5) * count;
+            const { nx } = updatePointerTargets(event.clientX, event.clientY);
+            targetAngle = dragOffset + (nx - 0.5) * (count * 0.85);
         });
 
         stageEl.addEventListener('pointermove', (event) => {
             if (dragging) {
                 const dx = event.clientX - lastPointerX;
+                const dy = event.clientY - lastPointerY;
                 lastPointerX = event.clientX;
+                lastPointerY = event.clientY;
                 dragOffset = ((dragOffset + dx * 0.14) % count + count) % count;
                 targetAngle = dragOffset;
-                updateTiltAndGlow(event.clientX, event.clientY);
+                targetTiltX = Math.max(-28, Math.min(28, targetTiltX - dy * 0.32));
+                targetTiltY = Math.max(-14, Math.min(14, dx * 0.45));
+                targetDriftY = Math.max(-18, Math.min(18, targetDriftY + dy * 0.18));
                 return;
             }
             if (!hovering || event.pointerType !== 'mouse') return;
-            const nx = updateTiltAndGlow(event.clientX, event.clientY);
-            targetAngle = dragOffset + (nx - 0.5) * count;
+            const { nx } = updatePointerTargets(event.clientX, event.clientY);
+            targetAngle = dragOffset + (nx - 0.5) * (count * 0.85);
         });
 
         stageEl.addEventListener('pointerleave', () => {
             hovering = false;
             dragging = false;
             stageEl.classList.remove('is-hovering');
-            stageEl.style.setProperty('--tilt-x', '0deg');
-            stageEl.style.setProperty('--tilt-y', '0deg');
             targetAngle = dragOffset;
+            targetTiltX = 0;
+            targetTiltY = 0;
+            targetRollZ = 0;
+            targetDriftX = 0;
+            targetDriftY = 0;
         });
 
         stageEl.addEventListener('pointerdown', (event) => {
             preloadAll();
             dragging = true;
             lastPointerX = event.clientX;
+            lastPointerY = event.clientY;
             stageEl.classList.add('is-hovering', 'has-interacted');
             try {
                 stageEl.setPointerCapture(event.pointerId);
@@ -226,7 +302,8 @@
                 active = isActive && !document.hidden;
                 if (active) {
                     preloadAll();
-                    drawAngle(currentAngle);
+                    lastFrameTime = performance.now();
+                    drawAngle(currentAngle, 0);
                     if (!rafId) {
                         rafId = requestAnimationFrame(tick);
                     }
@@ -516,25 +593,25 @@
     function resolveAdjacentTransition(fromIdx, toIdx) {
         if (fromIdx === 0 && toIdx === 1) {
             return opened
-                ? { video: txVideos.bottleSubmerge, maxSec: 3.72, rate: 0.92, fadeIn: 0.42, fadeOut: 0.7 }
-                : { video: txVideos.submerge, maxSec: 3.85, rate: 0.88, fadeIn: 0.45, fadeOut: 0.72 };
+                ? { video: txVideos.bottleSubmerge, maxSec: 3.45, rate: 1.15, fadeIn: 0.34, fadeOut: 0.58 }
+                : { video: txVideos.submerge, maxSec: 3.45, rate: 1.12, fadeIn: 0.36, fadeOut: 0.58 };
         }
         if (fromIdx === 1 && toIdx === 2) {
-            return { video: txVideos.approachRift, maxSec: 3.25, rate: 0.94, fadeIn: 0.4, fadeOut: 0.65 };
+            return { video: txVideos.approachRift, maxSec: 3.15, rate: 1.22, fadeIn: 0.32, fadeOut: 0.55 };
         }
         if (fromIdx === 2 && toIdx === 3) {
-            return { video: txVideos.approachFloor, maxSec: 2.78, rate: 0.94, fadeIn: 0.4, fadeOut: 0.65 };
+            return { video: txVideos.approachFloor, maxSec: 2.7, rate: 1.22, fadeIn: 0.32, fadeOut: 0.55 };
         }
         if (fromIdx === 3 && toIdx === 2) {
-            return { video: txVideos.riseFloor, maxSec: 2.78, rate: 0.94, fadeIn: 0.4, fadeOut: 0.65 };
+            return { video: txVideos.riseFloor, maxSec: 2.7, rate: 1.22, fadeIn: 0.32, fadeOut: 0.55 };
         }
         if (fromIdx === 2 && toIdx === 1) {
-            return { video: txVideos.riseRift, maxSec: 3.25, rate: 0.94, fadeIn: 0.4, fadeOut: 0.65 };
+            return { video: txVideos.riseRift, maxSec: 3.15, rate: 1.22, fadeIn: 0.32, fadeOut: 0.55 };
         }
         if (fromIdx === 1 && toIdx === 0) {
             return opened
-                ? { video: txVideos.riseBottle, maxSec: 3.72, rate: 0.94, fadeIn: 0.42, fadeOut: 0.7 }
-                : { video: txVideos.riseSurface, maxSec: 3.72, rate: 0.94, fadeIn: 0.42, fadeOut: 0.7 };
+                ? { video: txVideos.riseBottle, maxSec: 3.45, rate: 1.18, fadeIn: 0.34, fadeOut: 0.58 }
+                : { video: txVideos.riseSurface, maxSec: 3.45, rate: 1.18, fadeIn: 0.34, fadeOut: 0.58 };
         }
         return null;
     }
@@ -645,7 +722,7 @@
         const startFrame = chapterConfig[fromIndex].frame;
         const endFrame = chapterConfig[toIndex].frame;
         const distance = Math.abs(toIndex - fromIndex);
-        const duration = distance === 1 ? 2600 : distance === 2 ? 3300 : 3900;
+        const duration = distance === 1 ? 1850 : distance === 2 ? 2300 : 2650;
 
         warmChapterMedia(toIndex);
 
@@ -741,7 +818,7 @@
                 activateRestingMedia(toIndex);
             }
 
-            if (!revealedSlide && ratio >= 0.78) {
+            if (!revealedSlide && ratio >= 0.7) {
                 revealedSlide = true;
                 setActiveSlide(toIndex);
                 syncTurntables(toIndex);
@@ -814,7 +891,7 @@
         event.preventDefault();
         if (isTransitioning) return;
         const now = performance.now();
-        if (now - lastWheelAt < 1200) return;
+        if (now - lastWheelAt < 700) return;
         if (Math.abs(event.deltaY) < 18) return;
         lastWheelAt = now;
         if (event.deltaY > 0 && currentChapter < chapterConfig.length - 1) {

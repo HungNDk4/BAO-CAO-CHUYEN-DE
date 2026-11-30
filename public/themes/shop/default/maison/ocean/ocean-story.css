@@ -269,63 +269,32 @@ h2 i {
     position: relative;
     z-index: 3;
     flex: 0 0 auto;
-    width: clamp(270px, 31vw, 430px);
+    width: clamp(200px, 21vw, 290px);
     aspect-ratio: 420 / 520;
+    padding: 18px;
+    margin-right: clamp(1rem, 4.5vw, 5.5rem);
     display: flex;
     align-items: center;
     justify-content: center;
-    perspective: 1100px;
+    perspective: 950px;
     cursor: grab;
     user-select: none;
     touch-action: pan-y;
-    --mx: 50%;
-    --my: 45%;
     --tilt-x: 0deg;
     --tilt-y: 0deg;
+    --roll-z: 0deg;
+    --drift-x: 0px;
+    --drift-y: 0px;
 }
 
 .bottle-stage:active {
     cursor: grabbing;
 }
 
-.bottle-aura {
-    position: absolute;
-    inset: -34%;
-    border-radius: 50%;
-    pointer-events: none;
-    transition: opacity 0.5s ease;
-}
-
-.bottle-stage--profondo .bottle-aura {
-    background: radial-gradient(
-        circle at var(--mx) var(--my),
-        rgba(176, 220, 245, 0.2) 0%,
-        rgba(96, 162, 206, 0.08) 34%,
-        transparent 62%
-    );
-}
-
-.bottle-stage--bleu .bottle-aura {
-    background: radial-gradient(
-        circle at var(--mx) var(--my),
-        rgba(182, 216, 246, 0.19) 0%,
-        rgba(70, 114, 168, 0.09) 34%,
-        transparent 62%
-    );
-}
-
 .bottle-stage--santal {
+    width: clamp(190px, 19.5vw, 265px);
     align-self: flex-end;
-    margin-bottom: 2svh;
-}
-
-.bottle-stage--santal .bottle-aura {
-    background: radial-gradient(
-        circle at var(--mx) var(--my),
-        rgba(226, 186, 126, 0.2) 0%,
-        rgba(184, 140, 86, 0.08) 34%,
-        transparent 62%
-    );
+    margin-bottom: 4.5svh;
 }
 
 .bottle-float-wrap {
@@ -350,28 +319,28 @@ h2 i {
 
 @keyframes bottle-buoyancy-shallow {
     0%, 100% {
-        transform: translate3d(0, -8px, 0) rotateZ(-0.9deg);
+        transform: translate3d(0, -7px, 0) rotateZ(-0.8deg);
     }
     50% {
-        transform: translate3d(0, 10px, 0) rotateZ(1.1deg);
+        transform: translate3d(0, 8px, 0) rotateZ(0.9deg);
     }
 }
 
 @keyframes bottle-buoyancy-rift {
     0%, 100% {
-        transform: translate3d(0, -5px, 0) rotateZ(-0.5deg);
+        transform: translate3d(0, -4px, 0) rotateZ(-0.4deg);
     }
     50% {
-        transform: translate3d(0, 7px, 0) rotateZ(0.6deg);
+        transform: translate3d(0, 6px, 0) rotateZ(0.5deg);
     }
 }
 
 @keyframes bottle-buoyancy-seabed {
     0%, 100% {
-        transform: translate3d(0, -2px, 0) rotateZ(-0.3deg);
+        transform: translate3d(0, -2px, 0) rotateZ(-0.25deg);
     }
     50% {
-        transform: translate3d(0, 4px, 0) rotateZ(0.3deg);
+        transform: translate3d(0, 3px, 0) rotateZ(0.25deg);
     }
 }
 
@@ -379,62 +348,47 @@ h2 i {
     width: 100%;
     height: 100%;
     display: block;
-    transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
-    transition: transform 0.18s ease-out;
+    transform: translate3d(var(--drift-x), var(--drift-y), 0) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) rotateZ(var(--roll-z));
+    transform-style: preserve-3d;
     will-change: transform;
 }
 
 .bottle-stage--profondo .bottle-360-canvas {
     filter:
-        drop-shadow(0 28px 46px rgba(2, 12, 26, 0.72))
-        drop-shadow(0 0 24px rgba(154, 206, 236, 0.2));
+        brightness(0.9)
+        contrast(1.04)
+        saturate(0.92)
+        drop-shadow(0 20px 32px rgba(2, 10, 22, 0.72));
 }
 
 .bottle-stage--bleu .bottle-360-canvas {
     filter:
-        hue-rotate(14deg)
-        saturate(1.06)
-        brightness(1.08)
-        drop-shadow(0 30px 52px rgba(1, 6, 16, 0.85))
-        drop-shadow(0 0 24px rgba(176, 212, 240, 0.18));
+        hue-rotate(16deg)
+        brightness(0.95)
+        contrast(1.05)
+        saturate(0.95)
+        drop-shadow(0 24px 38px rgba(1, 6, 16, 0.85));
 }
 
 .bottle-stage--santal .bottle-360-canvas {
     filter:
-        drop-shadow(0 26px 42px rgba(2, 8, 18, 0.86))
-        drop-shadow(0 0 26px rgba(218, 174, 114, 0.18));
-}
-
-.bottle-sheen {
-    position: absolute;
-    inset: 8%;
-    pointer-events: none;
-    border-radius: 40%;
-    background: radial-gradient(
-        circle at var(--mx) var(--my),
-        rgba(230, 244, 255, 0.14) 0%,
-        transparent 52%
-    );
-    mix-blend-mode: screen;
-    opacity: 0;
-    transition: opacity 0.35s ease;
-}
-
-.bottle-stage.is-hovering .bottle-sheen {
-    opacity: 1;
+        brightness(0.86)
+        contrast(1.04)
+        saturate(0.88)
+        drop-shadow(0 22px 34px rgba(2, 8, 18, 0.86));
 }
 
 .bottle-hint {
     position: absolute;
-    bottom: -1.35rem;
+    bottom: -1.15rem;
     left: 50%;
     transform: translateX(-50%);
     white-space: nowrap;
-    font: 400 0.72rem/1 'Be Vietnam Pro', sans-serif;
-    letter-spacing: 0.18em;
+    font: 400 0.68rem/1 'Be Vietnam Pro', sans-serif;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: rgba(234, 210, 161, 0.72);
-    opacity: 0.75;
+    color: rgba(234, 210, 161, 0.66);
+    opacity: 0.72;
     transition: opacity 0.6s ease;
     pointer-events: none;
 }
@@ -553,12 +507,16 @@ h2 i {
 
     .bottle-stage {
         align-self: center;
-        width: min(56vw, 240px);
+        width: min(44vw, 185px);
+        margin-right: 0;
         margin-bottom: 0;
+        padding: 10px;
     }
 
     .bottle-stage--santal {
         align-self: center;
+        width: min(42vw, 175px);
+        margin-right: 0;
         margin-bottom: 0;
     }
 
@@ -617,7 +575,7 @@ h2 i {
     }
 
     .bottle-stage {
-        width: min(52vw, 210px);
+        width: min(42vw, 170px);
     }
 
     .bottle-hint {

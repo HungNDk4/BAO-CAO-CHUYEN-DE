@@ -40,8 +40,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/ocean/ocean-story.css') }}?v=15">
-    <script defer src="{{ asset('themes/shop/default/maison/ocean/ocean-story.js') }}?v=13"></script>
+    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/ocean/ocean-story.css') }}?v=16">
+    <script defer src="{{ asset('themes/shop/default/maison/ocean/ocean-story.js') }}?v=14"></script>
     <script defer src="{{ asset('themes/shop/default/maison/ocean/ocean-audio.js') }}?v=3"></script>
 </head>
 <body class="guided-ocean" data-ocean-depth="0">
@@ -118,10 +118,8 @@
                 data-frame-count="48"
                 aria-label="Acqua di Giò Profondo 360°"
             >
-                <div class="bottle-aura" aria-hidden="true"></div>
                 <div class="bottle-float-wrap">
                     <canvas class="bottle-360-canvas" width="420" height="520"></canvas>
-                    <div class="bottle-sheen" aria-hidden="true"></div>
                 </div>
                 <span class="bottle-hint">{{ trans('landing.rotate_hint') }}</span>
             </div>
@@ -145,10 +143,8 @@
                 data-frame-count="48"
                 aria-label="Bleu de Chanel Parfum 360°"
             >
-                <div class="bottle-aura" aria-hidden="true"></div>
                 <div class="bottle-float-wrap">
                     <canvas class="bottle-360-canvas" width="420" height="520"></canvas>
-                    <div class="bottle-sheen" aria-hidden="true"></div>
                 </div>
                 <span class="bottle-hint">{{ trans('landing.rotate_hint') }}</span>
             </div>
@@ -172,10 +168,8 @@
                 data-frame-count="48"
                 aria-label="Le Labo Santal 33 360°"
             >
-                <div class="bottle-aura" aria-hidden="true"></div>
                 <div class="bottle-float-wrap">
                     <canvas class="bottle-360-canvas" width="420" height="520"></canvas>
-                    <div class="bottle-sheen" aria-hidden="true"></div>
                 </div>
                 <span class="bottle-hint">{{ trans('landing.rotate_hint') }}</span>
             </div>
