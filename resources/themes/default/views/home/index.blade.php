@@ -40,8 +40,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/ocean/ocean-story.css') }}?v=16">
-    <script defer src="{{ asset('themes/shop/default/maison/ocean/ocean-story.js') }}?v=14"></script>
+    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/ocean/ocean-story.css') }}?v=17">
+    <script defer src="{{ asset('themes/shop/default/maison/ocean/ocean-story.js') }}?v=15"></script>
     <script defer src="{{ asset('themes/shop/default/maison/ocean/ocean-audio.js') }}?v=3"></script>
 </head>
 <body class="guided-ocean" data-ocean-depth="0">

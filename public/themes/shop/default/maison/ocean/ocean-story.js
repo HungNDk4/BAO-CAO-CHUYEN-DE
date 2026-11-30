@@ -40,38 +40,46 @@
         { id: 'santal', frame: frameCount - 1 },
     ];
 
+    let globalPointerNX = 0.5;
+    let globalPointerNY = 0.5;
+    let hasGlobalPointer = false;
+
+    window.addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'mouse') return;
+        hasGlobalPointer = true;
+        globalPointerNX = Math.max(0, Math.min(1, event.clientX / Math.max(1, window.innerWidth)));
+        globalPointerNY = Math.max(0, Math.min(1, event.clientY / Math.max(1, window.innerHeight)));
+    }, { passive: true });
+
     function createBottleTurntable(stageEl) {
         const bCanvas = stageEl.querySelector('.bottle-360-canvas');
         const bCtx = bCanvas ? bCanvas.getContext('2d') : null;
         const base = stageEl.dataset.frameBase || '';
         const count = Math.max(1, Number(stageEl.dataset.frameCount || 48));
         const chapterIndex = Number(stageEl.dataset.chapterIndex || 0);
+        const slideEl = stageEl.closest('.chapter-slide');
         const imgs = new Array(count).fill(null);
         const loaded = new Array(count).fill(false);
 
         let startedPreload = false;
         let active = false;
-        let hovering = false;
         let dragging = false;
         let lastPointerX = 0;
         let lastPointerY = 0;
         let currentAngle = 0;
-        let angleVel = 0;
-        let targetAngle = 0;
-        let dragOffset = 0;
+        let autoSpinPhase = 0;
+        let cursorYawOffset = 0;
+        let dragBoostAngle = 0;
+        let dragBoostVel = 0;
         let tiltX = 0;
-        let tiltXVel = 0;
-        let targetTiltX = 0;
         let tiltY = 0;
-        let tiltYVel = 0;
-        let targetTiltY = 0;
         let rollZ = 0;
-        let rollZVel = 0;
-        let targetRollZ = 0;
         let driftX = 0;
         let driftY = 0;
-        let targetDriftX = 0;
-        let targetDriftY = 0;
+        let dragPitchBoost = 0;
+        let dragRollBoost = 0;
+        let copyX = 0;
+        let copyY = 0;
         let lastFrameTime = 0;
         let rafId = null;
 
@@ -86,7 +94,7 @@
             img.onload = () => {
                 loaded[idx] = true;
                 if (idx === 0 || active) {
-                    drawAngle(currentAngle, 0);
+                    drawAngle(currentAngle);
                 }
             };
             img.src = `${base}${pad2(idx)}.webp`;
@@ -110,10 +118,10 @@
                     cursor += 1;
                 }
                 if (cursor < count) {
-                    setTimeout(stepLoad, 30);
+                    setTimeout(stepLoad, 28);
                 }
             }
-            setTimeout(stepLoad, 30);
+            setTimeout(stepLoad, 28);
         }
 
         function nearestLoaded(idx) {
@@ -128,39 +136,24 @@
             return null;
         }
 
-        function drawAngle(angle, velocity) {
+        function drawAngle(angle) {
             if (!bCtx || !bCanvas) return;
             const wrapped = ((angle % count) + count) % count;
             const f0 = Math.floor(wrapped);
             const f1 = (f0 + 1) % count;
             const frac = wrapped - f0;
-            const fastSpin = Math.abs(velocity) > 0.16;
+            const img0 = nearestLoaded(f0);
+            const img1 = loaded[f1] ? imgs[f1] : null;
+            if (!img0) return;
 
             bCtx.clearRect(0, 0, bCanvas.width, bCanvas.height);
-
-            if (fastSpin) {
-                const img0 = nearestLoaded(f0);
-                const img1 = loaded[f1] ? imgs[f1] : null;
-                if (!img0) return;
+            bCtx.globalAlpha = 1;
+            bCtx.drawImage(img0, 0, 0, bCanvas.width, bCanvas.height);
+            if (img1 && f1 !== f0 && frac > 0.03 && frac < 0.97) {
+                bCtx.globalAlpha = frac;
+                bCtx.drawImage(img1, 0, 0, bCanvas.width, bCanvas.height);
                 bCtx.globalAlpha = 1;
-                bCtx.drawImage(img0, 0, 0, bCanvas.width, bCanvas.height);
-                if (img1 && f1 !== f0 && frac > 0.08 && frac < 0.92) {
-                    bCtx.globalAlpha = frac;
-                    bCtx.drawImage(img1, 0, 0, bCanvas.width, bCanvas.height);
-                    bCtx.globalAlpha = 1;
-                }
-            } else {
-                const img = nearestLoaded(Math.round(wrapped) % count);
-                if (!img) return;
-                bCtx.globalAlpha = 1;
-                bCtx.drawImage(img, 0, 0, bCanvas.width, bCanvas.height);
             }
-        }
-
-        function shortestDelta(fromVal, toVal) {
-            let diff = ((toVal - fromVal) % count + count) % count;
-            if (diff > count / 2) diff -= count;
-            return diff;
         }
 
         function tick(now) {
@@ -169,48 +162,46 @@
                 return;
             }
 
-            const dtScale = lastFrameTime ? Math.min(2.2, Math.max(0.5, (now - lastFrameTime) / 16.67)) : 1;
+            const dt = lastFrameTime ? Math.min(0.05, Math.max(0.004, (now - lastFrameTime) / 1000)) : 0.016;
+            const dtScale = dt / 0.01667;
             lastFrameTime = now;
 
-            let desiredAngle = targetAngle;
-            let desiredTiltX = targetTiltX;
-            let desiredTiltY = targetTiltY;
-            let desiredRollZ = targetRollZ;
-            let desiredDriftX = targetDriftX;
-            let desiredDriftY = targetDriftY;
+            const nx = hasGlobalPointer ? globalPointerNX : 0.5;
+            const ny = hasGlobalPointer ? globalPointerNY : 0.5;
 
-            if (!hovering && !dragging) {
-                const t = now / 1700 + chapterIndex;
-                desiredAngle = dragOffset + (reducedMotion.matches ? 0 : Math.sin(t) * 1.15);
-                desiredTiltX = reducedMotion.matches ? 0 : Math.cos(t * 0.85) * 3.2;
-                desiredTiltY = reducedMotion.matches ? 0 : Math.sin(t * 0.7) * 2.5;
-                desiredRollZ = 0;
-                desiredDriftX = 0;
-                desiredDriftY = 0;
+            if (!reducedMotion.matches && !dragging) {
+                autoSpinPhase = (autoSpinPhase + dt * 2.6) % count;
             }
 
-            const angleDiff = shortestDelta(currentAngle, desiredAngle);
-            const springK = dragging ? 0.14 : hovering ? 0.032 : 0.018;
-            const dragDamp = dragging ? 0.72 : 0.85;
-            angleVel = (angleVel + angleDiff * springK * dtScale) * Math.pow(dragDamp, dtScale);
-            currentAngle = ((currentAngle + angleVel * dtScale) % count + count) % count;
+            const targetCursorYaw = (nx - 0.5) * (count * 0.42);
+            const followLerp = 1 - Math.pow(0.925, dtScale);
+            cursorYawOffset += (targetCursorYaw - cursorYawOffset) * followLerp;
 
-            const tiltK = dragging ? 0.12 : 0.055;
-            const tiltDamp = 0.82;
-            tiltXVel = (tiltXVel + (desiredTiltX - tiltX) * tiltK * dtScale) * Math.pow(tiltDamp, dtScale);
-            tiltX += tiltXVel * dtScale;
+            if (!dragging) {
+                dragBoostAngle = (dragBoostAngle + dragBoostVel * dtScale);
+                dragBoostVel *= Math.pow(0.93, dtScale);
+                dragPitchBoost *= Math.pow(0.91, dtScale);
+                dragRollBoost *= Math.pow(0.91, dtScale);
+            }
 
-            const spinYawBoost = Math.max(-10, Math.min(10, angleVel * 3.8));
-            tiltYVel = (tiltYVel + ((desiredTiltY + spinYawBoost) - tiltY) * tiltK * dtScale) * Math.pow(tiltDamp, dtScale);
-            tiltY += tiltYVel * dtScale;
+            currentAngle = ((autoSpinPhase + cursorYawOffset + dragBoostAngle) % count + count) % count;
 
-            const spinRollBoost = Math.max(-6.5, Math.min(6.5, angleVel * 2.4));
-            rollZVel = (rollZVel + ((desiredRollZ + spinRollBoost) - rollZ) * 0.06 * dtScale) * Math.pow(0.84, dtScale);
-            rollZ += rollZVel * dtScale;
+            const targetTiltX = (0.5 - ny) * 26 + dragPitchBoost;
+            const targetTiltY = (nx - 0.5) * 18 + Math.max(-14, Math.min(14, dragBoostVel * 6));
+            const targetRollZ = (nx - 0.5) * 4.5 + dragRollBoost;
+            const targetDriftX = (nx - 0.5) * 22;
+            const targetDriftY = (ny - 0.5) * 24;
+            const targetCopyX = (0.5 - nx) * 10;
+            const targetCopyY = (0.5 - ny) * 8;
 
-            const driftLerp = 1 - Math.pow(0.9, dtScale);
-            driftX += (desiredDriftX - driftX) * driftLerp;
-            driftY += (desiredDriftY - driftY) * driftLerp;
+            const tiltLerp = 1 - Math.pow(dragging ? 0.82 : 0.915, dtScale);
+            tiltX += (targetTiltX - tiltX) * tiltLerp;
+            tiltY += (targetTiltY - tiltY) * tiltLerp;
+            rollZ += (targetRollZ - rollZ) * tiltLerp;
+            driftX += (targetDriftX - driftX) * tiltLerp;
+            driftY += (targetDriftY - driftY) * tiltLerp;
+            copyX += (targetCopyX - copyX) * tiltLerp;
+            copyY += (targetCopyY - copyY) * tiltLerp;
 
             stageEl.style.setProperty('--tilt-x', `${tiltX.toFixed(2)}deg`);
             stageEl.style.setProperty('--tilt-y', `${tiltY.toFixed(2)}deg`);
@@ -218,80 +209,50 @@
             stageEl.style.setProperty('--drift-x', `${driftX.toFixed(2)}px`);
             stageEl.style.setProperty('--drift-y', `${driftY.toFixed(2)}px`);
 
-            drawAngle(currentAngle, angleVel);
+            if (slideEl) {
+                slideEl.style.setProperty('--copy-x', `${copyX.toFixed(2)}px`);
+                slideEl.style.setProperty('--copy-y', `${copyY.toFixed(2)}px`);
+            }
+
+            drawAngle(currentAngle);
             rafId = requestAnimationFrame(tick);
         }
-
-        function updatePointerTargets(clientX, clientY) {
-            const rect = stageEl.getBoundingClientRect();
-            const nx = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
-            const ny = Math.max(0, Math.min(1, (clientY - rect.top) / Math.max(1, rect.height)));
-            targetTiltX = (0.5 - ny) * 44;
-            targetTiltY = (nx - 0.5) * 14;
-            targetRollZ = (nx - 0.5) * 4.5;
-            targetDriftX = (nx - 0.5) * 16;
-            targetDriftY = (ny - 0.5) * 22;
-            return { nx, ny };
-        }
-
-        stageEl.addEventListener('pointerenter', (event) => {
-            if (event.pointerType !== 'mouse') return;
-            preloadAll();
-            hovering = true;
-            stageEl.classList.add('is-hovering', 'has-interacted');
-            const { nx } = updatePointerTargets(event.clientX, event.clientY);
-            targetAngle = dragOffset + (nx - 0.5) * (count * 0.85);
-        });
-
-        stageEl.addEventListener('pointermove', (event) => {
-            if (dragging) {
-                const dx = event.clientX - lastPointerX;
-                const dy = event.clientY - lastPointerY;
-                lastPointerX = event.clientX;
-                lastPointerY = event.clientY;
-                dragOffset = ((dragOffset + dx * 0.14) % count + count) % count;
-                targetAngle = dragOffset;
-                targetTiltX = Math.max(-28, Math.min(28, targetTiltX - dy * 0.32));
-                targetTiltY = Math.max(-14, Math.min(14, dx * 0.45));
-                targetDriftY = Math.max(-18, Math.min(18, targetDriftY + dy * 0.18));
-                return;
-            }
-            if (!hovering || event.pointerType !== 'mouse') return;
-            const { nx } = updatePointerTargets(event.clientX, event.clientY);
-            targetAngle = dragOffset + (nx - 0.5) * (count * 0.85);
-        });
-
-        stageEl.addEventListener('pointerleave', () => {
-            hovering = false;
-            dragging = false;
-            stageEl.classList.remove('is-hovering');
-            targetAngle = dragOffset;
-            targetTiltX = 0;
-            targetTiltY = 0;
-            targetRollZ = 0;
-            targetDriftX = 0;
-            targetDriftY = 0;
-        });
 
         stageEl.addEventListener('pointerdown', (event) => {
             preloadAll();
             dragging = true;
             lastPointerX = event.clientX;
             lastPointerY = event.clientY;
-            stageEl.classList.add('is-hovering', 'has-interacted');
+            stageEl.classList.add('has-interacted');
             try {
                 stageEl.setPointerCapture(event.pointerId);
             } catch {
             }
         });
 
-        stageEl.addEventListener('pointerup', (event) => {
+        stageEl.addEventListener('pointermove', (event) => {
+            if (!dragging) return;
+            const dx = event.clientX - lastPointerX;
+            const dy = event.clientY - lastPointerY;
+            lastPointerX = event.clientX;
+            lastPointerY = event.clientY;
+            dragBoostVel = Math.max(-1.8, Math.min(1.8, dx * 0.085));
+            dragBoostAngle += dragBoostVel;
+            dragPitchBoost = Math.max(-22, Math.min(22, dragPitchBoost - dy * 0.24));
+            dragRollBoost = Math.max(-10, Math.min(10, dragRollBoost + dx * 0.08));
+        });
+
+        function endDrag(event) {
+            if (!dragging) return;
             dragging = false;
             try {
                 stageEl.releasePointerCapture(event.pointerId);
             } catch {
             }
-        });
+        }
+
+        stageEl.addEventListener('pointerup', endDrag);
+        stageEl.addEventListener('pointercancel', endDrag);
 
         loadSingle(0);
 
@@ -303,13 +264,16 @@
                 if (active) {
                     preloadAll();
                     lastFrameTime = performance.now();
-                    drawAngle(currentAngle, 0);
+                    drawAngle(currentAngle);
                     if (!rafId) {
                         rafId = requestAnimationFrame(tick);
                     }
-                } else if (rafId) {
-                    cancelAnimationFrame(rafId);
-                    rafId = null;
+                } else {
+                    dragging = false;
+                    if (rafId) {
+                        cancelAnimationFrame(rafId);
+                        rafId = null;
+                    }
                 }
             },
         };

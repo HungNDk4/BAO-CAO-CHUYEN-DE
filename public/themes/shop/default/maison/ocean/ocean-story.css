@@ -195,6 +195,8 @@ button:focus-visible {
     position: relative;
     z-index: 2;
     max-width: 34rem;
+    transform: translate3d(var(--copy-x, 0px), var(--copy-y, 0px), 0);
+    will-change: transform;
 }
 
 h1,
