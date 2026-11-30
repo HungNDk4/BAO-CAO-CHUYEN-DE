@@ -204,6 +204,7 @@ class OnepageController extends APIController
             && app(SepayPaymentService::class)->isGatewayConfigured()
         ) {
             $order->update(['status' => Order::STATUS_PENDING_PAYMENT]);
+            session()->put('sepay_orders.'.$order->id, true);
 
             $redirectUrl = route('shop.sepay.gateway_checkout', ['incrementId' => $order->increment_id]);
         }

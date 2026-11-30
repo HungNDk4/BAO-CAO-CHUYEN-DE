@@ -1,0 +1,178 @@
+/* === MAISON P&H DARK NAVY THEME FOR BAGISTO VUE PAGES === */
+body.maison-bagisto-body {
+    background: #07111e;
+    color: #f3efe6;
+    font-family: var(--font-sans, 'Be Vietnam Pro', system-ui, sans-serif);
+}
+
+main.maison-bagisto-main {
+    background: linear-gradient(180deg, #07111e 0%, #0a1626 55%, #07111e 100%);
+    color: #f3efe6;
+    min-height: 62vh;
+    padding-bottom: 72px;
+}
+
+main.maison-bagisto-main h1,
+main.maison-bagisto-main h2,
+main.maison-bagisto-main h3,
+main.maison-bagisto-main .font-dmserif {
+    font-family: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+    color: #f3efe6;
+}
+
+/* Override light Tailwind surfaces inside Bagisto Vue pages */
+main.maison-bagisto-main .bg-white,
+main.maison-bagisto-main .bg-zinc-50,
+main.maison-bagisto-main .bg-zinc-100,
+main.maison-bagisto-main .bg-gray-50,
+main.maison-bagisto-main .bg-gray-100 {
+    background-color: #0d1c2c !important;
+    color: #f3efe6 !important;
+}
+
+main.maison-bagisto-main .bg-\[\#F5F5F5\],
+main.maison-bagisto-main .bg-\[\#f5f5f5\],
+main.maison-bagisto-main .bg-slate-50 {
+    background-color: #112438 !important;
+    color: #f3efe6 !important;
+}
+
+/* Text color adaptations */
+main.maison-bagisto-main .text-black,
+main.maison-bagisto-main .text-zinc-900,
+main.maison-bagisto-main .text-zinc-800,
+main.maison-bagisto-main .text-zinc-700,
+main.maison-bagisto-main .text-gray-900,
+main.maison-bagisto-main .text-gray-800,
+main.maison-bagisto-main .text-gray-700,
+main.maison-bagisto-main .text-navyBlue {
+    color: #f3efe6 !important;
+}
+
+main.maison-bagisto-main .text-zinc-600,
+main.maison-bagisto-main .text-zinc-500,
+main.maison-bagisto-main .text-gray-600,
+main.maison-bagisto-main .text-gray-500,
+main.maison-bagisto-main .text-\[\#6E6E6E\] {
+    color: #b9c4c9 !important;
+}
+
+main.maison-bagisto-main .text-blue-600,
+main.maison-bagisto-main .text-blue-700 {
+    color: #ead2a1 !important;
+}
+
+/* Borders */
+main.maison-bagisto-main .border,
+main.maison-bagisto-main .border-b,
+main.maison-bagisto-main .border-t,
+main.maison-bagisto-main .border-l,
+main.maison-bagisto-main .border-r,
+main.maison-bagisto-main .border-zinc-200,
+main.maison-bagisto-main .border-zinc-300,
+main.maison-bagisto-main .border-gray-200,
+main.maison-bagisto-main .border-gray-300,
+main.maison-bagisto-main .border-\[\#E9E9E9\] {
+    border-color: rgba(212, 182, 124, 0.22) !important;
+}
+
+/* Inputs, selects, textareas */
+main.maison-bagisto-main input:not([type="checkbox"]):not([type="radio"]),
+main.maison-bagisto-main select,
+main.maison-bagisto-main textarea {
+    background-color: #091524 !important;
+    color: #f3efe6 !important;
+    border-color: rgba(212, 182, 124, 0.28) !important;
+}
+
+main.maison-bagisto-main input::placeholder,
+main.maison-bagisto-main textarea::placeholder {
+    color: #7f919b !important;
+}
+
+main.maison-bagisto-main input:focus,
+main.maison-bagisto-main select:focus,
+main.maison-bagisto-main textarea:focus {
+    border-color: #d4b67c !important;
+    outline: none !important;
+}
+
+/* Primary & Secondary Buttons */
+main.maison-bagisto-main .primary-button,
+main.maison-bagisto-main .bg-navyBlue {
+    background: linear-gradient(135deg, #d7bd8b, #be9b60) !important;
+    color: #0b1420 !important;
+    border-color: #d4b67c !important;
+    font-weight: 600 !important;
+}
+
+main.maison-bagisto-main .primary-button:hover,
+main.maison-bagisto-main .bg-navyBlue:hover {
+    filter: brightness(1.08);
+}
+
+main.maison-bagisto-main .secondary-button {
+    background: rgba(16, 33, 52, 0.78) !important;
+    color: #ead2a1 !important;
+    border: 1px solid rgba(212, 182, 124, 0.45) !important;
+}
+
+main.maison-bagisto-main .secondary-button:hover {
+    background: rgba(212, 182, 124, 0.16) !important;
+}
+
+/* Product grid cards in Search / Category pages */
+main.maison-bagisto-main .grid.gap-2\.5,
+main.maison-bagisto-main .group.relative {
+    background: transparent;
+}
+
+main.maison-bagisto-main .group .relative.overflow-hidden {
+    background: #f5f2eb;
+    border: 1px solid rgba(212, 182, 124, 0.32);
+}
+
+/* Cart & Checkout panels */
+main.maison-bagisto-main .rounded-xl,
+main.maison-bagisto-main .rounded-lg,
+main.maison-bagisto-main .rounded-2xl {
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+/* Radio / Accordion selected states in checkout */
+main.maison-bagisto-main label:has(input[type="radio"]:checked) {
+    border-color: #d4b67c !important;
+    background-color: rgba(212, 182, 124, 0.1) !important;
+}
+
+/* Shimmer skeletons & range slider in dark mode */
+main.maison-bagisto-main .shimmer {
+    background: linear-gradient(90deg, #0d1c2c 25%, #162b42 50%, #0d1c2c 75%) !important;
+    background-size: 200% 100% !important;
+}
+
+main.maison-bagisto-main .bg-gray-200 {
+    background-color: rgba(212, 182, 124, 0.28) !important;
+}
+
+main.maison-bagisto-main input[type="checkbox"],
+main.maison-bagisto-main .icon-uncheck,
+main.maison-bagisto-main .icon-check-box {
+    accent-color: #d4b67c;
+    border-color: rgba(212, 182, 124, 0.65) !important;
+    color: #ead2a1 !important;
+}
+
+main.maison-bagisto-main .text-lg.font-semibold {
+    white-space: nowrap;
+}
+
+/* Breadcrumbs */
+main.maison-bagisto-main nav[aria-label="Breadcrumb"] a,
+main.maison-bagisto-main nav[aria-label="Breadcrumb"] li {
+    color: #b9c4c9 !important;
+}
+
+main.maison-bagisto-main nav[aria-label="Breadcrumb"] a:hover {
+    color: #ead2a1 !important;
+}
