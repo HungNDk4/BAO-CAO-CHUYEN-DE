@@ -146,6 +146,7 @@
             if (!container || !totalEl) return;
 
             updateShippingBanner(shipTextEl, shipFillEl, subtotal);
+            updateGiftBanner(subtotal);
 
             totalEl.textContent = cart?.formatted_sub_total || formatVND(subtotal);
 
@@ -240,6 +241,90 @@
             const remain = threshold - subtotal;
             shipTextEl.innerHTML = `Thêm <strong>${formatVND(remain)}</strong> để được miễn phí vận chuyển`;
             shipFillEl.style.width = Math.min(100, Math.round((subtotal / threshold) * 100)) + '%';
+        }
+    }
+
+    const DEFAULT_GIFT_TIERS = [
+        {
+            minAmount: 1,
+            badge: 'Mốc 1 · Mọi đơn hàng',
+            title: 'Quà Tặng Khởi Đầu Atelier',
+            items: ['Thiệp viết tay Maison P&H', '1 Ống thử Vial 2ml chính hãng', 'Túi Tote vải Atelier cao cấp']
+        },
+        {
+            minAmount: 2500000,
+            badge: 'Mốc 2 · Từ 2.500.000 ₫',
+            title: 'Quà Tặng Tinh Tuyển',
+            items: ['Thiệp viết tay + Túi Tote vải Atelier', '2 Ống thử Vial 2ml chính hãng', 'Hộp quà Signature chống sốc 2 lớp']
+        },
+        {
+            minAmount: 5000000,
+            badge: 'Mốc 3 · Từ 5.000.000 ₫',
+            title: 'Quà Tặng Điều Hương',
+            items: ['Thiệp viết tay + Túi Tote + Hộp quà Signature', '1 Ống chiết 5ml vỏ nhôm du lịch (Niche)', '2 Ống thử Vial 2ml chính hãng']
+        },
+        {
+            minAmount: 10000000,
+            badge: 'Mốc 4 · Từ 10.000.000 ₫',
+            title: 'Đặc Quyền Noir Privé',
+            items: ['Thiệp viết tay + Túi Tote + Hộp quà Signature', '1 Chai chiết 10ml cao cấp (Santal 33 / Aventus)', 'Bộ 3 Ống thử Vial 2ml chính hãng']
+        }
+    ];
+
+    function updateGiftBanner(subtotal) {
+        const drawer = document.getElementById('cart-drawer');
+        const shipBar = drawer?.querySelector('.cart-shipping-bar');
+        if (!drawer || !shipBar) return;
+
+        let box = document.getElementById('cart-gift-box');
+        if (!box) {
+            box = document.createElement('div');
+            box.id = 'cart-gift-box';
+            box.className = 'cart-gift-banner';
+            shipBar.insertAdjacentElement('afterend', box);
+        }
+
+        const tiers = (bagisto && Array.isArray(bagisto.giftTiers) && bagisto.giftTiers.length)
+            ? bagisto.giftTiers
+            : DEFAULT_GIFT_TIERS;
+
+        let activeTier = null;
+        let nextTier = tiers[0] || null;
+        if (subtotal > 0) {
+            for (let i = 0; i < tiers.length; i += 1) {
+                if (subtotal >= tiers[i].minAmount) {
+                    activeTier = tiers[i];
+                    nextTier = tiers[i + 1] || null;
+                }
+            }
+        }
+
+        box.textContent = '';
+
+        const head = document.createElement('div');
+        head.className = 'cart-gift-head';
+        const label = document.createElement('span');
+        label.textContent = activeTier ? `✦ Đã mở khóa: ${activeTier.title}` : '✦ Quà tặng kèm mọi đơn hàng';
+        head.appendChild(label);
+        if (activeTier?.badge) {
+            const badge = document.createElement('small');
+            badge.textContent = activeTier.badge;
+            head.appendChild(badge);
+        }
+        box.appendChild(head);
+
+        const list = document.createElement('p');
+        list.className = 'cart-gift-items';
+        const showTier = activeTier || tiers[0];
+        list.textContent = showTier ? showTier.items.join(' · ') : '';
+        box.appendChild(list);
+
+        if (subtotal > 0 && nextTier) {
+            const remain = Math.max(0, nextTier.minAmount - subtotal);
+            const hint = document.createElement('p');
+            hint.className = 'cart-gift-next';
+            hint.textContent = `Thêm ${formatVND(remain)} để nâng cấp lên ${nextTier.title}`;
+            box.appendChild(hint);
         }
     }
 

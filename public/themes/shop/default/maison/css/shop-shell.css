@@ -232,6 +232,109 @@ input:focus-visible {
     color: var(--text-muted);
 }
 
+.account-menu {
+    position: relative;
+}
+
+.action-account {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 14px;
+    border: 1px solid rgba(212, 182, 124, 0.34);
+    background: rgba(13, 27, 44, 0.78);
+    color: var(--ivory);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    transition: border-color 0.25s, color 0.25s, background 0.25s;
+}
+
+.action-account svg {
+    width: 15px;
+    height: 15px;
+    color: var(--gold);
+    flex-shrink: 0;
+}
+
+.action-account:hover {
+    border-color: var(--gold-bright);
+    color: var(--gold-bright);
+    background: rgba(19, 39, 61, 0.94);
+}
+
+.account-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 230px;
+    padding: 10px 0;
+    border: 1px solid rgba(212, 182, 124, 0.35);
+    background: rgba(8, 19, 32, 0.98);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 22px 46px rgba(0, 0, 0, 0.58);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+    z-index: 60;
+}
+
+.account-menu:hover .account-dropdown,
+.account-menu:focus-within .account-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.account-dropdown-head {
+    padding: 8px 16px 12px;
+    border-bottom: 1px solid rgba(212, 182, 124, 0.18);
+    margin-bottom: 6px;
+}
+
+.account-dropdown-head strong {
+    display: block;
+    font-size: 13px;
+    color: var(--ivory);
+}
+
+.account-dropdown-head span {
+    display: block;
+    margin-top: 3px;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    color: var(--gold-bright);
+    text-transform: uppercase;
+}
+
+.account-dropdown a,
+.account-logout-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 9px 16px;
+    background: transparent;
+    border: 0;
+    color: var(--text-secondary);
+    font: 400 12.5px var(--font-sans);
+    transition: background 0.18s, color 0.18s;
+}
+
+.account-dropdown a:hover,
+.account-logout-btn:hover {
+    background: rgba(212, 182, 124, 0.12);
+    color: var(--gold-bright);
+}
+
+.account-logout-btn {
+    margin-top: 4px;
+    border-top: 1px solid rgba(212, 182, 124, 0.14);
+    padding-top: 11px;
+    color: #fca5a5;
+}
+
 .action-bag {
     display: inline-flex;
     align-items: center;
@@ -499,6 +602,43 @@ input:focus-visible {
     height: 3px;
     background: rgba(255, 255, 255, 0.1);
     overflow: hidden;
+}
+
+.cart-gift-banner {
+    padding: 12px 24px 14px;
+    border-bottom: 1px solid var(--border-subtle);
+    background: linear-gradient(135deg, rgba(212, 182, 124, 0.1), rgba(10, 22, 36, 0.65));
+}
+
+.cart-gift-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gold-bright);
+    letter-spacing: 0.04em;
+    margin-bottom: 5px;
+}
+
+.cart-gift-head small {
+    font-size: 10px;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.cart-gift-items {
+    margin: 0;
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: var(--ivory);
+}
+
+.cart-gift-next {
+    margin: 6px 0 0;
+    font-size: 11px;
+    color: var(--gold);
 }
 
 .cart-shipping-fill {

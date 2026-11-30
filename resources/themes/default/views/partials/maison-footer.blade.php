@@ -34,6 +34,7 @@
             <h3>Trải nghiệm &amp; Tài khoản</h3>
             <ul class="footer-links">
                 <li><a href="{{ route('shop.home.index') }}">Câu chuyện dưới biển ↗</a></li>
+                <li><a href="{{ route('shop.maison.about') }}">Về Maison P&amp;H</a></li>
                 <li><a href="{{ route('shop.checkout.cart.index') }}">Giỏ hàng của bạn</a></li>
                 <li><a href="{{ route('shop.checkout.onepage.index') }}">Thanh toán đơn hàng</a></li>
                 <li><a href="{{ route('shop.order_tracking.index') }}">{{ app()->getLocale() === 'en' ? 'Order Tracking' : 'Tra cứu đơn hàng' }}</a></li>

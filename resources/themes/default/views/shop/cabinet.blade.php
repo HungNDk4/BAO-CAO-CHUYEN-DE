@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/shop-shell.css') }}?v=4">
+    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/shop-shell.css') }}?v=5">
     <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/shop-home-demo.css') }}?v=8">
     @if (! empty($categories))
         <script>
@@ -43,7 +43,7 @@
     </script>
     <script defer src="{{ asset('themes/shop/default/maison/js/catalog-data.js') }}?v=4"></script>
     <script defer src="{{ asset('themes/shop/default/maison/js/cutout-map.js') }}?v=2"></script>
-    <script defer src="{{ asset('themes/shop/default/maison/js/shop-shell.js') }}?v=6"></script>
+    <script defer src="{{ asset('themes/shop/default/maison/js/shop-shell.js') }}?v=7"></script>
     <script defer src="{{ asset('themes/shop/default/maison/js/shop-home-demo.js') }}?v=8"></script>
 </head>
 <body id="top">
@@ -74,7 +74,7 @@
             <nav class="nav-links" id="nav-links" aria-label="Điều hướng chính">
                 <a href="#collection" class="active">Tủ nước hoa</a>
                 <a href="#mood">Chọn theo mùi</a>
-                <a href="#story">Câu chuyện biển</a>
+                <a href="{{ route('shop.maison.about') }}">Về Maison P&amp;H</a>
             </nav>
 
             <a class="brand-crest" href="{{ route('shop.cabinet.index') }}">
@@ -98,6 +98,7 @@
                     <span>Tìm hương...</span>
                     <kbd>⌘K</kbd>
                 </button>
+                @include('shop::partials.maison-account-action')
                 <button type="button" class="action-bag" data-open-cart aria-label="Mở túi hương">
                     <span>Túi</span>
                     <span class="bag-count">0</span>

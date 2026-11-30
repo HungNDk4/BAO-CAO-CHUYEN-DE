@@ -22,7 +22,7 @@
         <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Mở menu">☰</button>
         <nav class="nav-links" id="nav-links" aria-label="Điều hướng chính">
             <a href="{{ route('shop.cabinet.index') }}#collection" class="{{ request()->routeIs('shop.cabinet.index') ? 'active' : '' }}">Tủ nước hoa</a>
-            <a href="{{ route('shop.cabinet.index') }}#mood">Chọn theo mùi</a>
+            <a href="{{ route('shop.maison.about') }}" class="{{ request()->routeIs('shop.maison.about') ? 'active' : '' }}">Về Maison P&amp;H</a>
             <a href="{{ route('shop.home.index') }}">Câu chuyện biển</a>
         </nav>
 
@@ -47,6 +47,7 @@
                 <span>Tìm hương...</span>
                 <kbd>⌘K</kbd>
             </button>
+            @include('shop::partials.maison-account-action')
             <button type="button" class="action-bag" data-open-cart aria-label="Mở túi hương">
                 <span>Túi</span>
                 <span class="bag-count">0</span>

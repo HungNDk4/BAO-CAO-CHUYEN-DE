@@ -23,6 +23,10 @@ Route::middleware(['shop'])->group(function () {
         return view('shop::shop.cabinet', compact('categories'));
     })->name('shop.cabinet.index');
 
+    Route::get('/about', function () {
+        return view('shop::shop.about');
+    })->name('shop.maison.about');
+
     Route::post('/maison-subscription', function (SubscriptionController $subscriptionController) {
         $subscriptionController->store();
 

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Services\MaisonGiftService;
+use App\Services\MaisonLoyaltyService;
 use Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Route;
@@ -44,10 +46,39 @@ HTML;
 
         Event::listen('sales.order.cancel.after', function (object $order): void {
             $this->restoreVoucherUsageOnCancel($order);
+            app(MaisonLoyaltyService::class)->syncCustomerById($order->customer_id ? (int) $order->customer_id : null);
         });
 
         Event::listen('checkout.order.save.after', function (object $order): void {
             $this->rememberFirstCustomerAddress($order);
+            app(MaisonGiftService::class)->attachGiftNoteToOrder($order);
+            app(MaisonLoyaltyService::class)->syncCustomerById($order->customer_id ? (int) $order->customer_id : null);
+        });
+
+        Event::listen('sales.invoice.save.after', static function (object $invoice): void {
+            $customerId = $invoice->order?->customer_id;
+            app(MaisonLoyaltyService::class)->syncCustomerById($customerId ? (int) $customerId : null);
+        });
+
+        Event::listen('sales.refund.save.after', static function (object $refund): void {
+            $customerId = $refund->order?->customer_id;
+            app(MaisonLoyaltyService::class)->syncCustomerById($customerId ? (int) $customerId : null);
+        });
+
+        Event::listen('customer.after.login', static function (object $customer): void {
+            app(MaisonLoyaltyService::class)->evaluateCustomer($customer, true);
+        });
+
+        Event::listen('bagisto.shop.customers.account.profile.first_name.before', static function ($viewRenderEventManager): void {
+            $viewRenderEventManager->addTemplate('shop::partials.maison-loyalty-card');
+        });
+
+        Event::listen('bagisto.shop.checkout.onepage.summary.grand_total.after', static function ($viewRenderEventManager): void {
+            $viewRenderEventManager->addTemplate('shop::partials.maison-checkout-gifts');
+        });
+
+        Event::listen('bagisto.shop.checkout.cart.summary.grand_total.after', static function ($viewRenderEventManager): void {
+            $viewRenderEventManager->addTemplate('shop::partials.maison-checkout-gifts');
         });
     }
 
