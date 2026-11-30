@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/shop-shell.css') }}?v=4">
-    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/shop-home-demo.css') }}?v=4">
+    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/shop-home-demo.css') }}?v=7">
     @if (! empty($categories))
         <script>
             localStorage.setItem('categories', JSON.stringify(@json($categories)));
@@ -43,7 +43,7 @@
     </script>
     <script defer src="{{ asset('themes/shop/default/maison/js/catalog-data.js') }}?v=4"></script>
     <script defer src="{{ asset('themes/shop/default/maison/js/shop-shell.js') }}?v=6"></script>
-    <script defer src="{{ asset('themes/shop/default/maison/js/shop-home-demo.js') }}?v=4"></script>
+    <script defer src="{{ asset('themes/shop/default/maison/js/shop-home-demo.js') }}?v=7"></script>
 </head>
 <body id="top">
     <div class="grain" aria-hidden="true"></div>
@@ -206,7 +206,25 @@
                 </div>
             </div>
 
-            <div id="shelves-container" class="shelves-container"></div>
+            <div class="vitrine-wrap" id="vitrine-wrap">
+                <div class="vitrine-stage" id="vitrine-stage" tabindex="0" aria-roledescription="carousel" aria-label="Tủ xoay 3D nước hoa">
+                    <button type="button" class="vitrine-nav vitrine-prev" id="vitrine-prev" aria-label="Chai trước">‹</button>
+                    <div class="vitrine-arc" id="vitrine-arc"></div>
+                    <button type="button" class="vitrine-nav vitrine-next" id="vitrine-next" aria-label="Chai tiếp theo">›</button>
+                    <div class="vitrine-pedestal" aria-hidden="true"></div>
+                </div>
+
+                <div class="vitrine-spotlight" id="vitrine-spotlight" aria-live="polite"></div>
+
+                <div class="vitrine-dial" id="vitrine-dial">
+                    <span class="dial-edge" id="dial-start">01</span>
+                    <div class="dial-track-wrap">
+                        <input type="range" id="vitrine-slider" min="0" max="0" value="0" step="1" aria-label="Thước đo đồng hồ hương">
+                        <div class="dial-ticks" id="dial-ticks" aria-hidden="true"></div>
+                    </div>
+                    <span class="dial-counter" id="dial-counter">01 / 01</span>
+                </div>
+            </div>
             <p class="empty" id="empty-state" hidden>Chưa tìm thấy chai phù hợp. Thử tên, thương hiệu hoặc nốt hương khác nhé.</p>
         </section>
 
