@@ -35,7 +35,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/shop-shell.css') }}">
+    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/shop-shell.css') }}?v={{ filemtime(public_path('themes/shop/default/maison/css/shop-shell.css')) }}">
     <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/product-detail-demo.css') }}">
     <script>
         window.MAISON_BAGISTO = {
@@ -55,7 +55,7 @@
         };
     </script>
     <script defer src="{{ asset('themes/shop/default/maison/js/catalog-data.js') }}?v=4"></script>
-    <script defer src="{{ asset('themes/shop/default/maison/js/shop-shell.js') }}?v=6"></script>
+    <script defer src="{{ asset('themes/shop/default/maison/js/shop-shell.js') }}?v={{ filemtime(public_path('themes/shop/default/maison/js/shop-shell.js')) }}"></script>
     <script defer src="{{ asset('themes/shop/default/maison/js/product-detail-bagisto.js') }}?v=5"></script>
 </head>
 <body id="top">
@@ -65,12 +65,7 @@
         <div class="maison-ribbon">
             <span>MAISON P&amp;H · <strong>PARFUMERIE DE NICHE &amp; COUTURE</strong></span>
             <span>
-                <a href="{{ route('shop.search.index') }}">Tất cả sản phẩm</a> ·
-                @auth('customer')
-                    <a href="{{ route('shop.customers.account.index') }}">{{ auth()->guard('customer')->user()->first_name }}</a>
-                @else
-                    <a href="{{ route('shop.customer.session.index') }}">Đăng nhập</a>
-                @endauth
+                <a href="{{ route('shop.search.index') }}">Tất cả sản phẩm</a>
                 · <a href="{{ route('shop.checkout.cart.index') }}">Giỏ hàng</a>
             </span>
         </div>
@@ -107,6 +102,7 @@
                     <span>Túi</span>
                     <span class="bag-count">0</span>
                 </button>
+                @include('shop::partials.maison-user-menu')
             </div>
         </div>
     </header>
@@ -198,7 +194,7 @@
                     <p class="overline">GỢI Ý CÙNG TÔNG HƯƠNG</p>
                     <h2>Có thể bạn cũng hợp</h2>
                 </div>
-                <a href="{{ route('shop.cabinet.index') }}#collection">Xem toàn bộ 24 chai ↗</a>
+                <a href="{{ route('shop.cabinet.index') }}#collection">Xem toàn bộ tủ nước hoa ↗</a>
             </div>
             <div class="related-shelf" id="related-shelf"></div>
         </section>
@@ -218,7 +214,7 @@
                     </div>
                     <span class="brand-sub">Atelier de Parfums</span>
                 </a>
-                <p class="footer-manifesto">Tuyển chọn 24 tuyệt tác hương thơm từ những nhà điều hương danh tiếng. Mỗi chai nước hoa là một câu chuyện mang theo bên mình.</p>
+                <p class="footer-manifesto">Tuyển chọn những tuyệt tác hương thơm từ những nhà điều hương danh tiếng. Mỗi chai nước hoa là một câu chuyện mang theo bên mình.</p>
                 <div class="footer-badges">
                     <span>Chính hãng 100%</span>
                     <span>Đóng gói 2 lớp</span>
@@ -229,7 +225,7 @@
             <div class="footer-col">
                 <h3>Bộ sưu tập</h3>
                 <ul class="footer-links">
-                    <li><a href="{{ route('shop.cabinet.index') }}#collection">Tủ nước hoa (24)</a></li>
+                    <li><a href="{{ route('shop.cabinet.index') }}#collection">Tủ nước hoa</a></li>
                     <li><a href="{{ route('shop.cabinet.index') }}#mood">Chọn theo cảm giác</a></li>
                     <li><a href="{{ $bagistoProducts['PERFUME-0104']['url'] ?? route('shop.cabinet.index') }}">Acqua di Giò Profondo</a></li>
                     <li><a href="{{ $bagistoProducts['PERFUME-0102']['url'] ?? route('shop.cabinet.index') }}">Bleu de Chanel Parfum</a></li>

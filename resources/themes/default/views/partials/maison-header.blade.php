@@ -2,12 +2,7 @@
     <div class="maison-ribbon">
         <span>MAISON P&amp;H · <strong>PARFUMERIE DE NICHE &amp; COUTURE</strong></span>
         <span>
-            <a href="{{ route('shop.search.index') }}">Tất cả sản phẩm</a> ·
-            @auth('customer')
-                <a href="{{ route('shop.customers.account.index') }}">{{ auth()->guard('customer')->user()->first_name }}</a>
-            @else
-                <a href="{{ route('shop.customer.session.index') }}">Đăng nhập</a>
-            @endauth
+            <a href="{{ route('shop.search.index') }}">Tất cả sản phẩm</a>
             · <a href="{{ route('shop.checkout.cart.index') }}">Giỏ hàng</a>
             · <a href="{{ route('shop.order_tracking.index') }}">{{ app()->getLocale() === 'en' ? 'Order Tracking' : 'Tra cứu đơn' }}</a>
             @php
@@ -51,6 +46,7 @@
                 <span>Túi</span>
                 <span class="bag-count">0</span>
             </button>
+            @include('shop::partials.maison-user-menu')
         </div>
     </div>
 </header>

@@ -90,10 +90,15 @@ class SepayWebhookController extends Controller
         if ($status === 'success') {
             $payments->reconcileSandboxOrder($order);
             session()->flash('success', __('perfume.vietqr.gateway_return_success'));
-        } elseif ($status === 'error') {
-            session()->flash('error', __('perfume.vietqr.gateway_return_error'));
         } else {
-            session()->flash('warning', __('perfume.vietqr.gateway_return_cancel'));
+            if ($order->status === Order::STATUS_PENDING_PAYMENT && $order->canCancel()) {
+                app(OrderRepository::class)->cancel($order);
+            }
+
+            session()->flash(
+                $status === 'error' ? 'error' : 'warning',
+                $status === 'error' ? __('perfume.vietqr.gateway_return_error') : __('perfume.vietqr.gateway_return_cancel')
+            );
         }
 
         return redirect()->route('shop.checkout.onepage.success');

@@ -474,6 +474,33 @@
             navLinks?.classList.toggle('mobile-open');
         });
 
+        document.querySelectorAll('[data-user-menu]').forEach((wrap) => {
+            const toggle = wrap.querySelector('[data-user-menu-toggle]');
+            const dropdown = wrap.querySelector('.user-dropdown');
+            if (!toggle || !dropdown) return;
+
+            toggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isOpen = !dropdown.hidden;
+                dropdown.hidden = isOpen;
+                toggle.setAttribute('aria-expanded', String(!isOpen));
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!wrap.contains(e.target)) {
+                    dropdown.hidden = true;
+                    toggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    dropdown.hidden = true;
+                    toggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+
         document.querySelectorAll('[data-open-search]').forEach((btn) => {
             btn.addEventListener('click', openSearch);
         });
@@ -481,6 +508,15 @@
 
         const overlayInput = document.getElementById('overlay-search-input');
         overlayInput?.addEventListener('input', () => renderSearchOverlay(overlayInput.value));
+        overlayInput?.addEventListener('keydown', (e) => {
+            if (e.key !== 'Enter') return;
+            e.preventDefault();
+            if (!bagisto || !bagisto.searchUrl) return;
+            const term = overlayInput.value.trim();
+            window.location.href = term
+                ? `${bagisto.searchUrl}?query=${encodeURIComponent(term)}`
+                : bagisto.searchUrl;
+        });
 
         document.querySelectorAll('[data-quick-query]').forEach((btn) => {
             btn.addEventListener('click', () => {

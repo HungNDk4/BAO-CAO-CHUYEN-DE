@@ -232,6 +232,98 @@ input:focus-visible {
     color: var(--text-muted);
 }
 
+.action-user {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid rgba(212, 182, 124, 0.26);
+    background: rgba(13, 27, 44, 0.75);
+    color: var(--gold);
+    transition: border-color 0.25s, color 0.25s, background 0.25s;
+}
+
+.action-user:hover {
+    border-color: var(--gold);
+    color: var(--gold-bright);
+    background: rgba(19, 39, 61, 0.9);
+}
+
+.action-user svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.user-menu-wrap {
+    position: relative;
+}
+
+.user-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    min-width: 220px;
+    background: #0a1626;
+    border: 1px solid rgba(212, 182, 124, 0.35);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.6);
+    padding: 6px 0;
+    z-index: 60;
+}
+
+.user-dropdown[hidden] {
+    display: none;
+}
+
+.user-dropdown-head {
+    padding: 10px 16px;
+    border-bottom: 1px solid rgba(212, 182, 124, 0.16);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.user-dropdown-head strong {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ivory);
+}
+
+.user-dropdown-head span {
+    font-size: 11px;
+    color: var(--text-muted);
+    word-break: break-all;
+}
+
+.user-dropdown-link {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 0;
+    padding: 10px 16px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    transition: background 0.2s, color 0.2s;
+}
+
+.user-dropdown-link:hover {
+    background: rgba(212, 182, 124, 0.12);
+    color: var(--gold-bright);
+}
+
+.user-dropdown-logout {
+    border-top: 1px solid rgba(212, 182, 124, 0.16);
+    color: #e6a1a1;
+}
+
+.user-dropdown-logout:hover {
+    background: rgba(230, 100, 100, 0.12);
+    color: #ffc2c2;
+}
+
 .action-bag {
     display: inline-flex;
     align-items: center;
@@ -944,6 +1036,14 @@ input:focus-visible {
     }
 
     .action-search {
+        padding: 0 10px;
+    }
+
+    .action-user span {
+        display: none;
+    }
+
+    .action-user {
         padding: 0 10px;
     }
 

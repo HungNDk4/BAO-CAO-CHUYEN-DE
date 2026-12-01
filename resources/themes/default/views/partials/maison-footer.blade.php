@@ -12,7 +12,7 @@
                 </div>
                 <span class="brand-sub">Atelier de Parfums</span>
             </a>
-            <p class="footer-manifesto">Tuyển chọn 24 tuyệt tác hương thơm từ những nhà điều hương danh tiếng. Mỗi chai nước hoa là một câu chuyện mang theo bên mình.</p>
+            <p class="footer-manifesto">Tuyển chọn những tuyệt tác hương thơm từ những nhà điều hương danh tiếng. Mỗi chai nước hoa là một câu chuyện mang theo bên mình.</p>
             <div class="footer-badges">
                 <span>Chính hãng 100%</span>
                 <span>Đóng gói 2 lớp</span>
@@ -23,7 +23,7 @@
         <div class="footer-col">
             <h3>Bộ sưu tập</h3>
             <ul class="footer-links">
-                <li><a href="{{ route('shop.cabinet.index') }}#collection">Tủ nước hoa (24)</a></li>
+                <li><a href="{{ route('shop.cabinet.index') }}#collection">Tủ nước hoa</a></li>
                 <li><a href="{{ route('shop.cabinet.index') }}#mood">Chọn theo cảm giác</a></li>
                 <li><a href="{{ route('shop.search.index') }}">Tìm kiếm toàn cửa hàng</a></li>
                 <li><a href="{{ route('shop.compare.index') }}">So sánh mùi hương</a></li>

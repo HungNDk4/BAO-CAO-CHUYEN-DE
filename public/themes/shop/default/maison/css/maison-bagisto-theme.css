@@ -30,6 +30,15 @@ main.maison-bagisto-main .bg-gray-100 {
     color: #f3efe6 !important;
 }
 
+main.maison-bagisto-main .hover\:bg-zinc-100:hover,
+main.maison-bagisto-main .hover\:bg-zinc-50:hover,
+main.maison-bagisto-main .hover\:bg-gray-100:hover,
+main.maison-bagisto-main .hover\:bg-gray-50:hover,
+main.maison-bagisto-main .hover\:bg-white:hover {
+    background-color: #13273d !important;
+    color: #ead2a1 !important;
+}
+
 main.maison-bagisto-main .bg-\[\#F5F5F5\],
 main.maison-bagisto-main .bg-\[\#f5f5f5\],
 main.maison-bagisto-main .bg-slate-50 {

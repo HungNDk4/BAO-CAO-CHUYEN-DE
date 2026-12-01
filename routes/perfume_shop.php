@@ -4,6 +4,9 @@ use App\Http\Controllers\Shop\OrderTrackingController;
 use App\Http\Controllers\Shop\SepayWebhookController;
 use Illuminate\Support\Facades\Route;
 
+Route::redirect('tra-cuu-don-hang', '/order-tracking');
+Route::redirect('tim-mui-huong', '/shop#mood');
+
 Route::controller(OrderTrackingController::class)->group(function () {
     Route::get('order-tracking', 'index')->name('shop.order_tracking.index');
 

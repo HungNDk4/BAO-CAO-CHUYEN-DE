@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/shop-shell.css') }}?v=4">
+    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/shop-shell.css') }}?v={{ filemtime(public_path('themes/shop/default/maison/css/shop-shell.css')) }}">
     <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/shop-home-demo.css') }}?v=4">
     @if (! empty($categories))
         <script>
@@ -42,7 +42,7 @@
         };
     </script>
     <script defer src="{{ asset('themes/shop/default/maison/js/catalog-data.js') }}?v=4"></script>
-    <script defer src="{{ asset('themes/shop/default/maison/js/shop-shell.js') }}?v=6"></script>
+    <script defer src="{{ asset('themes/shop/default/maison/js/shop-shell.js') }}?v={{ filemtime(public_path('themes/shop/default/maison/js/shop-shell.js')) }}"></script>
     <script defer src="{{ asset('themes/shop/default/maison/js/shop-home-demo.js') }}?v=4"></script>
 </head>
 <body id="top">
@@ -52,12 +52,7 @@
         <div class="maison-ribbon">
             <span>MAISON P&amp;H · <strong>PARFUMERIE DE NICHE &amp; COUTURE</strong></span>
             <span>
-                <a href="{{ route('shop.search.index') }}">Tất cả sản phẩm</a> ·
-                @auth('customer')
-                    <a href="{{ route('shop.customers.account.index') }}">{{ auth()->guard('customer')->user()->first_name }}</a>
-                @else
-                    <a href="{{ route('shop.customer.session.index') }}">Đăng nhập</a>
-                @endauth
+                <a href="{{ route('shop.search.index') }}">Tất cả sản phẩm</a>
                 · <a href="{{ route('shop.checkout.cart.index') }}">Giỏ hàng</a>
                 · <a href="{{ route('shop.order_tracking.index') }}">{{ app()->getLocale() === 'en' ? 'Order Tracking' : 'Tra cứu đơn' }}</a>
                 @php
@@ -101,6 +96,7 @@
                     <span>Túi</span>
                     <span class="bag-count">0</span>
                 </button>
+                @include('shop::partials.maison-user-menu')
             </div>
         </div>
     </header>
