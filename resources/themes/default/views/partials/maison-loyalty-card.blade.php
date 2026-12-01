@@ -1,7 +1,7 @@
 @php
     $customer = auth()->guard('customer')->user();
     $loyalty = $customer ? app(\App\Services\MaisonLoyaltyService::class)->evaluateCustomer($customer, true) : null;
-    $publicVouchers = app(\App\Services\MaisonGiftService::class)->getActivePublicVouchers();
+    $publicVouchers = $customer ? app(\App\Services\MaisonGiftService::class)->getActivePublicVouchers() : [];
 @endphp
 
 @if ($loyalty)
@@ -78,10 +78,13 @@
                             <span style="font-size: 12px; color: #f3efe6;"><strong style="color: #ead2a1; letter-spacing: 0.08em;">{{ $voucher['code'] }}</strong> · {{ $voucher['discount'] }}</span>
                             <button
                                 type="button"
-                                onclick="navigator.clipboard?.writeText('{{ $voucher['code'] }}'); this.textContent = 'Đã chép'; setTimeout(() => { this.textContent = 'Sao chép'; }, 1800);"
+                                data-voucher-code="{{ $voucher['code'] }}"
+                                data-copy-voucher
+                                data-copy-success="{{ trans('landing.voucher-copied') }}"
+                                data-copy-manual="{{ trans('landing.voucher-manual') }}"
                                 style="border: 1px solid rgba(212, 182, 124, 0.5); background: rgba(212, 182, 124, 0.16); color: #ead2a1; padding: 3px 9px; border-radius: 6px; font-size: 11px; cursor: pointer;"
                             >
-                                Sao chép
+                                {{ trans('landing.voucher-copy') }}
                             </button>
                         </div>
                     @endforeach

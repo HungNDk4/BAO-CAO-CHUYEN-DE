@@ -1,5 +1,8 @@
 (function () {
     const catalog = window.MAISON_CATALOG || [];
+    const bagisto = window.MAISON_BAGISTO || {};
+    const i18n = bagisto.i18n || {};
+    const searchLocale = bagisto.locale || 'vi';
     const vitrineWrap = document.getElementById('vitrine-wrap');
     const vitrineStage = document.getElementById('vitrine-stage');
     const vitrineArc = document.getElementById('vitrine-arc');
@@ -21,6 +24,17 @@
     let filteredItems = [];
     let activeIndex = 0;
     let wheelCooldown = 0;
+
+    function t(section, key, fallback, replacements = {}) {
+        let value = i18n?.[section]?.[key];
+        if (typeof value !== 'string' || !value.length) {
+            value = fallback;
+        }
+        return Object.entries(replacements).reduce(
+            (text, [name, val]) => text.replaceAll(`:${name}`, String(val)),
+            value
+        );
+    }
 
     function escapeHtml(value) {
         return String(value || '')
@@ -58,38 +72,39 @@
     function renderSpotlight(p) {
         if (!vitrineSpotlight || !p) return;
         const canOrder = canOrderProduct(p);
+        const authenticLabel = t('spotlight', 'authentic', 'Chính hãng');
         const subtitle = p.concentration
             ? `${p.concentration}${p.volume ? ` · ${p.volume}` : ''}`
-            : (p.volume ? `${p.categoryLabel || 'Chính hãng'} · ${p.volume}` : (p.categoryLabel || 'Chính hãng'));
+            : (p.volume ? `${p.categoryLabel || authenticLabel} · ${p.volume}` : (p.categoryLabel || authenticLabel));
         const url = p.url || `product-detail-demo.html?sku=${encodeURIComponent(p.sku)}`;
         const hasNotes = Boolean(p.notes && (p.notes.top || p.notes.heart || p.notes.base));
         const pyramidHTML = hasNotes
             ? `
                 <div class="spotlight-tier">
-                    <span>Hương đầu</span>
+                    <span>${escapeHtml(t('spotlight', 'topNotes', 'Hương đầu'))}</span>
                     <p>${escapeHtml(p.notes.top || '—')}</p>
                 </div>
                 <div class="spotlight-tier">
-                    <span>Hương giữa</span>
+                    <span>${escapeHtml(t('spotlight', 'heartNotes', 'Hương giữa'))}</span>
                     <p>${escapeHtml(p.notes.heart || '—')}</p>
                 </div>
                 <div class="spotlight-tier">
-                    <span>Hương cuối</span>
+                    <span>${escapeHtml(t('spotlight', 'baseNotes', 'Hương cuối'))}</span>
                     <p>${escapeHtml(p.notes.base || '—')}</p>
                 </div>
             `
             : `
                 <div class="spotlight-tier">
-                    <span>Nhóm hương</span>
-                    <p>${escapeHtml(p.fragranceFamily || p.categoryLabel || 'Tuyển chọn')}</p>
+                    <span>${escapeHtml(t('spotlight', 'fragranceFamily', 'Nhóm hương'))}</span>
+                    <p>${escapeHtml(p.fragranceFamily || p.categoryLabel || t('categories', 'curated', 'Tuyển chọn'))}</p>
                 </div>
                 <div class="spotlight-tier">
-                    <span>Nồng độ</span>
+                    <span>${escapeHtml(t('spotlight', 'concentration', 'Nồng độ'))}</span>
                     <p>${escapeHtml(p.concentration || 'Eau de Parfum')}</p>
                 </div>
                 <div class="spotlight-tier">
-                    <span>Dung tích</span>
-                    <p>${escapeHtml(p.volume || 'Tiêu chuẩn')}</p>
+                    <span>${escapeHtml(t('spotlight', 'volume', 'Dung tích'))}</span>
+                    <p>${escapeHtml(p.volume || t('spotlight', 'standard', 'Tiêu chuẩn'))}</p>
                 </div>
             `;
 
@@ -105,9 +120,9 @@
             <div class="spotlight-pyramid">${pyramidHTML}</div>
             <div class="spotlight-actions">
                 <button type="button" class="spotlight-add" data-vitrine-add="${escapeHtml(p.sku)}" ${canOrder ? '' : 'disabled'}>
-                    ${canOrder ? '+ Thêm vào túi' : 'Tạm thời chưa thể đặt'}
+                    ${escapeHtml(canOrder ? t('spotlight', 'addToBag', '+ Thêm vào túi') : t('spotlight', 'unavailable', 'Tạm thời chưa thể đặt'))}
                 </button>
-                <a class="spotlight-detail" href="${escapeHtml(url)}">Xem chi tiết ↗</a>
+                <a class="spotlight-detail" href="${escapeHtml(url)}">${escapeHtml(t('spotlight', 'viewDetails', 'Xem chi tiết ↗'))}</a>
             </div>
         `;
 
@@ -228,20 +243,20 @@
     }
 
     function renderShelves() {
-        const term = (cabinetSearch?.value || '').trim().toLocaleLowerCase('vi');
+        const term = (cabinetSearch?.value || '').trim().toLocaleLowerCase(searchLocale);
 
         filteredItems = catalog.filter((p) => {
             const matchCat = currentCategory === 'all' || p.category === currentCategory;
             const matchMood = !currentMood || (p.moods || []).includes(currentMood);
-            const hay = `${p.fullName} ${p.brand || ''} ${p.categoryLabel || ''} ${(p.moods || []).join(' ')} ${p.notes?.top || ''} ${p.notes?.heart || ''} ${p.notes?.base || ''}`.toLocaleLowerCase('vi');
+            const hay = `${p.fullName} ${p.brand || ''} ${p.categoryLabel || ''} ${(p.moods || []).join(' ')} ${p.notes?.top || ''} ${p.notes?.heart || ''} ${p.notes?.base || ''}`.toLocaleLowerCase(searchLocale);
             const matchText = !term || hay.includes(term);
             return matchCat && matchMood && matchText;
         });
 
         if (resultCount) {
             resultCount.textContent = filteredItems.length === catalog.length
-                ? `${catalog.length} hương thơm được tuyển chọn`
-                : `${filteredItems.length} / ${catalog.length} chai phù hợp`;
+                ? t('catalog', 'resultAll', ':count hương thơm được tuyển chọn', { count: catalog.length })
+                : t('catalog', 'resultFiltered', ':matched / :total chai phù hợp', { matched: filteredItems.length, total: catalog.length });
         }
 
         const hasItems = filteredItems.length > 0;

@@ -39,7 +39,7 @@
         { id: 'santal', frame: frameCount - 1 },
     ];
 
-    function syncTurntables(chapterIdx) {
+    function notifyChapter(chapterIdx) {
         window.dispatchEvent(new CustomEvent('ocean:chapter', { detail: { chapter: chapterIdx } }));
     }
 
@@ -378,7 +378,7 @@
         decks.forEach((deck) => deck?.stop(false));
         singleVideos.forEach((vid) => vid.pause());
         if (activeTxVideo) activeTxVideo.pause();
-        syncTurntables(-1);
+        notifyChapter(-1);
     }
 
     function warmChapterMedia(index) {
@@ -426,7 +426,7 @@
         }
         activateRestingMedia(targetIndex);
         setActiveSlide(targetIndex);
-        syncTurntables(targetIndex);
+        notifyChapter(targetIndex);
         document.body.dataset.oceanDepth = String(Math.min(1, (currentFramePos / (frameCount - 1)) * 3.1));
         if (gem) {
             gem.hidden = opened || targetIndex !== 0;
@@ -472,7 +472,7 @@
             if (!revealedSlide && rawT >= 0.74) {
                 revealedSlide = true;
                 setActiveSlide(toIndex);
-                syncTurntables(toIndex);
+                notifyChapter(toIndex);
             }
 
             const progress = currentFramePos / (frameCount - 1);
@@ -538,7 +538,7 @@
             if (!revealedSlide && ratio >= 0.7) {
                 revealedSlide = true;
                 setActiveSlide(toIndex);
-                syncTurntables(toIndex);
+                notifyChapter(toIndex);
             }
 
             document.body.dataset.oceanDepth = String(startDepth + (endDepth - startDepth) * easeInOutSine(ratio));
@@ -576,7 +576,7 @@
 
         isTransitioning = true;
         document.body.classList.add('is-diving');
-        syncTurntables(-1);
+        notifyChapter(-1);
         if (gem) gem.hidden = true;
         if (statusText) statusText.textContent = '';
 
@@ -637,9 +637,16 @@
     });
 
     window.addEventListener('touchstart', (event) => {
-        if (event.touches.length !== 1) return;
+        touchStartY = null;
+        touchStartX = null;
+        if (event.touches.length !== 1 || event.target.closest?.('.bottle-3d-ready')) return;
         touchStartY = event.touches[0].clientY;
         touchStartX = event.touches[0].clientX;
+    }, { passive: true });
+
+    window.addEventListener('touchcancel', () => {
+        touchStartY = null;
+        touchStartX = null;
     }, { passive: true });
 
     window.addEventListener('touchend', (event) => {
@@ -692,14 +699,14 @@
             pauseAllMedia();
         } else if (!isTransitioning) {
             activateRestingMedia(currentChapter);
-            syncTurntables(currentChapter);
+            notifyChapter(currentChapter);
         }
     });
 
     reducedMotion.addEventListener('change', () => {
         if (!isTransitioning) {
             activateRestingMedia(currentChapter);
-            syncTurntables(currentChapter);
+            notifyChapter(currentChapter);
         }
     });
 

@@ -5,6 +5,7 @@ namespace App\Services;
 use Illuminate\Pagination\Paginator;
 use Webkul\Attribute\Repositories\AttributeOptionRepository;
 use Webkul\CartRule\Repositories\CartRuleRepository;
+use Webkul\Customer\Repositories\CustomerRepository;
 use Webkul\Product\Repositories\ProductRepository;
 
 class MaisonCatalogService
@@ -43,7 +44,8 @@ class MaisonCatalogService
     public function __construct(
         protected ProductRepository $productRepository,
         protected CartRuleRepository $cartRuleRepository,
-        protected AttributeOptionRepository $attributeOptionRepository
+        protected AttributeOptionRepository $attributeOptionRepository,
+        protected CustomerRepository $customerRepository
     ) {}
 
     /**
@@ -181,12 +183,14 @@ class MaisonCatalogService
         $flatRateBase = (float) (core()->getConfigData('sales.carriers.flatrate.default_rate') ?? 0);
         $flatRate = (float) core()->convertPrice($flatRateBase);
         $flatRateType = (string) (core()->getConfigData('sales.carriers.flatrate.type') ?: 'per_order');
-        $flatRateTitle = (string) (core()->getConfigData('sales.carriers.flatrate.title') ?: 'Giao hàng tiêu chuẩn');
+        $flatRateTitle = (string) (core()->getConfigData('sales.carriers.flatrate.title') ?: trans('shop::maison.shipping.standard-title'));
 
         $freeShippingThreshold = $freeCarrierActive ? 0.0 : null;
 
         if ($freeShippingThreshold === null) {
-            $rules = $this->cartRuleRepository->findWhere([
+            $channelId = core()->getCurrentChannel()->id;
+            $groupId = $this->customerRepository->getCurrentGroup()->id;
+            $rules = $this->cartRuleRepository->with(['channels', 'customer_groups'])->findWhere([
                 'status' => 1,
                 'free_shipping' => 1,
                 'coupon_type' => 0,
@@ -195,6 +199,10 @@ class MaisonCatalogService
             $now = now();
 
             foreach ($rules as $rule) {
+                if (! $rule->channels->contains('id', $channelId) || ! $rule->customer_groups->contains('id', $groupId)) {
+                    continue;
+                }
+
                 if ($rule->starts_from && $now->lt($rule->starts_from)) {
                     continue;
                 }
@@ -235,7 +243,7 @@ class MaisonCatalogService
     }
 
     /**
-     * Resolve category filter key and Vietnamese label from product categories.
+     * Resolve category filter key and localized label from product categories.
      */
     protected function resolveCategoryKey(object $product): array
     {
@@ -246,25 +254,25 @@ class MaisonCatalogService
             $id = (int) $category->id;
 
             if ($id === 13 || str_contains($slug, 'chiet') || str_contains($slug, 'mini')) {
-                return ['key' => 'decant', 'label' => 'Chiết & Mini'];
+                return ['key' => 'decant', 'label' => trans('shop::maison.categories.decant')];
             }
 
             if ($id === 10 || preg_match('/(^|-)nam(-|$)/', $slug)) {
-                return ['key' => 'men', 'label' => 'Nam'];
+                return ['key' => 'men', 'label' => trans('shop::maison.categories.men')];
             }
 
             if ($id === 11 || preg_match('/(^|-)nu(-|$)/', $slug)) {
-                return ['key' => 'women', 'label' => 'Nữ'];
+                return ['key' => 'women', 'label' => trans('shop::maison.categories.women')];
             }
 
             if ($id === 12 || str_contains($slug, 'unisex') || str_contains($slug, 'niche')) {
-                return ['key' => 'niche', 'label' => 'Unisex & Niche'];
+                return ['key' => 'niche', 'label' => trans('shop::maison.categories.niche')];
             }
         }
 
         return [
             'key' => 'niche',
-            'label' => 'Tuyển chọn',
+            'label' => trans('shop::maison.categories.curated'),
         ];
     }
 

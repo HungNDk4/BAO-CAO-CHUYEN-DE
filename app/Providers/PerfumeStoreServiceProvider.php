@@ -15,6 +15,7 @@ use Webkul\CartRule\Repositories\CartRuleCouponUsageRepository;
 use Webkul\CartRule\Repositories\CartRuleCustomerRepository;
 use Webkul\CartRule\Repositories\CartRuleRepository;
 use Webkul\Customer\Repositories\CustomerAddressRepository;
+use Webkul\Sales\Models\Order;
 
 /**
  * Register custom Perfume Store routes, Vietnamese font overrides, and order lifecycle hooks.
@@ -87,6 +88,10 @@ HTML;
      */
     protected function restoreVoucherUsageOnCancel(object $order): void
     {
+        if ($order->status !== Order::STATUS_CANCELED || ! $order->discount_amount) {
+            return;
+        }
+
         $cartRuleIds = array_unique(array_filter(explode(',', (string) ($order->applied_cart_rule_ids ?? ''))));
 
         if (! empty($cartRuleIds)) {
@@ -94,21 +99,13 @@ HTML;
             $cartRuleCustomerRepository = app(CartRuleCustomerRepository::class);
 
             foreach ($cartRuleIds as $ruleId) {
-                $rule = $cartRuleRepository->find((int) $ruleId);
-
-                if ($rule && $rule->times_used > 0) {
-                    $rule->decrement('times_used');
-                }
+                $cartRuleRepository->whereKey((int) $ruleId)->where('times_used', '>', 0)->decrement('times_used');
 
                 if (! empty($order->customer_id)) {
-                    $ruleCustomer = $cartRuleCustomerRepository->findOneWhere([
+                    $cartRuleCustomerRepository->where([
                         'customer_id' => $order->customer_id,
                         'cart_rule_id' => (int) $ruleId,
-                    ]);
-
-                    if ($ruleCustomer && $ruleCustomer->times_used > 0) {
-                        $ruleCustomer->decrement('times_used');
-                    }
+                    ])->where('times_used', '>', 0)->decrement('times_used');
                 }
             }
         }
@@ -118,19 +115,15 @@ HTML;
             $couponUsageRepository = app(CartRuleCouponUsageRepository::class);
             $coupon = $couponRepository->findOneByField('code', $order->coupon_code);
 
-            if ($coupon && $coupon->times_used > 0) {
-                $coupon->decrement('times_used');
+            if ($coupon) {
+                $couponRepository->whereKey($coupon->id)->where('times_used', '>', 0)->decrement('times_used');
             }
 
             if ($coupon && ! empty($order->customer_id)) {
-                $couponUsage = $couponUsageRepository->findOneWhere([
+                $couponUsageRepository->where([
                     'customer_id' => $order->customer_id,
                     'cart_rule_coupon_id' => $coupon->id,
-                ]);
-
-                if ($couponUsage && $couponUsage->times_used > 0) {
-                    $couponUsage->decrement('times_used');
-                }
+                ])->where('times_used', '>', 0)->decrement('times_used');
             }
         }
     }

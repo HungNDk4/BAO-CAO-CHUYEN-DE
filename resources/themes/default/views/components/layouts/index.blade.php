@@ -147,7 +147,7 @@
         {!! view_render_event('bagisto.shop.layout.vue-app-mount.after') !!}
 
         <script defer src="{{ asset('themes/shop/default/maison/js/catalog-data.js') }}?v=4"></script>
-        <script defer src="{{ asset('themes/shop/default/maison/js/shop-shell.js') }}?v=7"></script>
+        <script defer src="{{ asset('themes/shop/default/maison/js/shop-shell.js') }}?v=8"></script>
 
         <script type="text/javascript">
             {!! core()->getConfigData('general.content.custom_scripts.custom_javascript') !!}

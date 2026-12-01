@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Services;
 
 use Carbon\Carbon;
+use Webkul\CartRule\Repositories\CartRuleCouponUsageRepository;
+use Webkul\CartRule\Repositories\CartRuleCustomerRepository;
 use Webkul\CartRule\Repositories\CartRuleRepository;
 use Webkul\Sales\Repositories\OrderCommentRepository;
 
@@ -69,7 +71,9 @@ class MaisonGiftService
      */
     public function __construct(
         protected OrderCommentRepository $orderCommentRepository,
-        protected CartRuleRepository $cartRuleRepository
+        protected CartRuleRepository $cartRuleRepository,
+        protected CartRuleCustomerRepository $ruleCustomers,
+        protected CartRuleCouponUsageRepository $couponUsages
     ) {}
 
     /**
@@ -77,9 +81,20 @@ class MaisonGiftService
      */
     public function getActivePublicVouchers(): array
     {
+        $publicCodes = config('perfume_store.public_voucher_codes', []);
+
+        if ($publicCodes === []) {
+            return [];
+        }
+
+        $channelId = core()->getCurrentChannel()->id;
+        $customer = auth()->guard('customer')->user();
+        $groupId = $customer?->customer_group_id ?? core()->getGuestCustomerGroup()->id;
+        $ruleUsage = $customer ? $this->ruleCustomers->findWhere(['customer_id' => $customer->id])->pluck('times_used', 'cart_rule_id') : collect();
+        $couponUsage = $customer ? $this->couponUsages->findWhere(['customer_id' => $customer->id])->pluck('times_used', 'cart_rule_coupon_id') : collect();
         $now = Carbon::now();
         $rules = $this->cartRuleRepository
-            ->with('cart_rule_coupon')
+            ->with(['coupon_code', 'channels', 'customer_groups'])
             ->findWhere([
                 'status' => 1,
                 'coupon_type' => 1,
@@ -96,9 +111,17 @@ class MaisonGiftService
                 continue;
             }
 
-            $coupon = $rule->cart_rule_coupon;
+            $coupon = $rule->getRelation('coupon_code');
 
-            if (! $coupon || empty($coupon->code)) {
+            if (! $coupon
+                || ! in_array($coupon->code, $publicCodes, true)
+                || ! $rule->channels->contains('id', $channelId)
+                || ! $rule->customer_groups->contains('id', $groupId)
+                || ($coupon->usage_limit && $coupon->times_used >= $coupon->usage_limit)
+                || ($rule->usage_per_customer && $ruleUsage->get($rule->id, 0) >= $rule->usage_per_customer)
+                || ($coupon->usage_per_customer && $couponUsage->get($coupon->id, 0) >= $coupon->usage_per_customer)
+                || ($coupon->expired_at && $now->gt(Carbon::parse($coupon->expired_at)))
+            ) {
                 continue;
             }
 

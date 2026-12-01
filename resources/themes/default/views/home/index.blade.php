@@ -40,17 +40,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/ocean/ocean-story.css') }}?v=18">
-    <script type="importmap">
-        {
-            "imports": {
-                "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-            }
-        }
-    </script>
-    <script defer src="{{ asset('themes/shop/default/maison/ocean/ocean-story.js') }}?v=16"></script>
-    <script type="module" src="{{ asset('themes/shop/default/maison/ocean/ocean-bottles-3d.js') }}?v=2"></script>
+    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/ocean/ocean-story.css') }}?v=20">
+    <script defer src="{{ asset('themes/shop/default/maison/ocean/ocean-story.js') }}?v=18"></script>
+    <script type="module" src="{{ asset('themes/shop/default/maison/ocean/ocean-bottles-3d.js') }}?v=3"></script>
     <script defer src="{{ asset('themes/shop/default/maison/ocean/ocean-audio.js') }}?v=3"></script>
 </head>
 <body class="guided-ocean" data-ocean-depth="0">
@@ -123,11 +115,10 @@
                 class="bottle-stage bottle-stage--profondo"
                 data-bottle-id="profondo"
                 data-chapter-index="1"
-                data-frame-base="{{ asset('themes/shop/default/maison/ocean/turntable/profondo/f_') }}"
-                data-frame-count="48"
                 aria-label="Acqua di Giò Profondo 360°"
             >
                 <div class="bottle-float-wrap">
+                    <img class="bottle-fallback" src="{{ asset('themes/shop/default/maison/ocean/acqua-di-gio-profondo.png') }}" alt="" decoding="async">
                     <canvas class="bottle-360-canvas" width="420" height="520"></canvas>
                 </div>
                 <span class="bottle-hint">{{ trans('landing.rotate_hint') }}</span>
@@ -148,11 +139,10 @@
                 class="bottle-stage bottle-stage--bleu"
                 data-bottle-id="bleu"
                 data-chapter-index="2"
-                data-frame-base="{{ asset('themes/shop/default/maison/ocean/turntable/bleu/f_') }}"
-                data-frame-count="48"
                 aria-label="Bleu de Chanel Parfum 360°"
             >
                 <div class="bottle-float-wrap">
+                    <img class="bottle-fallback" src="{{ asset('themes/shop/default/maison/ocean/bleu-de-chanel-parfum.png') }}" alt="" decoding="async">
                     <canvas class="bottle-360-canvas" width="420" height="520"></canvas>
                 </div>
                 <span class="bottle-hint">{{ trans('landing.rotate_hint') }}</span>
@@ -173,11 +163,10 @@
                 class="bottle-stage bottle-stage--santal"
                 data-bottle-id="santal"
                 data-chapter-index="3"
-                data-frame-base="{{ asset('themes/shop/default/maison/ocean/turntable/santal/f_') }}"
-                data-frame-count="48"
                 aria-label="Le Labo Santal 33 360°"
             >
                 <div class="bottle-float-wrap">
+                    <img class="bottle-fallback" src="{{ asset('themes/shop/default/maison/ocean/le-labo-santal-33.png') }}" alt="" decoding="async">
                     <canvas class="bottle-360-canvas" width="420" height="520"></canvas>
                 </div>
                 <span class="bottle-hint">{{ trans('landing.rotate_hint') }}</span>

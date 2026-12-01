@@ -10,6 +10,7 @@ return [
             'submit-btn' => 'Đăng nhập',
             'title' => 'Đăng nhập Quản trị',
         ],
+
         'forget-password' => [
             'create' => [
                 'email' => 'Email đã đăng ký',
@@ -22,6 +23,7 @@ return [
                 'title' => 'Quên mật khẩu',
             ],
         ],
+
         'reset-password' => [
             'back-link-title' => 'Quay lại Đăng nhập',
             'confirm-password' => 'Xác nhận mật khẩu mới',
@@ -31,6 +33,7 @@ return [
             'submit-btn' => 'Lưu mật khẩu mới',
             'title' => 'Đặt lại mật khẩu',
         ],
+
         'verify' => [
             'back' => 'Quay lại',
             'code-label' => 'Mã xác thực',
@@ -40,6 +43,7 @@ return [
             'verify-code' => 'Xác minh mã',
         ],
     ],
+
     'notifications' => [
         'description-text' => 'Danh sách tất cả thông báo',
         'marked-success' => 'Đã đánh dấu thông báo là đã đọc.',
@@ -49,6 +53,7 @@ return [
         'read-all' => 'Đánh dấu đã đọc',
         'title' => 'Thông báo',
         'view-all' => 'Xem tất cả',
+
         'order-status-messages' => [
             'all' => 'Tất cả',
             'canceled' => 'Đơn hàng đã hủy',
@@ -59,6 +64,7 @@ return [
             'processing' => 'Đơn hàng đang xử lý',
         ],
     ],
+
     'account' => [
         'edit' => [
             'back-btn' => 'Quay lại',
@@ -76,10 +82,12 @@ return [
             'update-success' => 'Cập nhật tài khoản thành công',
             'upload-image-info' => 'Tải lên ảnh hồ sơ (định dạng PNG, JPG, JPEG).',
         ],
+
         'emails' => [
             'common' => [
                 'dear' => 'Kính gửi :admin_name',
             ],
+
             'backup-codes' => [
                 'codes-subtitle' => 'Lưu trữ các mã này ở nơi an toàn - mỗi mã chỉ có thể sử dụng một lần.',
                 'codes-title' => 'Mã dự phòng của bạn',
@@ -90,6 +98,7 @@ return [
                 'warning-title' => 'Thông báo bảo mật quan trọng',
             ],
         ],
+
         'messages' => [
             'disabled-success' => 'Đã tắt xác thực hai yếu tố.',
             'email-failed' => 'Gửi mã dự phòng thất bại',
@@ -97,6 +106,7 @@ return [
             'invalid-code' => 'Mã xác thực không hợp lệ.',
             'verified-success' => 'Đã xác minh Xác thực hai yếu tố thành công.',
         ],
+
         'setup' => [
             'back' => 'Quay lại',
             'backup-codes-subtitle' => 'Lưu trữ các mã này ở nơi an toàn - mỗi mã chỉ có thể sử dụng một lần.',
@@ -110,33 +120,45 @@ return [
             'verify-enable' => 'Xác minh & Kích hoạt',
         ],
     ],
+
     'help' => [
         'index' => [
             'title' => 'Trợ giúp & Tài nguyên',
             'description' => 'Mọi thứ bạn cần để khai thác tối đa Bagisto — lưu trữ, hỗ trợ, dịch vụ chuyên nghiệp, tiện ích mở rộng và tài liệu cho nhà phát triển.',
+
             'services-title' => 'Dịch vụ',
             'resources-title' => 'Tài nguyên & Tài liệu',
+
             'cloud-hosting' => 'Lưu trữ đám mây (Cloud Hosting)',
             'cloud-hosting-info' => 'Lưu trữ đám mây tối ưu chi phí — khởi chạy cửa hàng Bagisto của bạn trên đám mây trong vài phút, tối ưu hóa và có thể mở rộng.',
+
             'support' => 'Hỗ trợ & Bảo trì',
             'support-info' => 'Hỗ trợ kỹ thuật chuyên sâu và các gói bảo trì liên tục giúp cửa hàng luôn bảo mật, cập nhật và vận hành mượt mà.',
+
             'paid-services' => 'Dịch vụ trả phí',
             'paid-services-info' => 'Chuyên gia hỗ trợ tích hợp module, tùy biến, di chuyển dữ liệu, nâng cấp phiên bản và phát triển theo yêu cầu.',
+
             'extensions' => 'Tiện ích mở rộng',
             'extensions-info' => 'Khám phá các tiện ích chính thức và từ cộng đồng để mở rộng Bagisto với các cổng kết nối, kênh và tính năng mới.',
+
             'docs' => 'Tài liệu Dev & Bài viết',
             'docs-info' => 'Hướng dẫn cho nhà phát triển, bài học và các bài viết mới nhất giúp bạn xây dựng và cấu hình hệ thống.',
+
             'api-docs' => 'Tài liệu API',
             'api-docs-info' => 'Tài liệu đầy đủ về REST & GraphQL API với các endpoint, xác thực và ví dụ tích hợp.',
+
             'community' => 'Diễn đàn cộng đồng',
             'community-info' => 'Đặt câu hỏi, chia sẻ ý tưởng và kết nối với hàng nghìn nhà phát triển và nhà bán hàng Bagisto toàn cầu.',
+
             'video-tutorials' => 'Video hướng dẫn',
             'video-tutorials-info' => 'Các video hướng dẫn từng bước từ cài đặt, cấu hình đến quản lý cửa hàng hàng ngày.',
+
             'cta-title' => 'Bạn vẫn cần trợ giúp?',
             'cta-description' => 'Trao đổi với đội ngũ Bagisto về lưu trữ, phát triển tùy biến hoặc bất kỳ yêu cầu nào khác.',
             'cta-btn' => 'Liên hệ với chúng tôi',
         ],
     ],
+
     'dashboard' => [
         'index' => [
             'add-customer' => 'Thêm Customer',
@@ -188,11 +210,13 @@ return [
             'user-name' => 'Xin chào, :user_name!',
         ],
     ],
+
     'sales' => [
         'orders' => [
             'index' => [
                 'create-btn' => 'Tạo đơn hàng',
                 'title' => 'Đơn hàng',
+
                 'search-customer' => [
                     'create-btn' => 'Thêm khách hàng',
                     'empty-info' => 'Không tìm thấy khách hàng nào theo từ khóa.',
@@ -200,6 +224,7 @@ return [
                     'search-by' => 'Tìm kiếm theo email hoặc tên',
                     'title' => 'Chọn khách hàng',
                 ],
+
                 'datagrid' => [
                     'canceled' => 'Đã hủy',
                     'channel-name' => 'Kênh bán',
@@ -225,6 +250,7 @@ return [
                     'view' => 'Xem chi tiết',
                 ],
             ],
+
             'create' => [
                 'add-to-cart' => 'Thêm to Cart',
                 'back-btn' => 'Quay lại',
@@ -244,28 +270,35 @@ return [
                 'specify-payment-method' => 'Thiếu phương thức thanh toán.',
                 'specify-shipping-method' => 'Thiếu phương thức vận chuyển.',
                 'title' => 'Tạo đơn hàng cho :name',
+
                 'types' => [
                     'simple' => [
                         'none' => 'Không có',
                         'total-amount' => 'Tổng tiền',
                     ],
+
                     'configurable' => [
                         'select-options' => 'Vui lòng chọn một tùy chọn',
                     ],
+
                     'bundle' => [
                         'none' => 'Không có',
                         'total-amount' => 'Tổng tiền',
                     ],
+
                     'grouped' => [
                         'name' => 'Tên',
                     ],
+
                     'downloadable' => [
                         'title' => 'Đường dẫn tải về (Links)',
                     ],
+
                     'virtual' => [
                         'none' => 'Không có',
                         'total-amount' => 'Tổng tiền',
                     ],
+
                     'booking' => [
                         'loading' => 'Đang tải cấu hình đặt chỗ…',
                         'config-missing' => 'Thiếu cấu hình đặt chỗ cho sản phẩm này.',
@@ -282,10 +315,12 @@ return [
                         'hourly' => 'Hàng giờ',
                     ],
                 ],
+
                 'cart' => [
                     'success-add-to-cart' => 'Đã thêm sản phẩm vào giỏ hàng thành công',
                     'success-remove' => 'Đã xóa sản phẩm khỏi giỏ hàng thành công',
                     'success-update' => 'Cập nhật Cart item thành công.',
+
                     'items' => [
                         'add-product' => 'Thêm sản phẩm',
                         'amount-per-unit' => ':amount mỗi đơn vị x :qty số lượng',
@@ -298,6 +333,7 @@ return [
                         'sku' => 'SKU - :sku',
                         'sub-total' => 'Tạm tính - :sub_total',
                         'title' => 'Sản phẩm trong giỏ',
+
                         'search' => [
                             'add-to-cart' => 'Thêm To Cart',
                             'available-qty' => ':qty có sẵn',
@@ -309,6 +345,7 @@ return [
                             'title' => 'Tìm kiếm Sản phẩm',
                         ],
                     ],
+
                     'address' => [
                         'add-btn' => 'Thêm Địa chỉ',
                         'add-new' => 'Thêm new Địa chỉ',
@@ -341,12 +378,15 @@ return [
                         'title' => 'Địa chỉ',
                         'vat-id' => 'Mã số thuế VAT',
                     ],
+
                     'payment' => [
                         'title' => 'Thanh toán',
                     ],
+
                     'shipping' => [
                         'title' => 'Phí vận chuyển',
                     ],
+
                     'summary' => [
                         'apply-coupon' => 'Áp dụng mã giảm giá',
                         'discount-amount' => 'Số tiền giảm giá',
@@ -364,6 +404,7 @@ return [
                         'title' => 'Tóm tắt đơn hàng',
                     ],
                 ],
+
                 'cart-items' => [
                     'add-to-cart' => 'Thêm to Cart',
                     'delete' => 'Xóa',
@@ -374,6 +415,7 @@ return [
                     'sku' => 'SKU - :sku',
                     'title' => 'Sản phẩm trong giỏ',
                 ],
+
                 'recent-order-items' => [
                     'add-to-cart' => 'Thêm to Cart',
                     'empty-description' => 'Không tìm thấy sản phẩm nào trong đơn hàng gần đây.',
@@ -383,6 +425,7 @@ return [
                     'title' => 'Sản phẩm trong đơn gần đây',
                     'view' => 'Xem',
                 ],
+
                 'wishlist-items' => [
                     'add-to-cart' => 'Thêm to Cart',
                     'delete' => 'Xóa',
@@ -392,6 +435,7 @@ return [
                     'sku' => 'SKU - :sku',
                     'title' => 'Sản phẩm yêu thích',
                 ],
+
                 'compare-items' => [
                     'add-to-cart' => 'Thêm to Cart',
                     'delete' => 'Xóa',
@@ -401,13 +445,16 @@ return [
                     'title' => 'So sánh sản phẩm',
                 ],
             ],
+
             'view' => [
                 'amount-per-unit' => ':amount mỗi đơn vị x :qty số lượng',
                 'billing-address' => 'Địa chỉ thanh toán',
+
                 'booking-cancellation-not-allowed' => [
                     'title' => 'Sản phẩm đặt chỗ không được hủy',
                     'description' => 'Đơn hàng này chứa sản phẩm đặt chỗ không cho phép khách hủy. Với tư cách quản trị viên, bạn vẫn có thể hủy.',
                 ],
+
                 'cancel' => 'Hủy',
                 'cancel-msg' => 'Bạn có chắc chắn muốn hủy đơn hàng này không?',
                 'cancel-success' => 'Đã hủy đơn hàng thành công',
@@ -489,9 +536,11 @@ return [
                 'write-your-comment' => 'Viết bình luận của bạn',
             ],
         ],
+
         'shipments' => [
             'index' => [
                 'title' => 'Vận chuyển',
+
                 'datagrid' => [
                     'id' => 'ID',
                     'inventory-source' => 'Nguồn kho',
@@ -503,6 +552,7 @@ return [
                     'view' => 'Xem',
                 ],
             ],
+
             'create' => [
                 'amount-per-unit' => ':amount mỗi đơn vị x :qty số lượng',
                 'cancel-error' => 'Đơn hàng không thể hủy',
@@ -525,6 +575,7 @@ return [
                 'title' => 'Tạo new Shipment',
                 'tracking-number' => 'Mã vận đơn',
             ],
+
             'view' => [
                 'billing-address' => 'Địa chỉ thanh toán',
                 'carrier-title' => 'Đơn vị vận chuyển',
@@ -550,9 +601,11 @@ return [
                 'tracking-number' => 'Mã vận đơn',
             ],
         ],
+
         'refunds' => [
             'index' => [
                 'title' => 'Hoàn tiền',
+
                 'datagrid' => [
                     'billed-to' => 'Người thanh toán',
                     'id' => 'ID',
@@ -562,6 +615,7 @@ return [
                     'view' => 'Xem',
                 ],
             ],
+
             'view' => [
                 'account-information' => 'Thông tin tài khoản',
                 'adjustment-fee' => 'Phí hoàn điều chỉnh',
@@ -601,6 +655,7 @@ return [
                 'tax-amount' => 'Tiền thuế - :tax_amount',
                 'title' => 'Hoàn tiền #:refund_id',
             ],
+
             'create' => [
                 'adjustment-fee' => 'Phí hoàn điều chỉnh',
                 'adjustment-refund' => 'Số tiền hoàn điều chỉnh',
@@ -629,9 +684,11 @@ return [
                 'update-totals-btn' => 'Cập nhật tổng tiền',
             ],
         ],
+
         'invoices' => [
             'index' => [
                 'title' => 'Hóa đơn',
+
                 'datagrid' => [
                     'action' => 'Hành động',
                     'days-left' => 'Còn lại :count ngày',
@@ -650,6 +707,7 @@ return [
                     'view' => 'Xem',
                 ],
             ],
+
             'view' => [
                 'amount-per-unit' => ':amount mỗi đơn vị x :qty số lượng',
                 'billing-address' => 'Địa chỉ thanh toán',
@@ -691,6 +749,7 @@ return [
                 'tax' => 'Tiền thuế - :tax',
                 'title' => 'Hóa đơn #:invoice_id',
             ],
+
             'create' => [
                 'amount-per-unit' => ':amount mỗi đơn vị x :qty số lượng',
                 'create-invoice' => 'Tạo Invoice',
@@ -706,16 +765,19 @@ return [
                 'sku' => 'SKU - :sku',
             ],
         ],
+
         'invoice-transaction' => [
             'id' => 'ID',
             'transaction-date' => 'Ngày giao dịch',
             'transaction-id' => 'Mã giao dịch',
             'view' => 'Xem',
         ],
+
         'transactions' => [
             'index' => [
                 'create-btn' => 'Tạo Giao dịch',
                 'title' => 'Giao dịch',
+
                 'datagrid' => [
                     'completed' => 'Hoàn thành',
                     'id' => 'ID',
@@ -729,6 +791,7 @@ return [
                     'transaction-id' => 'Mã giao dịch',
                     'view' => 'Xem',
                 ],
+
                 'create' => [
                     'already-paid' => 'Đã thanh toán',
                     'amount' => 'Số tiền',
@@ -741,6 +804,7 @@ return [
                     'transaction-amount-zero' => 'Số tiền giao dịch bằng 0',
                     'transaction-saved' => 'Lưu Transaction thành công.',
                 ],
+
                 'view' => [
                     'amount' => 'Số tiền',
                     'created-at' => 'Ngày tạo',
@@ -754,6 +818,7 @@ return [
                 ],
             ],
         ],
+
         'booking' => [
             'index' => [
                 'datagrid' => [
@@ -765,8 +830,10 @@ return [
                     'to' => 'Đến',
                     'view' => 'Xem',
                 ],
+
                 'title' => 'Đặt chỗ',
             ],
+
             'calendar' => [
                 'booking-date' => 'Ngày đặt chỗ',
                 'booking-details' => 'Chi tiết đặt chỗ',
@@ -780,12 +847,15 @@ return [
                 'time-slot' => 'Khung giờ:',
                 'view-details' => 'Xem Details',
             ],
+
             'title' => 'Sản phẩm đặt chỗ',
         ],
+
         'rma' => [
             'all-rma' => [
                 'index' => [
                     'title' => 'Tất cả RMA',
+
                     'datagrid' => [
                         'action-view' => 'Xem Order',
                         'canceled' => 'Đã hủy',
@@ -808,6 +878,7 @@ return [
                         'view' => 'Xem',
                     ],
                 ],
+
                 'view' => [
                     'add-attachments' => 'Thêm Attachments',
                     'additional-information' => 'Thông tin bổ sung',
@@ -861,10 +932,12 @@ return [
                     'view-title' => 'Đổi trả (RMA)',
                 ],
             ],
+
             'rma-status' => [
                 'index' => [
                     'create-btn' => 'Tạo Đổi trả (RMA) Trạng thái',
                     'title' => 'Trạng thái RMA',
+
                     'datagrid' => [
                         'color' => 'Màu sắc',
                         'created-at' => 'Ngày tạo',
@@ -882,6 +955,7 @@ return [
                         'update' => 'Cập nhật',
                     ],
                 ],
+
                 'create' => [
                     'create-title' => 'Thêm New Đổi trả (RMA) Trạng thái',
                     'reason' => 'Trạng thái RMA',
@@ -889,6 +963,7 @@ return [
                     'status' => 'Trạng thái',
                     'success' => 'Tạo Đổi trả (RMA) Trạng thái thành công.',
                 ],
+
                 'edit' => [
                     'edit-title' => 'Chỉnh sửa Đổi trả (RMA) Trạng thái',
                     'mass-update-success' => 'Cập nhật Đã chọn Đổi trả (RMA) Trạng thái thành công.',
@@ -898,10 +973,12 @@ return [
                     'success' => 'Cập nhật Đổi trả (RMA) Trạng thái thành công.',
                 ],
             ],
+
             'reasons' => [
                 'index' => [
                     'create-btn' => 'Tạo Đổi trả (RMA) Reason',
                     'title' => 'Lý do',
+
                     'datagrid' => [
                         'created-at' => 'Ngày tạo',
                         'delete' => 'Xóa',
@@ -918,6 +995,7 @@ return [
                         'update' => 'Cập nhật',
                     ],
                 ],
+
                 'create' => [
                     'create-title' => 'Thêm New Reason',
                     'reason' => 'Lý do',
@@ -925,6 +1003,7 @@ return [
                     'status' => 'Trạng thái',
                     'success' => 'Tạo Reason thành công.',
                 ],
+
                 'edit' => [
                     'edit-title' => 'Chỉnh sửa Reason',
                     'mass-update-success' => 'Cập nhật Đã chọn Lý do thành công.',
@@ -934,10 +1013,12 @@ return [
                     'success' => 'Cập nhật Reason thành công.',
                 ],
             ],
+
             'custom-field' => [
                 'index' => [
                     'create-btn' => 'Thêm New Field',
                     'title' => 'Trường tùy chỉnh RMA',
+
                     'datagrid' => [
                         'code' => 'Mã',
                         'created-at' => 'Ngày tạo',
@@ -958,12 +1039,14 @@ return [
                         'yes' => 'Có',
                     ],
                 ],
+
                 'create' => [
                     'create-title' => 'Custom Field mới',
                     'save-btn' => 'Lưu Custom Field',
                     'status' => 'Trạng thái',
                     'success' => 'Tạo Custom Field thành công.',
                 ],
+
                 'edit' => [
                     'edit-title' => 'Chỉnh sửa Custom Field',
                     'mass-update-success' => 'Cập nhật Đã chọn Custom Field thành công.',
@@ -973,10 +1056,12 @@ return [
                     'success' => 'Cập nhật Custom Field thành công.',
                 ],
             ],
+
             'rules' => [
                 'index' => [
                     'create-btn' => 'Tạo Đổi trả (RMA) Quy tắc',
                     'title' => 'Quy tắc RMA',
+
                     'datagrid' => [
                         'delete' => 'Xóa',
                         'delete-success' => 'Xóa Đổi trả (RMA) Quy tắc thành công.',
@@ -994,6 +1079,7 @@ return [
                         'update' => 'Cập nhật',
                     ],
                 ],
+
                 'create' => [
                     'create-title' => 'Thêm New Đổi trả (RMA) Quy tắc',
                     'reason' => 'Quy tắc RMA',
@@ -1005,6 +1091,7 @@ return [
                     'status' => 'Trạng thái RMA',
                     'success' => 'Tạo Đổi trả (RMA) Quy tắc thành công.',
                 ],
+
                 'edit' => [
                     'edit-title' => 'Chỉnh sửa Đổi trả (RMA) Quy tắc',
                     'mass-update-success' => 'Cập nhật Đã chọn  Đổi trả (RMA) Quy tắc thành công.',
@@ -1014,6 +1101,7 @@ return [
                     'success' => 'Cập nhật Đổi trả (RMA) Quy tắc thành công.',
                 ],
             ],
+
             'create-rma' => [
                 'conversation-process' => 'Yêu cầu RMA của bạn đã được xử lý.',
                 'create-success' => 'Tạo Đổi trả (RMA) thành công.',
@@ -1033,6 +1121,7 @@ return [
                 'search' => '--Chọn--',
                 'validate' => 'Kiểm tra',
             ],
+
             'invoice' => [
                 'create' => [
                     'order-item-not-found' => 'Không tìm thấy sản phẩm trong đơn hàng',
@@ -1040,6 +1129,7 @@ return [
                     'rma-has-been-created' => 'Đã tạo yêu cầu RMA thành công',
                 ],
             ],
+
             'index' => [
                 'create-rma-title' => 'Tạo mới',
                 'reason-title' => 'Lý do',
@@ -1047,12 +1137,14 @@ return [
             ],
         ],
     ],
+
     'catalog' => [
         'products' => [
             'index' => [
                 'already-taken' => ':name đã tồn tại trong hệ thống.',
                 'create-btn' => 'Thêm sản phẩm',
                 'title' => 'Sản phẩm nước hoa',
+
                 'create' => [
                     'back-btn' => 'Quay lại',
                     'configurable-attributes' => 'Thuộc tính cấu hình',
@@ -1063,6 +1155,7 @@ return [
                     'title' => 'Tạo New Product',
                     'type' => 'Loại',
                 ],
+
                 'datagrid' => [
                     'active' => 'Đang bán',
                     'attribute-family' => 'Bộ thuộc tính',
@@ -1094,14 +1187,17 @@ return [
                     'update-status' => 'Cập nhật trạng thái',
                 ],
             ],
+
             'edit' => [
                 'preview' => 'Xem trước',
                 'remove' => 'Xóa',
                 'save-btn' => 'Cập nhật sản phẩm',
                 'title' => 'Chỉnh sửa sản phẩm',
+
                 'channels' => [
                     'title' => 'Kênh bán hàng',
                 ],
+
                 'price' => [
                     'group' => [
                         'add-group-price' => 'Thêm Group Giá',
@@ -1112,6 +1208,7 @@ return [
                         'empty-info' => 'Giá ưu đãi đặc biệt cho khách hàng thuộc nhóm cụ thể.',
                         'fixed-group-price-info' => 'Mua số lượng :qty với giá cố định :price',
                         'title' => 'Giá theo nhóm khách hàng',
+
                         'create' => [
                             'all-groups' => 'Tất cả nhóm',
                             'create-title' => 'Tạo Customer Group Giá',
@@ -1127,40 +1224,48 @@ return [
                         ],
                     ],
                 ],
+
                 'inventories' => [
                     'pending-ordered-qty' => 'Số lượng chờ xử lý: :qty',
                     'pending-ordered-qty-info' => 'Số lượng chờ xử lý sẽ được trừ vào nguồn kho tương ứng sau khi giao hàng. Trong trường hợp hủy đơn, số lượng này sẽ được hoàn lại để bán.',
                     'title' => 'Quản lý kho hàng',
                 ],
+
                 'categories' => [
                     'search' => 'Tìm kiếm Danh mục',
                     'title' => 'Danh mục',
                 ],
+
                 'images' => [
                     'info' => 'Độ phân giải hình ảnh khuyến nghị 560px × 609px',
                     'title' => 'Hình ảnh',
                 ],
+
                 'videos' => [
                     'error' => ':attribute không được lớn hơn :max KB. Vui lòng chọn tệp nhỏ hơn.',
                     'info' => 'Kích thước video tối đa khuyến nghị là :size',
                     'title' => 'Video sản phẩm',
                 ],
+
                 'links' => [
                     'related-products' => [
                         'empty-info' => 'Thêm sản phẩm liên quan nhanh chóng.',
                         'info' => 'Khách hàng sẽ thấy các sản phẩm liên quan khi xem sản phẩm này.',
                         'title' => 'Sản phẩm liên quan',
                     ],
+
                     'up-sells' => [
                         'empty-info' => 'Thêm sản phẩm bán thêm (up-sell) nhanh chóng.',
                         'info' => 'Gợi ý các sản phẩm nâng cấp (up-sell) chất lượng cao hơn sản phẩm khách đang xem.',
                         'title' => 'Sản phẩm bán thêm (Up-Sell)',
                     ],
+
                     'cross-sells' => [
                         'empty-info' => 'Thêm sản phẩm bán chéo (cross-sell) nhanh chóng.',
                         'info' => 'Gợi ý các sản phẩm bán chéo (cross-sell) để bổ trợ cho sản phẩm đã có trong giỏ hàng.',
                         'title' => 'Sản phẩm bán chéo (Cross-Sell)',
                     ],
+
                     'add-btn' => 'Thêm sản phẩm',
                     'delete' => 'Xóa',
                     'empty-info' => 'Thêm sản phẩm :type nhanh chóng.',
@@ -1168,6 +1273,7 @@ return [
                     'image-placeholder' => 'Hình ảnh sản phẩm',
                     'sku' => 'SKU - :sku',
                 ],
+
                 'types' => [
                     'simple' => [
                         'customizable-options' => [
@@ -1176,6 +1282,7 @@ return [
                             'empty-title' => 'Thêm Option',
                             'info' => 'Tùy biến cho sản phẩm đơn giản này.',
                             'title' => 'Mục tùy chỉnh',
+
                             'update-create' => [
                                 'is-required' => 'Bắt buộc nhập',
                                 'max-characters' => 'Số ký tự tối đa',
@@ -1189,6 +1296,7 @@ return [
                                 'type' => 'Loại',
                                 'yes' => 'Có',
                             ],
+
                             'option' => [
                                 'add-btn' => 'Thêm Option',
                                 'delete' => 'Xóa',
@@ -1196,38 +1304,49 @@ return [
                                 'edit-btn' => 'Chỉnh sửa',
                                 'empty-info' => 'Tạo các tổ hợp sản phẩm nhanh chóng.',
                                 'empty-title' => 'Thêm Option',
+
                                 'types' => [
                                     'text' => [
                                         'title' => 'Văn bản (Text)',
                                     ],
+
                                     'textarea' => [
                                         'title' => 'Đoạn văn (Textarea)',
                                     ],
+
                                     'checkbox' => [
                                         'title' => 'Hộp kiểm',
                                     ],
+
                                     'radio' => [
                                         'title' => 'Nút radio',
                                     ],
+
                                     'select' => [
                                         'title' => 'Chọn',
                                     ],
+
                                     'multiselect' => [
                                         'title' => 'Chọn nhiều',
                                     ],
+
                                     'date' => [
                                         'title' => 'Ngày',
                                     ],
+
                                     'datetime' => [
                                         'title' => 'Ngày & Giờ (Datetime)',
                                     ],
+
                                     'time' => [
                                         'title' => 'Giờ',
                                     ],
+
                                     'file' => [
                                         'title' => 'Tệp tin',
                                     ],
                                 ],
+
                                 'items' => [
                                     'update-create' => [
                                         'label' => 'Nhãn',
@@ -1237,11 +1356,13 @@ return [
                                     ],
                                 ],
                             ],
+
                             'validations' => [
                                 'associated-product' => 'Sản phẩm này đã được liên kết với sản phẩm cấu hình, nhóm hoặc gói.',
                             ],
                         ],
                     ],
+
                     'configurable' => [
                         'add-btn' => 'Thêm Variant',
                         'delete-btn' => 'Xóa',
@@ -1253,6 +1374,7 @@ return [
                         'qty' => ':qty Số lượng',
                         'sku' => 'SKU - :sku',
                         'title' => 'Biến thể',
+
                         'create' => [
                             'description' => 'Mô tả',
                             'name' => 'Tên',
@@ -1260,6 +1382,7 @@ return [
                             'title' => 'Thêm Variant',
                             'variant-already-exists' => 'Biến thể này đã tồn tại',
                         ],
+
                         'edit' => [
                             'disabled' => 'Tắt',
                             'edit-info' => 'Nếu bạn muốn cập nhật thông tin chi tiết sản phẩm, hãy đi tới',
@@ -1275,6 +1398,7 @@ return [
                             'title' => 'Sản phẩm',
                             'weight' => 'Khối lượng',
                         ],
+
                         'mass-edit' => [
                             'add-images' => 'Thêm Hình ảnh',
                             'apply-to-all-btn' => 'Áp dụng cho tất cả',
@@ -1300,6 +1424,7 @@ return [
                             'weight' => 'Khối lượng',
                         ],
                     ],
+
                     'grouped' => [
                         'add-btn' => 'Thêm sản phẩm',
                         'default-qty' => 'Số lượng mặc định',
@@ -1311,6 +1436,7 @@ return [
                         'sku' => 'SKU - :sku',
                         'title' => 'Sản phẩm theo nhóm',
                     ],
+
                     'bundle' => [
                         'add-btn' => 'Thêm Option',
                         'empty-info' => 'Tạo tùy chọn gói sản phẩm nhanh chóng.',
@@ -1318,6 +1444,7 @@ return [
                         'image-placeholder' => 'Hình ảnh sản phẩm',
                         'info' => 'Sản phẩm gói là tập hợp nhiều sản phẩm hoặc dịch vụ được bán cùng nhau với giá ưu đãi, mang lại giá trị và sự tiện lợi cho khách hàng.',
                         'title' => 'Các mục trong gói sản phẩm',
+
                         'update-create' => [
                             'checkbox' => 'Hộp kiểm',
                             'is-required' => 'Bắt buộc nhập',
@@ -1331,6 +1458,7 @@ return [
                             'type' => 'Loại',
                             'yes' => 'Có',
                         ],
+
                         'option' => [
                             'add-btn' => 'Thêm sản phẩm',
                             'default-qty' => 'Số lượng mặc định',
@@ -1340,19 +1468,23 @@ return [
                             'empty-info' => 'Tạo các tổ hợp sản phẩm nhanh chóng.',
                             'empty-title' => 'Thêm sản phẩm',
                             'sku' => 'SKU - :sku',
+
                             'types' => [
                                 'checkbox' => [
                                     'info' => 'Thiết lập default sản phẩm using checkbox',
                                     'title' => 'Hộp kiểm',
                                 ],
+
                                 'multiselect' => [
                                     'info' => 'Thiết lập default sản phẩm using checkbox button',
                                     'title' => 'Chọn nhiều',
                                 ],
+
                                 'radio' => [
                                     'info' => 'Thiết lập default sản phẩm using radio button',
                                     'title' => 'Nút radio',
                                 ],
+
                                 'select' => [
                                     'info' => 'Thiết lập default sản phẩm using radio button',
                                     'title' => 'Chọn',
@@ -1360,36 +1492,43 @@ return [
                             ],
                         ],
                     ],
+
                     'booking' => [
                         'available-from' => 'Có sẵn từ ngày',
                         'available-to' => 'Có sẵn đến ngày',
                         'location' => 'Địa điểm',
                         'qty' => 'SL',
                         'title' => 'Loại đặt chỗ',
+
                         'allow-cancellation' => [
                             'no' => 'Không',
                             'title' => 'Cho phép hủy đặt chỗ',
                             'yes' => 'Có',
                         ],
+
                         'allow-slot-overlap' => [
                             'no' => 'Không',
                             'title' => 'Cho phép trùng khung giờ',
                             'yes' => 'Có',
                         ],
+
                         'available-every-week' => [
                             'no' => 'Không',
                             'title' => 'Có sẵn mỗi tuần',
                             'yes' => 'Có',
                         ],
+
                         'appointment' => [
                             'break-duration' => 'Thời gian nghỉ giữa các khung giờ (Phút)',
                             'slot-duration' => 'Thời lượng khung giờ (Phút)',
+
                             'same-slot-for-all-days' => [
                                 'no' => 'Không',
                                 'title' => 'Cùng khung giờ cho tất cả các ngày',
                                 'yes' => 'Có',
                             ],
                         ],
+
                         'default' => [
                             'add' => 'Thêm',
                             'break-duration' => 'Thời gian nghỉ giữa các khung giờ (Phút)',
@@ -1405,6 +1544,7 @@ return [
                             'slot-title' => 'Thời lượng các khung giờ',
                             'title' => 'Mặc định',
                             'unavailable' => 'Không khả dụng',
+
                             'modal' => [
                                 'slot' => [
                                     'add-title' => 'Thêm Slots',
@@ -1432,6 +1572,7 @@ return [
                                 ],
                             ],
                         ],
+
                         'event' => [
                             'add' => 'Thêm Tickets',
                             'delete' => 'Xóa',
@@ -1447,20 +1588,24 @@ return [
                             'title' => 'Vé',
                             'valid-from' => 'Hiệu lực từ ngày',
                             'valid-until' => 'Hiệu lực đến ngày',
+
                             'modal' => [
                                 'edit' => 'Chỉnh sửa Tickets',
                                 'save' => 'Lưu',
                             ],
                         ],
+
                         'empty-info' => [
                             'tickets' => [
                                 'add' => 'Thêm Tickets',
                             ],
+
                             'slots' => [
                                 'add' => 'Thêm Slots',
                                 'description' => 'Các khung giờ khả dụng theo thời lượng.',
                             ],
                         ],
+
                         'rental' => [
                             'daily' => 'Theo ngày',
                             'daily-hourly' => 'Cả hai (Theo ngày và theo giờ)',
@@ -1468,21 +1613,25 @@ return [
                             'hourly' => 'Theo giờ',
                             'hourly-price' => 'Giá theo giờ',
                             'title' => 'Loại hình thuê',
+
                             'same-slot-for-all-days' => [
                                 'no' => 'Không',
                                 'title' => 'Cùng khung giờ cho tất cả các ngày',
                                 'yes' => 'Có',
                             ],
                         ],
+
                         'slots' => [
                             'add' => 'Thêm Slots',
                             'description-info' => 'Xác định các khung giờ khả dụng cho lịch đặt chỗ này dựa trên thời lượng và thời gian nghỉ.',
                             'save' => 'Lưu',
                             'title' => 'Thời lượng các khung giờ',
                             'unavailable' => 'Không khả dụng',
+
                             'action' => [
                                 'add' => 'Thêm',
                             ],
+
                             'modal' => [
                                 'slot' => [
                                     'friday' => 'Thứ Sáu',
@@ -1497,23 +1646,27 @@ return [
                                 ],
                             ],
                         ],
+
                         'table' => [
                             'break-duration' => 'Thời gian nghỉ giữa các khung giờ (Phút)',
                             'guest-capacity' => 'Sức chứa khách',
                             'guest-limit' => 'Giới hạn khách mỗi bàn',
                             'prevent-scheduling-before' => 'Ngăn đặt lịch trước',
                             'slot-duration' => 'Thời lượng khung giờ (Phút)',
+
                             'charged-per' => [
                                 'guest' => 'Khách vãng lai',
                                 'table' => 'Bàn',
                                 'title' => 'Tính phí theo',
                             ],
+
                             'same-slot-for-all-days' => [
                                 'no' => 'Không',
                                 'title' => 'Cùng khung giờ cho tất cả các ngày',
                                 'yes' => 'Có',
                             ],
                         ],
+
                         'type' => [
                             'appointment' => 'Đặt lịch hẹn',
                             'default' => 'Đặt chỗ mặc định',
@@ -1524,6 +1677,7 @@ return [
                             'table' => 'Đặt bàn',
                             'title' => 'Loại',
                         ],
+
                         'validations' => [
                             'type-mismatch' => 'Loại đặt chỗ không thể thay đổi sau khi tạo.',
                             'time-validation' => 'Giờ bắt đầu phải nhỏ hơn giờ kết thúc.',
@@ -1532,6 +1686,7 @@ return [
                             'slot-window-too-short-field' => 'Khung giờ này phải kéo dài ít nhất :duration phút.',
                         ],
                     ],
+
                     'downloadable' => [
                         'links' => [
                             'add-btn' => 'Thêm Link',
@@ -1545,6 +1700,7 @@ return [
                             'sample-url' => 'URL dùng thử: ',
                             'title' => 'Liên kết tải xuống',
                             'url' => 'URL: ',
+
                             'update-create' => [
                                 'downloads' => 'Tải xuống Allowed',
                                 'file' => 'Tệp tin',
@@ -1558,6 +1714,7 @@ return [
                                 'url' => 'Đường dẫn URL',
                             ],
                         ],
+
                         'samples' => [
                             'add-btn' => 'Thêm Sample',
                             'delete-btn' => 'Xóa',
@@ -1568,6 +1725,7 @@ return [
                             'info' => 'Loại sản phẩm tải xuống cho phép bán các sản phẩm số như eBook, phần mềm, âm nhạc, trò chơi...',
                             'title' => 'Bản dùng thử tải xuống',
                             'url' => 'URL: ',
+
                             'update-create' => [
                                 'file' => 'Tệp tin',
                                 'file-type' => 'Loại tệp',
@@ -1580,6 +1738,7 @@ return [
                     ],
                 ],
             ],
+
             'create-success' => 'Tạo Product thành công.',
             'delete-failed' => 'Xóa sản phẩm thất bại',
             'delete-success' => 'Xóa Product thành công.',
@@ -1587,10 +1746,12 @@ return [
             'saved-inventory-message' => 'Lưu Product thành công.',
             'update-success' => 'Cập nhật Product thành công.',
         ],
+
         'attributes' => [
             'index' => [
                 'create-btn' => 'Tạo Thuộc tính',
                 'title' => 'Thuộc tính sản phẩm',
+
                 'datagrid' => [
                     'boolean' => 'Đúng/Sai (Boolean)',
                     'channel-based' => 'Theo kênh bán hàng',
@@ -1619,6 +1780,7 @@ return [
                     'unique' => 'Duy nhất',
                 ],
             ],
+
             'create' => [
                 'add-attribute-options' => 'Thêm Attribute Options',
                 'add-option' => 'Thêm Option',
@@ -1674,6 +1836,7 @@ return [
                 'value-per-channel' => 'Giá trị theo kênh',
                 'value-per-locale' => 'Giá trị theo ngôn ngữ',
                 'yes' => 'Có',
+
                 'info' => [
                     'is-filterable' => 'Thêm thuộc tính này vào bộ lọc danh mục bên cạnh. Dạng tùy chọn hiển thị dạng hộp kiểm; giá hiển thị dạng thanh trượt.',
                     'is-configurable' => 'Đánh dấu thuộc tính này làm trục biến thể (ví dụ Màu sắc, Kích cỡ). Chỉ áp dụng cho kiểu Chọn (Select).',
@@ -1682,6 +1845,7 @@ return [
                     'is-visible-on-front' => 'Hiển thị thuộc tính này trên trang sản phẩm ngoài cửa hàng.',
                     'is-comparable' => 'Bao gồm thuộc tính này khi so sánh sản phẩm đối chiếu.',
                 ],
+
                 'option' => [
                     'color' => 'Mẫu màu (Color Swatch)',
                     'dropdown' => 'Danh sách thả xuống',
@@ -1690,6 +1854,7 @@ return [
                     'text' => 'Mẫu văn bản (Text Swatch)',
                 ],
             ],
+
             'edit' => [
                 'add-attribute-options' => 'Thêm Attribute Options',
                 'add-option' => 'Thêm Option',
@@ -1745,6 +1910,7 @@ return [
                 'value-per-channel' => 'Giá trị theo kênh',
                 'value-per-locale' => 'Giá trị theo ngôn ngữ',
                 'yes' => 'Có',
+
                 'info' => [
                     'is-filterable' => 'Thêm thuộc tính này vào bộ lọc danh mục bên cạnh. Dạng tùy chọn hiển thị dạng hộp kiểm; giá hiển thị dạng thanh trượt.',
                     'is-configurable' => 'Đánh dấu thuộc tính này làm trục biến thể (ví dụ Màu sắc, Kích cỡ). Chỉ áp dụng cho kiểu Chọn (Select).',
@@ -1753,6 +1919,7 @@ return [
                     'is-visible-on-front' => 'Hiển thị thuộc tính này trên trang sản phẩm ngoài cửa hàng.',
                     'is-comparable' => 'Bao gồm thuộc tính này khi so sánh sản phẩm đối chiếu.',
                 ],
+
                 'option' => [
                     'color' => 'Mẫu màu (Color Swatch)',
                     'dropdown' => 'Danh sách thả xuống',
@@ -1761,16 +1928,19 @@ return [
                     'text' => 'Mẫu văn bản (Text Swatch)',
                 ],
             ],
+
             'create-success' => 'Tạo Attribute thành công.',
             'delete-failed' => 'Xóa thuộc tính thất bại',
             'delete-success' => 'Xóa Attribute thành công.',
             'update-success' => 'Cập nhật Attribute thành công.',
             'user-define-error' => 'Không thể xóa thuộc tính hệ thống',
         ],
+
         'categories' => [
             'index' => [
                 'add-btn' => 'Thêm danh mục',
                 'title' => 'Danh mục nước hoa',
+
                 'datagrid' => [
                     'active' => 'Hiển thị',
                     'delete' => 'Xóa',
@@ -1786,6 +1956,7 @@ return [
                     'update-status' => 'Cập nhật trạng thái',
                 ],
             ],
+
             'create' => [
                 'add-banner' => 'Thêm Banner',
                 'add-logo' => 'Thêm Logo',
@@ -1817,6 +1988,7 @@ return [
                 'title' => 'Thêm danh mục mới',
                 'visible-in-menu' => 'Hiển thị trên menu',
             ],
+
             'edit' => [
                 'add-banner' => 'Thêm Banner',
                 'add-logo' => 'Thêm Logo',
@@ -1848,6 +2020,7 @@ return [
                 'title' => 'Chỉnh sửa danh mục',
                 'visible-in-menu' => 'Hiển thị trên menu',
             ],
+
             'category' => 'Danh mục',
             'create-success' => 'Tạo Category thành công.',
             'delete-category-root' => 'Không thể xóa The Root category.',
@@ -1855,10 +2028,12 @@ return [
             'delete-success' => 'Đã xóa danh mục thành công.',
             'update-success' => 'Cập nhật Category thành công.',
         ],
+
         'families' => [
             'index' => [
                 'add' => 'Tạo Attribute Family',
                 'title' => 'Bộ thuộc tính',
+
                 'datagrid' => [
                     'code' => 'Mã bộ thuộc tính',
                     'delete' => 'Xóa',
@@ -1872,6 +2047,7 @@ return [
                     'update-success' => 'Đã cập nhật :resource đã chọn thành công',
                 ],
             ],
+
             'create' => [
                 'add-group-btn' => 'Thêm Group',
                 'add-group-title' => 'Thêm New Group',
@@ -1898,6 +2074,7 @@ return [
                 'unassigned-attributes' => 'Thuộc tính chưa phân nhóm',
                 'unassigned-attributes-info' => 'Kéo các thuộc tính này để thêm vào cột hoặc nhóm.',
             ],
+
             'edit' => [
                 'add-group-btn' => 'Thêm Group',
                 'add-group-title' => 'Thêm New Group',
@@ -1924,6 +2101,7 @@ return [
                 'unassigned-attributes' => 'Thuộc tính chưa phân nhóm',
                 'unassigned-attributes-info' => 'Kéo các thuộc tính này để thêm vào cột hoặc nhóm.',
             ],
+
             'attribute-family' => 'Nhóm thuộc tính',
             'attribute-product-error' => 'bộ thuộc tính đang được sử dụng trong các sản phẩm.',
             'create-success' => 'Tạo Family thành công.',
@@ -1935,11 +2113,13 @@ return [
             'user-define-error' => 'Không thể xóa bộ thuộc tính hệ thống',
         ],
     ],
+
     'customers' => [
         'customers' => [
             'index' => [
                 'title' => 'Khách hàng',
                 'login-message' => 'Bạn đã đăng nhập với tư cách :customer_name',
+
                 'datagrid' => [
                     'active' => 'Hoạt động',
                     'address' => ':address Địa chỉ',
@@ -1969,6 +2149,7 @@ return [
                     'update-success' => 'Đã cập nhật các khách hàng đã chọn thành công',
                     'view' => 'Xem',
                 ],
+
                 'create' => [
                     'channel' => 'Kênh bán hàng',
                     'contact-number' => 'Số điện thoại',
@@ -1989,6 +2170,7 @@ return [
                     'title' => 'Tạo New Customer',
                 ],
             ],
+
             'view' => [
                 'account-delete-confirmation' => 'Bạn có chắc chắn muốn xóa account này không?',
                 'active' => 'Hoạt động',
@@ -2013,8 +2195,10 @@ return [
                 'set-as-default' => 'Thiết lập as Default',
                 'suspended' => 'Bị đình chỉ',
                 'title' => 'Xem khách hàng',
+
                 'address' => [
                     'count' => 'Địa chỉ (:count)',
+
                     'create' => [
                         'city' => 'Thành phố',
                         'company-name' => 'Tên công ty',
@@ -2034,6 +2218,7 @@ return [
                         'title' => 'Tạo Địa chỉ',
                         'vat-id' => 'Mã số thuế VAT',
                     ],
+
                     'edit' => [
                         'city' => 'Thành phố',
                         'company-name' => 'Tên công ty',
@@ -2052,12 +2237,14 @@ return [
                         'title' => 'Chỉnh sửa Địa chỉ',
                         'vat-id' => 'Mã số thuế VAT',
                     ],
+
                     'address-delete-success' => 'Xóa Địa chỉ thành công.',
                     'create-success' => 'Tạo Địa chỉ thành công.',
                     'set-default-success' => 'Cập nhật Mặc định Địa chỉ thành công.',
                     'success-mass-delete' => 'Đã xóa hàng loạt địa chỉ thành công',
                     'update-success' => 'Cập nhật Địa chỉ thành công.',
                 ],
+
                 'datagrid' => [
                     'invoices' => [
                         'empty-invoice' => 'Không có hóa đơn nào',
@@ -2067,6 +2254,7 @@ return [
                         'order-id' => 'Mã đơn hàng',
                         'view' => 'Xem',
                     ],
+
                     'orders' => [
                         'canceled' => 'Đã hủy',
                         'channel-name' => 'Tên kênh',
@@ -2087,6 +2275,7 @@ return [
                         'status' => 'Trạng thái',
                         'view' => 'Xem',
                     ],
+
                     'reviews' => [
                         'approved' => 'Đã duyệt',
                         'comment' => 'Bình luận',
@@ -2104,6 +2293,7 @@ return [
                         'view' => 'Xem',
                     ],
                 ],
+
                 'edit' => [
                     'contact-number' => 'Số điện thoại',
                     'customer-group' => 'Nhóm khách hàng',
@@ -2123,10 +2313,12 @@ return [
                     'suspended' => 'Bị đình chỉ',
                     'title' => 'Chỉnh sửa Customer',
                 ],
+
                 'invoices' => [
                     'count' => 'Hóa đơn (:count)',
                     'increment-id' => '# :increment_id',
                 ],
+
                 'notes' => [
                     'add-note' => 'Thêm Note',
                     'customer-not-notified' => ':date | Khách hàng <b>Chưa thông báo</b>',
@@ -2136,34 +2328,43 @@ return [
                     'notify-customer' => 'Thông báo cho khách hàng',
                     'submit-btn-title' => 'Gửi ghi chú',
                 ],
+
                 'orders' => [
                     'count' => 'Đơn hàng (:count)',
                     'increment-id' => '# :increment_id',
                     'total-revenue' => 'Tổng doanh thu - :revenue',
                 ],
+
                 'reviews' => [
                     'id' => 'ID - :id',
                     'count' => 'Đánh giá (:count)',
                 ],
+
                 'cart' => [
                     'delete-success' => 'Đã xóa sản phẩm khỏi giỏ hàng thành công.',
                 ],
+
                 'wishlist' => [
                     'delete-success' => 'Đã xóa sản phẩm khỏi danh sách yêu thích thành công.',
                 ],
+
                 'compare' => [
                     'delete-success' => 'Đã xóa sản phẩm khỏi danh sách so sánh thành công.',
                 ],
             ],
+
             'delete-failed' => 'Xóa khách hàng thất bại',
             'delete-success' => 'Xóa Customer thành công.',
             'delete-pending-order-error' => 'Không thể xóa This customer has pending Đơn hàng and.',
             'update-success' => 'Cập nhật Customer thành công.',
         ],
+
         'groups' => [
             'customer-associate' => 'Không thể xóa This group has associated Khách hàng and.',
+
             'index' => [
                 'title' => 'Nhóm khách hàng',
+
                 'create' => [
                     'code' => 'Mã',
                     'create-btn' => 'Tạo Group',
@@ -2172,6 +2373,7 @@ return [
                     'success' => 'Tạo Group thành công.',
                     'title' => 'Tạo new Group',
                 ],
+
                 'edit' => [
                     'delete-failed' => 'Xóa nhóm thất bại',
                     'delete-success' => 'Xóa Group thành công.',
@@ -2179,6 +2381,7 @@ return [
                     'success' => 'Cập nhật Group thành công.',
                     'title' => 'Chỉnh sửa Group',
                 ],
+
                 'datagrid' => [
                     'code' => 'Mã',
                     'delete' => 'Xóa',
@@ -2188,9 +2391,11 @@ return [
                 ],
             ],
         ],
+
         'gdpr' => [
             'index' => [
                 'title' => 'Yêu cầu GDPR',
+
                 'datagrid' => [
                     'completed' => 'Hoàn thành',
                     'created-at' => 'Ngày tạo',
@@ -2206,6 +2411,7 @@ return [
                     'status' => 'Trạng thái',
                     'type' => 'Loại',
                 ],
+
                 'modal' => [
                     'completed' => 'Hoàn thành',
                     'declined' => 'Bị từ chối',
@@ -2218,12 +2424,14 @@ return [
                     'title' => 'Chỉnh sửa GDPR Data Request',
                     'type' => 'Loại',
                 ],
+
                 'update-success' => 'Đã cập nhật yêu cầu dữ liệu thành công và đã gửi email cho khách hàng.',
                 'delete-success' => 'Xóa Data Request thành công.',
                 'attribute-reason-error' => 'Không thể xóa.',
                 'update-success-unsent-email' => 'Đã cập nhật yêu cầu dữ liệu thành công nhưng chưa gửi được email cho khách hàng.',
             ],
         ],
+
         'reviews' => [
             'index' => [
                 'date' => 'Ngày',
@@ -2234,6 +2442,7 @@ return [
                 'rating' => 'Điểm đánh giá (Sao)',
                 'status' => 'Trạng thái',
                 'title' => 'Đánh giá sản phẩm',
+
                 'edit' => [
                     'approved' => 'Đã duyệt',
                     'customer' => 'Khách hàng',
@@ -2251,6 +2460,7 @@ return [
                     'title' => 'Chỉnh sửa Review',
                     'update-success' => 'Đã cập nhật đánh giá thành công',
                 ],
+
                 'datagrid' => [
                     'approved' => 'Đã duyệt',
                     'comment' => 'Bình luận',
@@ -2275,12 +2485,14 @@ return [
             ],
         ],
     ],
+
     'marketing' => [
         'communications' => [
             'templates' => [
                 'index' => [
                     'create-btn' => 'Tạo Template',
                     'title' => 'Mẫu Email',
+
                     'datagrid' => [
                         'active' => 'Hoạt động',
                         'delete' => 'Xóa',
@@ -2292,6 +2504,7 @@ return [
                         'status' => 'Trạng thái',
                     ],
                 ],
+
                 'create' => [
                     'active' => 'Hoạt động',
                     'back-btn' => 'Quay lại',
@@ -2306,6 +2519,7 @@ return [
                     'status' => 'Trạng thái',
                     'title' => 'Tạo Template',
                 ],
+
                 'edit' => [
                     'active' => 'Hoạt động',
                     'back-btn' => 'Quay lại',
@@ -2319,15 +2533,18 @@ return [
                     'title' => 'Chỉnh sửa Template',
                     'update-success' => 'Đã cập nhật thành công',
                 ],
+
                 'campaign-associate' => 'Mẫu này đang được sử dụng trong một hoặc nhiều chiến dịch.',
                 'delete-failed' => 'Xóa :name thất bại',
                 'delete-success' => 'Xóa Template thành công.',
                 'email-template' => 'Mẫu Email',
             ],
+
             'campaigns' => [
                 'index' => [
                     'create-btn' => 'Tạo Campaign',
                     'title' => 'Chiến dịch gửi thư',
+
                     'datagrid' => [
                         'active' => 'Hoạt động',
                         'delete' => 'Xóa',
@@ -2339,6 +2556,7 @@ return [
                         'subject' => 'Tiêu đề thư',
                     ],
                 ],
+
                 'create' => [
                     'active' => 'Hoạt động',
                     'back-btn' => 'Quay lại',
@@ -2360,6 +2578,7 @@ return [
                     'subject' => 'Tiêu đề thư',
                     'title' => 'Tạo Campaign',
                 ],
+
                 'edit' => [
                     'active' => 'Hoạt động',
                     'audience' => 'Đối tượng tiếp cận',
@@ -2379,17 +2598,20 @@ return [
                     'subject' => 'Tiêu đề thư',
                     'title' => 'Chỉnh sửa Campaign',
                 ],
+
                 'create-success' => 'Tạo Campaign thành công.',
                 'delete-failed' => 'Xóa :name thất bại',
                 'delete-success' => 'Xóa Campaign thành công.',
                 'email-campaign' => 'Chiến dịch Email',
                 'update-success' => 'Cập nhật Campaign thành công.',
             ],
+
             'events' => [
                 'index' => [
                     'create-btn' => 'Tạo Event',
                     'event' => 'Sự kiện kích hoạt',
                     'title' => 'Sự kiện',
+
                     'datagrid' => [
                         'actions' => 'Hành động',
                         'date' => 'Ngày',
@@ -2398,6 +2620,7 @@ return [
                         'id' => 'ID',
                         'name' => 'Tên',
                     ],
+
                     'create' => [
                         'date' => 'Ngày',
                         'delete-warning' => 'Bạn có chắc chắn muốn thực hiện hành động này không?',
@@ -2408,19 +2631,23 @@ return [
                         'success' => 'Tạo Sự kiện thành công.',
                         'title' => 'Tạo Sự kiện',
                     ],
+
                     'edit' => [
                         'success' => 'Cập nhật Sự kiện thành công.',
                         'title' => 'Chỉnh sửa Sự kiện',
                     ],
                 ],
+
                 'campaign-associate' => 'Sự kiện này đang được sử dụng trong một hoặc nhiều chiến dịch.',
                 'delete-failed' => 'Xóa :name thất bại',
                 'delete-success' => 'Xóa Sự kiện thành công.',
                 'edit-error' => 'Sự kiện không thể chỉnh sửa',
             ],
+
             'subscribers' => [
                 'index' => [
                     'title' => 'Đăng ký nhận tin',
+
                     'datagrid' => [
                         'actions' => 'Hành động',
                         'delete' => 'Xóa',
@@ -2431,6 +2658,7 @@ return [
                         'subscribed' => 'Đã đăng ký',
                         'true' => 'Đúng',
                     ],
+
                     'edit' => [
                         'back-btn' => 'Quay lại',
                         'email' => 'Email',
@@ -2443,20 +2671,24 @@ return [
                         'update-failed' => 'Cập nhật đăng ký nhận tin thất bại',
                     ],
                 ],
+
                 'delete-failed' => 'Xóa người đăng ký thất bại',
                 'delete-success' => 'Xóa Subscriber thành công.',
                 'delete-warning' => 'Bạn có chắc chắn muốn thực hiện hành động này không?',
             ],
         ],
+
         'promotions' => [
             'index' => [
                 'cart-rule-title' => 'Quy tắc giỏ hàng',
                 'catalog-rule-title' => 'Quy tắc danh mục',
             ],
+
             'cart-rules' => [
                 'index' => [
                     'create-btn' => 'Tạo Cart Rule',
                     'title' => 'Quy tắc giỏ hàng',
+
                     'datagrid' => [
                         'active' => 'Hoạt động',
                         'copy' => 'Sao chép',
@@ -2474,6 +2706,7 @@ return [
                         'status' => 'Trạng thái',
                     ],
                 ],
+
                 'create' => [
                     'action-type' => 'Loại hình giảm giá',
                     'action-type-info-buy-x-get-y' => 'Khi khách hàng mua X sản phẩm, sẽ được tặng thêm Y sản phẩm miễn phí.',
@@ -2559,6 +2792,7 @@ return [
                     'uses-per-customer-control-info' => 'Chỉ áp dụng cho khách hàng đã đăng nhập.',
                     'yes' => 'Có',
                 ],
+
                 'edit' => [
                     'action-type' => 'Loại hình giảm giá',
                     'action-type-info-buy-x-get-y' => 'Khi khách hàng mua X sản phẩm, sẽ được tặng thêm Y sản phẩm miễn phí.',
@@ -2658,13 +2892,16 @@ return [
                     'uses-per-customer-control-info' => 'Chỉ áp dụng cho khách hàng đã đăng nhập.',
                     'yes' => 'Có',
                 ],
+
                 'delete-failed' => 'Xóa quy tắc giỏ hàng thất bại',
                 'delete-success' => 'Xóa Cart Rule thành công.',
             ],
+
             'catalog-rules' => [
                 'index' => [
                     'create-btn' => 'Tạo Danh mục sản phẩm Rule',
                     'title' => 'Quy tắc danh mục',
+
                     'datagrid' => [
                         'active' => 'Hoạt động',
                         'delete' => 'Xóa',
@@ -2678,6 +2915,7 @@ return [
                         'status' => 'Trạng thái',
                     ],
                 ],
+
                 'create' => [
                     'action-type' => 'Loại hình giảm giá',
                     'actions' => 'Hành động',
@@ -2720,6 +2958,7 @@ return [
                     'to' => 'Đến',
                     'yes' => 'Có',
                 ],
+
                 'edit' => [
                     'action-type' => 'Loại hình giảm giá',
                     'actions' => 'Hành động',
@@ -2761,16 +3000,19 @@ return [
                     'to' => 'Đến',
                     'yes' => 'Có',
                 ],
+
                 'create-success' => 'Tạo Danh mục sản phẩm rule thành công.',
                 'delete-success' => 'Xóa Danh mục sản phẩm rule thành công.',
                 'queue-note' => 'Lưu quy tắc này sẽ cập nhật giá cho mọi sản phẩm được áp dụng. Khi áp dụng cho nhiều sản phẩm, hãy dùng queue database hoặc redis để giá được cập nhật chạy ngầm.',
                 'update-success' => 'Cập nhật Danh mục sản phẩm rule thành công.',
             ],
+
             'cart-rules-coupons' => [
                 'cart-rule-not-defined-error' => 'Không thể xóa Cart rule.',
                 'delete-success' => 'Xóa Cart Rule Coupon thành công.',
                 'mass-delete-success' => 'Đã xóa các mục đã chọn thành công',
                 'success' => 'Đã tạo :name thành công',
+
                 'datagrid' => [
                     'coupon-code' => 'Mã ưu đãi',
                     'created-date' => 'Ngày tạo',
@@ -2781,11 +3023,13 @@ return [
                 ],
             ],
         ],
+
         'search-seo' => [
             'search-terms' => [
                 'index' => [
                     'create-btn' => 'Tạo Tìm kiếm Term',
                     'title' => 'Từ khóa tìm kiếm',
+
                     'datagrid' => [
                         'actions' => 'Hành động',
                         'channel' => 'Kênh bán hàng',
@@ -2799,6 +3043,7 @@ return [
                         'search-query' => 'Tìm kiếm Query',
                         'uses' => 'Lượt dùng',
                     ],
+
                     'create' => [
                         'channel' => 'Kênh bán hàng',
                         'delete-warning' => 'Bạn có chắc chắn muốn thực hiện hành động này không?',
@@ -2811,6 +3056,7 @@ return [
                         'title' => 'Tạo Tìm kiếm Term',
                         'uses' => 'Lượt dùng',
                     ],
+
                     'edit' => [
                         'delete-success' => 'Đã xóa từ khóa tìm kiếm thành công',
                         'success' => 'Đã cập nhật từ khóa tìm kiếm thành công',
@@ -2818,10 +3064,12 @@ return [
                     ],
                 ],
             ],
+
             'search-synonyms' => [
                 'index' => [
                     'create-btn' => 'Tạo Tìm kiếm Synonym',
                     'title' => 'Từ đồng nghĩa',
+
                     'datagrid' => [
                         'actions' => 'Hành động',
                         'delete' => 'Xóa',
@@ -2831,6 +3079,7 @@ return [
                         'name' => 'Tên',
                         'terms' => 'Điều khoản',
                     ],
+
                     'create' => [
                         'delete-warning' => 'Bạn có chắc chắn muốn thực hiện hành động này không?',
                         'name' => 'Tên',
@@ -2840,6 +3089,7 @@ return [
                         'terms-info' => 'Nhập synonyms as a comma-separated list, e.g., "shoes,footwear." This expands the search to include both terms.',
                         'title' => 'Tạo Tìm kiếm Synonym',
                     ],
+
                     'edit' => [
                         'delete-success' => 'Đã xóa từ đồng nghĩa thành công',
                         'success' => 'Đã cập nhật từ đồng nghĩa thành công',
@@ -2847,11 +3097,13 @@ return [
                     ],
                 ],
             ],
+
             'sitemaps' => [
                 'index' => [
                     'create-btn' => 'Tạo Sitemap',
                     'sitemap' => 'Sơ đồ trang (Sitemap)',
                     'title' => 'Sơ đồ trang (Sitemap)',
+
                     'datagrid' => [
                         'actions' => 'Hành động',
                         'channel' => 'Kênh bán hàng',
@@ -2862,6 +3114,7 @@ return [
                         'link-for-google' => 'Liên kết cho Google',
                         'path' => 'Đường dẫn lưu',
                     ],
+
                     'create' => [
                         'channels' => 'Kênh bán hàng',
                         'delete-warning' => 'Bạn có chắc chắn muốn thực hiện hành động này không?',
@@ -2873,18 +3126,22 @@ return [
                         'success' => 'Tạo Sitemap thành công.',
                         'title' => 'Tạo Sitemap',
                     ],
+
                     'edit' => [
                         'delete-success' => 'Xóa Sitemap thành công.',
                         'success' => 'Cập nhật Sitemap thành công.',
                         'title' => 'Chỉnh sửa Sitemap',
                     ],
                 ],
+
                 'delete-failed' => 'Xóa :name thất bại',
             ],
+
             'url-rewrites' => [
                 'index' => [
                     'create-btn' => 'Tạo URL Rewrite',
                     'title' => 'Viết lại URL',
+
                     'datagrid' => [
                         'actions' => 'Hành động',
                         'category' => 'Danh mục',
@@ -2902,6 +3159,7 @@ return [
                         'target-path' => 'Đường dẫn đích',
                         'temporary-redirect' => 'Tạm thời (302)',
                     ],
+
                     'create' => [
                         'category' => 'Danh mục',
                         'cms-page' => 'Trang CMS',
@@ -2917,6 +3175,7 @@ return [
                         'temporary-redirect' => 'Tạm thời (302)',
                         'title' => 'Tạo URL Rewrite',
                     ],
+
                     'edit' => [
                         'delete-success' => 'Xóa URL Rewrite thành công.',
                         'success' => 'Cập nhật URL Rewrite thành công.',
@@ -2926,6 +3185,7 @@ return [
             ],
         ],
     ],
+
     'cms' => [
         'index' => [
             'already-taken' => ':name đã tồn tại.',
@@ -2933,6 +3193,7 @@ return [
             'create-btn' => 'Tạo Trang',
             'language' => 'Ngôn ngữ',
             'title' => 'Trang tĩnh',
+
             'datagrid' => [
                 'channel' => 'Kênh bán hàng',
                 'delete' => 'Xóa',
@@ -2944,6 +3205,7 @@ return [
                 'view' => 'Xem',
             ],
         ],
+
         'create' => [
             'channels' => 'Kênh bán hàng',
             'content' => 'Nội dung',
@@ -2958,6 +3220,7 @@ return [
             'title' => 'Tạo Trang',
             'url-key' => 'Đường dẫn (URL Key)',
         ],
+
         'edit' => [
             'back-btn' => 'Quay lại',
             'channels' => 'Kênh bán hàng',
@@ -2974,11 +3237,13 @@ return [
             'title' => 'Chỉnh sửa Trang',
             'url-key' => 'Đường dẫn (URL Key)',
         ],
+
         'create-success' => 'Tạo Trang tĩnh (CMS) thành công.',
         'delete-success' => 'Xóa Trang tĩnh (CMS) thành công.',
         'no-resource' => 'Tài nguyên không tồn tại.',
         'update-success' => 'Cập nhật Trang tĩnh (CMS) thành công.',
     ],
+
     'appearance' => [
         'themes' => [
             'index' => [
@@ -2997,6 +3262,7 @@ return [
                 'not-installed' => 'Giao diện này chưa được cài đặt trên cửa hàng.',
                 'preview-btn' => 'Xem trước',
                 'title' => 'Giao diện hiển thị',
+
                 'activate' => [
                     'channels' => 'Kênh bán hàng',
                     'channels-hint' => 'Giữ Ctrl (Cmd trên Mac) để chọn nhiều kênh.',
@@ -3032,6 +3298,7 @@ return [
                 'tablet' => 'Máy tính bảng',
                 'title' => 'Các phần',
                 'unsaved' => 'Thay đổi chưa được lưu',
+
                 'datagrid' => [
                     'active' => 'Hoạt động',
                     'channel_name' => 'Tên kênh',
@@ -3047,11 +3314,13 @@ return [
                     'view' => 'Xem',
                 ],
             ],
+
             'create' => [
                 'name' => 'Tên',
                 'save-btn' => 'Lưu Section',
                 'singleton-exists' => 'Kênh này chỉ hiển thị một phần :type.',
                 'title' => 'Tạo Section',
+
                 'type' => [
                     'category-carousel' => 'Băng chuyền danh mục',
                     'footer-links' => 'Liên kết chân trang',
@@ -3062,6 +3331,7 @@ return [
                     'title' => 'Loại',
                 ],
             ],
+
             'edit' => [
                 'active' => 'Hoạt động',
                 'add-column' => 'Thêm Column',
@@ -3127,6 +3397,7 @@ return [
                 'url' => 'Đường dẫn URL',
                 'value' => 'Giá trị: :value',
                 'value-input' => 'Giá trị',
+
                 'services-content' => [
                     'add-btn' => 'Thêm Services',
                     'channels' => 'Kênh bán hàng',
@@ -3144,13 +3415,16 @@ return [
                     'title' => 'Tiêu đề',
                     'update-service' => 'Cập nhật dịch vụ',
                 ],
+
                 'yes' => 'Có',
             ],
+
             'create-success' => 'Tạo Section thành công.',
             'delete-success' => 'Xóa Section thành công.',
             'update-success' => 'Cập nhật Section thành công.',
         ],
     ],
+
     'reporting' => [
         'sales' => [
             'index' => [
@@ -3198,6 +3472,7 @@ return [
                 'view-details' => 'Xem Details',
             ],
         ],
+
         'customers' => [
             'index' => [
                 'all-channels' => 'Tất cả kênh bán',
@@ -3222,6 +3497,7 @@ return [
                 'view-details' => 'Xem Details',
             ],
         ],
+
         'products' => [
             'index' => [
                 'all-channels' => 'Tất cả kênh bán',
@@ -3254,6 +3530,7 @@ return [
                 'view-details' => 'Xem Details',
             ],
         ],
+
         'view' => [
             'all-channels' => 'Tất cả kênh bán',
             'back-btn' => 'Quay lại',
@@ -3266,11 +3543,13 @@ return [
             'start-date' => 'Ngày bắt đầu',
             'year' => 'Năm',
         ],
+
         'empty' => [
             'info' => 'Không có dữ liệu cho khoảng thời gian đã chọn',
             'title' => 'Không có dữ liệu',
         ],
     ],
+
     'settings' => [
         'locales' => [
             'index' => [
@@ -3278,6 +3557,7 @@ return [
                 'locale' => 'Ngôn ngữ',
                 'logo-size' => 'Độ phân giải hình ảnh khuyến nghị 24px × 16px',
                 'title' => 'Ngôn ngữ',
+
                 'datagrid' => [
                     'actions' => 'Hành động',
                     'code' => 'Mã',
@@ -3289,6 +3569,7 @@ return [
                     'name' => 'Tên',
                     'rtl' => 'RTL',
                 ],
+
                 'create' => [
                     'code' => 'Mã',
                     'direction' => 'Hướng văn bản',
@@ -3298,9 +3579,11 @@ return [
                     'select-direction' => 'Chọn Direction',
                     'title' => 'Tạo Ngôn ngữ',
                 ],
+
                 'edit' => [
                     'title' => 'Chỉnh sửa Ngôn ngữ',
                 ],
+
                 'create-success' => 'Tạo Ngôn ngữ thành công.',
                 'delete-failed' => 'Xóa ngôn ngữ thất bại',
                 'delete-success' => 'Xóa Ngôn ngữ thành công.',
@@ -3309,11 +3592,13 @@ return [
                 'update-success' => 'Cập nhật Ngôn ngữ thành công.',
             ],
         ],
+
         'currencies' => [
             'index' => [
                 'create-btn' => 'Tạo Tiền tệ',
                 'currency' => 'Tiền tệ',
                 'title' => 'Tiền tệ',
+
                 'datagrid' => [
                     'actions' => 'Hành động',
                     'code' => 'Mã',
@@ -3326,6 +3611,7 @@ return [
                     'partial-action' => 'Một số thao tác không thực hiện được do giới hạn ràng buộc trên :resource',
                     'update-success' => 'Đã cập nhật :resource đã chọn thành công',
                 ],
+
                 'create' => [
                     'code' => 'Mã',
                     'create-btn' => 'Tạo Tiền tệ',
@@ -3342,9 +3628,11 @@ return [
                     'symbol' => 'Ký hiệu',
                     'title' => 'Tạo New Tiền tệ',
                 ],
+
                 'edit' => [
                     'title' => 'Chỉnh sửa Tiền tệ',
                 ],
+
                 'create-success' => 'Tạo Tiền tệ thành công.',
                 'delete-failed' => 'Xóa tiền tệ thất bại',
                 'delete-success' => 'Xóa Tiền tệ thành công.',
@@ -3352,6 +3640,7 @@ return [
                 'update-success' => 'Cập nhật Tiền tệ thành công.',
             ],
         ],
+
         'data-transfer' => [
             'imports' => [
                 'create' => [
@@ -3378,6 +3667,7 @@ return [
                     'type' => 'Loại',
                     'validation-strategy' => 'Chiến lược xác thực',
                 ],
+
                 'edit' => [
                     'action' => 'Hành động',
                     'allowed-errors' => 'Số lỗi cho phép',
@@ -3402,9 +3692,11 @@ return [
                     'type' => 'Loại',
                     'validation-strategy' => 'Chiến lược xác thực',
                 ],
+
                 'index' => [
                     'button-title' => 'Tạo Nhập file',
                     'title' => 'Nhập dữ liệu',
+
                     'datagrid' => [
                         'actions' => 'Hành động',
                         'completed-at' => 'Hoàn thành lúc',
@@ -3423,6 +3715,7 @@ return [
                         'view-progress' => 'Xem Progress',
                     ],
                 ],
+
                 'import' => [
                     'back-btn' => 'Quay lại',
                     'completed-batches' => 'Tổng số lô đã hoàn thành:',
@@ -3460,6 +3753,7 @@ return [
                     'validation-partial-info' => 'Quá trình nhập có thể tiếp tục nhưng một số dòng sẽ bị bỏ qua. Hãy xem lỗi bên dưới hoặc tải báo cáo đầy đủ.',
                     'validation-success-info' => 'Tệp nhập hợp lệ. Nhấn Nhập dữ liệu để bắt đầu.',
                 ],
+
                 'images' => [
                     'current-archive' => 'Đã tải lên: :name — :count hình ảnh đã sẵn sàng.',
                     'current-images' => ':count hình ảnh đã được tải lên cho lần nhập này.',
@@ -3478,6 +3772,7 @@ return [
                     'url-info' => 'Nhập địa chỉ https:// đầy đủ của từng ảnh vào cột hình ảnh. Ảnh sẽ được tự động tải về trước khi nhập.',
                     'url-title' => 'Liên kết hình ảnh trong tệp',
                 ],
+
                 'create-success' => 'Đã tạo nhập dữ liệu thành công.',
                 'delete-failed' => 'Nhập deletion failed unexpectedly.',
                 'delete-success' => 'Đã xóa nhập dữ liệu thành công.',
@@ -3488,12 +3783,14 @@ return [
                 'update-success' => 'Đã cập nhật nhập dữ liệu thành công.',
             ],
         ],
+
         'exchange-rates' => [
             'index' => [
                 'create-btn' => 'Tạo Exchange Rate',
                 'exchange-rate' => 'Tỷ giá hối đoái',
                 'title' => 'Tỷ giá hối đoái',
                 'update-rates' => 'Cập nhật tỷ giá hối đoái',
+
                 'create' => [
                     'delete-warning' => 'Bạn có chắc chắn muốn thực hiện hành động này không?',
                     'rate' => 'Tỷ giá',
@@ -3503,9 +3800,11 @@ return [
                     'target-currency' => 'Tiền tệ đích',
                     'title' => 'Tạo Exchange Rate',
                 ],
+
                 'edit' => [
                     'title' => 'Chỉnh sửa Tỷ giá hối đoái',
                 ],
+
                 'datagrid' => [
                     'actions' => 'Hành động',
                     'currency-name' => 'Tên tiền tệ',
@@ -3514,16 +3813,19 @@ return [
                     'exchange-rate' => 'Tỷ giá hối đoái',
                     'id' => 'ID',
                 ],
+
                 'create-success' => 'Tạo Exchange Rate thành công.',
                 'delete-error' => 'Lỗi xóa tỷ giá hối đoái',
                 'delete-success' => 'Xóa Exchange Rate thành công.',
                 'update-success' => 'Cập nhật Exchange Rate thành công.',
             ],
         ],
+
         'inventory-sources' => [
             'index' => [
                 'create-btn' => 'Tạo Kho hàng Source',
                 'title' => 'Kho hàng',
+
                 'datagrid' => [
                     'active' => 'Hoạt động',
                     'code' => 'Mã',
@@ -3536,6 +3838,7 @@ return [
                     'status' => 'Trạng thái',
                 ],
             ],
+
             'create' => [
                 'add-title' => 'Thêm Kho hàng Source',
                 'address' => 'Địa chỉ nguồn',
@@ -3564,6 +3867,7 @@ return [
                 'street' => 'Đường / Phố',
                 'title' => 'Nguồn kho hàng',
             ],
+
             'edit' => [
                 'back-btn' => 'Quay lại',
                 'city' => 'Thành phố',
@@ -3591,18 +3895,21 @@ return [
                 'street' => 'Đường / Phố',
                 'title' => 'Chỉnh sửa Kho hàng Sources',
             ],
+
             'create-success' => 'Tạo Kho hàng Source thành công.',
             'delete-failed' => 'Xóa nguồn kho thất bại',
             'delete-success' => 'Xóa Kho hàng Sources thành công.',
             'last-delete-error' => 'Không thể xóa nguồn kho cuối cùng.',
             'update-success' => 'Cập nhật Kho hàng Sources thành công.',
         ],
+
         'taxes' => [
             'categories' => [
                 'index' => [
                     'delete-warning' => 'Bạn có chắc chắn muốn xóa không?',
                     'tax-category' => 'Danh mục thuế',
                     'title' => 'Danh mục thuế',
+
                     'datagrid' => [
                         'actions' => 'Hành động',
                         'code' => 'Mã',
@@ -3611,6 +3918,7 @@ return [
                         'id' => 'ID',
                         'name' => 'Tên',
                     ],
+
                     'create' => [
                         'add-tax-rates' => 'Thêm Mức thuế suất',
                         'code' => 'Mã',
@@ -3623,20 +3931,24 @@ return [
                         'tax-rates' => 'Mức thuế suất',
                         'title' => 'Tạo Thuế Category',
                     ],
+
                     'edit' => [
                         'title' => 'Chỉnh sửa Thuế Danh mục',
                     ],
+
                     'create-success' => 'Tạo Thuế category thành công.',
                     'delete-failed' => 'Xóa danh mục thuế thất bại.',
                     'delete-success' => 'Xóa Thuế category thành công.',
                     'update-success' => 'Cập nhật Thuế category thành công.',
                 ],
             ],
+
             'rates' => [
                 'index' => [
                     'button-title' => 'Tạo Thuế Rate',
                     'tax-rate' => 'Mức thuế suất (%)',
                     'title' => 'Mức thuế suất',
+
                     'datagrid' => [
                         'country' => 'Quốc gia',
                         'delete' => 'Xóa',
@@ -3650,6 +3962,7 @@ return [
                         'zip-to' => 'Mã bưu chính đến',
                     ],
                 ],
+
                 'create' => [
                     'back-btn' => 'Quay lại',
                     'country' => 'Quốc gia',
@@ -3667,6 +3980,7 @@ return [
                     'zip-from' => 'Mã bưu chính từ',
                     'zip-to' => 'Mã bưu chính đến',
                 ],
+
                 'edit' => [
                     'back-btn' => 'Quay lại',
                     'country' => 'Quốc gia',
@@ -3682,12 +3996,14 @@ return [
                     'zip-from' => 'Mã bưu chính từ',
                     'zip-to' => 'Mã bưu chính đến',
                 ],
+
                 'create-success' => 'Tạo Thuế rate thành công.',
                 'delete-failed' => 'Xóa mức thuế thất bại',
                 'delete-success' => 'Xóa Thuế rate thành công.',
                 'update-success' => 'Đã cập nhật thuế suất thành công',
             ],
         ],
+
         'channels' => [
             'index' => [
                 'create-btn' => 'Tạo Kênh bán hàng',
@@ -3695,6 +4011,7 @@ return [
                 'delete-success' => 'Xóa Kênh bán hàng thành công.',
                 'last-delete-error' => 'Không thể xóa kênh bán hàng cuối cùng.',
                 'title' => 'Kênh bán hàng',
+
                 'datagrid' => [
                     'code' => 'Mã',
                     'delete' => 'Xóa',
@@ -3704,6 +4021,7 @@ return [
                     'name' => 'Tên',
                 ],
             ],
+
             'create' => [
                 'allowed-ips' => 'Các IP được phép',
                 'cancel' => 'Quay lại',
@@ -3742,6 +4060,7 @@ return [
                 'theme' => 'Giao diện',
                 'title' => 'Tạo Kênh bán hàng',
             ],
+
             'edit' => [
                 'allowed-ips' => 'Các IP được phép',
                 'back-btn' => 'Quay lại',
@@ -3777,11 +4096,13 @@ return [
                 'update-success' => 'Đã cập nhật kênh bán thành công',
             ],
         ],
+
         'users' => [
             'index' => [
                 'admin' => 'Quản trị viên',
                 'title' => 'Quản trị viên',
                 'user' => 'Người dùng',
+
                 'create' => [
                     'confirm-password' => 'Xác nhận mật khẩu',
                     'email' => 'Email',
@@ -3793,6 +4114,7 @@ return [
                     'title' => 'Tạo User',
                     'upload-image-info' => 'Tải lên a Profile Hình ảnh (110px X 110px) in PNG or JPG Format',
                 ],
+
                 'datagrid' => [
                     'actions' => 'Hành động',
                     'active' => 'Hoạt động',
@@ -3805,10 +4127,12 @@ return [
                     'role' => 'Vai trò',
                     'status' => 'Trạng thái',
                 ],
+
                 'edit' => [
                     'title' => 'Chỉnh sửa User',
                 ],
             ],
+
             'edit' => [
                 'back-btn' => 'Quay lại',
                 'confirm-password' => 'Xác nhận mật khẩu',
@@ -3821,6 +4145,7 @@ return [
                 'status' => 'Trạng thái',
                 'title' => 'Chỉnh sửa User',
             ],
+
             'activate-warning' => 'Tài khoản của bạn chưa được kích hoạt, vui lòng liên hệ quản trị viên.',
             'cannot-change' => 'Không thể thay đổi người dùng này',
             'create-success' => 'Tạo User thành công.',
@@ -3835,10 +4160,12 @@ return [
             'update-success' => 'Cập nhật User thành công.',
             'user-not-manageable' => 'Bạn không thể thay đổi người dùng có vai trò chứa quyền mà bạn không sở hữu.',
         ],
+
         'roles' => [
             'index' => [
                 'create-btn' => 'Tạo Role',
                 'title' => 'Phân quyền (Roles)',
+
                 'datagrid' => [
                     'all' => 'Tất cả',
                     'custom' => 'Tùy chỉnh',
@@ -3849,6 +4176,7 @@ return [
                     'permission-type' => 'Loại phân quyền',
                 ],
             ],
+
             'create' => [
                 'access-control' => 'Kiểm soát truy cập',
                 'all' => 'Tất cả',
@@ -3862,6 +4190,7 @@ return [
                 'search-permissions' => 'Tìm kiếm permissions',
                 'title' => 'Tạo Role',
             ],
+
             'edit' => [
                 'access-control' => 'Kiểm soát truy cập',
                 'all' => 'Tất cả',
@@ -3874,6 +4203,7 @@ return [
                 'save-btn' => 'Lưu Role',
                 'title' => 'Chỉnh sửa Role',
             ],
+
             'being-used' => 'Vai trò này đang được gán cho người dùng quản trị',
             'create-success' => 'Tạo Vai trò phân quyền thành công.',
             'delete-failed' => 'Xóa vai trò thất bại',
@@ -3882,6 +4212,7 @@ return [
             'permissions-not-grantable' => 'Bạn không thể cấp các quyền mà bạn không sở hữu.',
             'update-success' => 'Cập nhật Vai trò phân quyền is thành công.',
         ],
+
         'sales' => [
             'index' => [
                 'abandoned-carts' => 'Giỏ hàng bị bỏ rơi',
@@ -3928,6 +4259,7 @@ return [
                 'view-details' => 'Xem Details',
             ],
         ],
+
         'customers' => [
             'index' => [
                 'all-channels' => 'Tất cả kênh bán',
@@ -3952,6 +4284,7 @@ return [
                 'view-details' => 'Xem Details',
             ],
         ],
+
         'products' => [
             'index' => [
                 'all-channels' => 'Tất cả kênh bán',
@@ -3984,6 +4317,7 @@ return [
                 'view-details' => 'Xem Details',
             ],
         ],
+
         'view' => [
             'all-channels' => 'Tất cả kênh bán',
             'back-btn' => 'Quay lại',
@@ -3996,11 +4330,13 @@ return [
             'start-date' => 'Ngày bắt đầu',
             'year' => 'Năm',
         ],
+
         'empty' => [
             'info' => 'Không có dữ liệu cho khoảng thời gian đã chọn',
             'title' => 'Không có dữ liệu',
         ],
     ],
+
     'configuration' => [
         'index' => [
             'back-btn' => 'Quay lại',
@@ -4014,27 +4350,33 @@ return [
             'select-country' => 'Chọn Quốc gia',
             'select-state' => 'Chọn Tỉnh / Thành phố',
             'title' => 'Cấu hình',
+
             'general' => [
                 'info' => 'Cài đặt toàn cửa hàng về đơn vị, nội dung, thiết kế, tỷ giá, sitemap và GDPR.',
                 'title' => 'Thông tin chung',
+
                 'general' => [
                     'info' => 'Cài đặt đơn vị đo lường và thanh điều hướng (breadcrumbs).',
                     'title' => 'Thông tin chung',
+
                     'unit-options' => [
                         'info' => 'Thiết lập units options.',
                         'title' => 'Tùy chọn đơn vị',
                         'title-info' => 'Cấu hình weight in pounds (lbs) or kilograms (kgs).',
                         'weight-unit' => 'Đơn vị khối lượng',
                     ],
+
                     'breadcrumbs' => [
                         'shop' => 'Thanh điều hướng cửa hàng',
                         'title' => 'Thanh điều hướng',
                         'title-info' => 'Bật hoặc tắt thanh điều hướng đường dẫn trong cửa hàng.',
                     ],
                 ],
+
                 'content' => [
                     'info' => 'Ưu đãi trên đầu trang, bản quyền, kịch bản tùy biến.',
                     'title' => 'Nội dung',
+
                     'header-offer' => [
                         'title' => 'Tiêu đề ưu đãi đầu trang',
                         'title-info' => 'Cấu hình Header Offer Title with offer title, redirection title, and redirection link.',
@@ -4042,14 +4384,17 @@ return [
                         'redirection-title' => 'Tiêu đề chuyển hướng',
                         'redirection-link' => 'Liên kết chuyển hướng',
                     ],
+
                     'copyright-content' => [
                         'title' => 'Nội dung bản quyền',
                         'info' => 'Dòng bản quyền hiển thị ở chân trang cửa hàng.',
                     ],
+
                     'speculation-rules' => [
                         'enable-speculation' => 'Bật quy tắc phỏng đoán (Speculation Rules)',
                         'info' => 'Cấu hình cài đặt for enabling or disabling automated speculation logic.',
                         'title' => 'Quy tắc phỏng đoán (Speculation Rules)',
+
                         'prerender' => [
                             'conservative' => 'Thận trọng',
                             'eager' => 'Nhanh chóng (Eager)',
@@ -4063,6 +4408,7 @@ return [
                             'info' => 'Thiết lập speculation quy tắc trạng thái.',
                             'moderate' => 'Trung bình',
                         ],
+
                         'prefetch' => [
                             'conservative' => 'Thận trọng',
                             'eager' => 'Nhanh chóng (Eager)',
@@ -4077,6 +4423,7 @@ return [
                             'moderate' => 'Trung bình',
                         ],
                     ],
+
                     'custom-scripts' => [
                         'custom-css' => 'CSS tùy chỉnh',
                         'custom-javascript' => 'JavaScript tùy chỉnh',
@@ -4084,15 +4431,18 @@ return [
                         'title-info' => 'CSS và JavaScript được thêm vào mọi trang của cửa hàng.',
                     ],
                 ],
+
                 'design' => [
                     'info' => 'Logo, favicon quản trị và cách danh mục menu hiển thị ngoài cửa hàng.',
                     'title' => 'Thiết kế',
+
                     'admin-logo' => [
                         'favicon' => 'Biểu tượng trang (Favicon)',
                         'logo-image' => 'Hình ảnh Logo',
                         'title' => 'Logo trang quản trị',
                         'title-info' => 'Logo và favicon hiển thị trong trang quản trị và email gửi quản trị viên.',
                     ],
+
                     'menu-category' => [
                         'default' => 'Menu mặc định',
                         'info' => 'Cài đặt này kiểm soát hiển thị danh mục trên menu đầu trang. Bạn có thể chọn chỉ hiện danh mục cha hoặc tất cả danh mục con.',
@@ -4103,14 +4453,17 @@ return [
                         'title' => 'Chế độ xem danh mục Menu',
                     ],
                 ],
+
                 'gdpr' => [
                     'title' => 'GDPR',
                     'info' => 'Thông báo cookie, danh mục đồng ý và thỏa thuận quyền riêng tư hiển thị cho khách hàng.',
+
                     'settings' => [
                         'title' => 'Cài đặt tuân thủ GDPR',
                         'info' => 'Bật hoặc tắt tính năng GDPR cho kênh này.',
                         'enabled' => 'Bật GDPR',
                     ],
+
                     'agreement' => [
                         'title' => 'Thỏa thuận GDPR',
                         'info' => 'Quản lý customer consent under GDPR regulations. Enable agreement requirements for data collection and Đang xử lý.',
@@ -4118,6 +4471,7 @@ return [
                         'checkbox-label' => 'Nhãn hộp kiểm đồng ý',
                         'content' => 'Nội dung thỏa thuận',
                     ],
+
                     'cookie' => [
                         'bottom-left' => 'Dưới cùng bên trái',
                         'bottom-right' => 'Dưới cùng bên phải',
@@ -4131,6 +4485,7 @@ return [
                         'top-left' => 'Trên cùng bên trái',
                         'top-right' => 'Trên cùng bên phải',
                     ],
+
                     'cookie-consent' => [
                         'title' => 'Quản lý Your Cookie Preferences',
                         'info' => 'Kiểm soát cách sử dụng dữ liệu bằng cách chọn cài đặt cookie ưa thích của bạn.',
@@ -4141,9 +4496,11 @@ return [
                         'targeting-advertising' => 'Mục tiêu & Quảng cáo',
                     ],
                 ],
+
                 'exchange-rates' => [
                     'info' => 'Cấu hình exchange rate API services and credentials.',
                     'title' => 'Tỷ giá hối đoái',
+
                     'settings' => [
                         'default-service' => 'Dịch vụ mặc định',
                         'exchange-rates-api' => 'API tỷ giá hối đoái',
@@ -4151,16 +4508,19 @@ return [
                         'title' => 'Cài đặt chung',
                         'title-info' => 'Chọn the Mặc định exchange rate service to use for automatic Tiền tệ rate updates.',
                     ],
+
                     'fixer' => [
                         'api-key' => 'Khóa API',
                         'title' => 'Fixer API',
                         'title-info' => 'Nhập your Fixer.io API key for automatic exchange rate updates.',
                     ],
+
                     'exchange-rates-api-section' => [
                         'api-key' => 'Khóa API',
                         'title' => 'API tỷ giá hối đoái',
                         'title-info' => 'Nhập your ExchangeRate-API key for automatic exchange rate updates (https://www.exchangerate-api.com).',
                     ],
+
                     'schedule' => [
                         'daily' => 'Hàng ngày',
                         'enabled' => 'Bật',
@@ -4172,14 +4532,17 @@ return [
                         'weekly' => 'Hàng tuần',
                     ],
                 ],
+
                 'sitemap' => [
                     'info' => 'Tạo sơ đồ trang web và giới hạn tệp.',
                     'title' => 'Sơ đồ trang web (Sitemap)',
+
                     'settings' => [
                         'enabled' => 'Bật',
                         'info' => 'Bật hoặc tắt sơ đồ trang web để cải thiện SEO và trải nghiệm người dùng.',
                         'title' => 'Cài đặt',
                     ],
+
                     'file-limits' => [
                         'info' => 'Số lượng URL tối đa ghi trong một tệp sitemap trước khi tạo tệp mới.',
                         'max-file-size' => 'Dung lượng tệp tối đa',
@@ -4188,65 +4551,80 @@ return [
                     ],
                 ],
             ],
+
             'magic-ai' => [
                 'info' => 'Cấu hình Magic AI cài đặt, providers, and features.',
                 'title' => 'Trí tuệ nhân tạo (Magic AI)',
+
                 'general' => [
                     'info' => 'Cài đặt chung cho Magic AI.',
                     'title' => 'Thông tin chung',
+
                     'settings' => [
                         'enabled' => 'Bật',
                         'title' => 'Cài đặt',
                         'title-info' => 'Bật hoặc tắt Magic AI trên toàn bộ ứng dụng của bạn.',
                     ],
                 ],
+
                 'providers' => [
                     'api-key' => 'Khóa API',
                     'info' => 'Cấu hình API keys for your AI providers.',
                     'title' => 'Nhà cung cấp',
+
                     'openai' => [
                         'title' => 'OpenAI',
                         'title-info' => 'Cấu hình your OpenAI API credentials.',
                     ],
+
                     'anthropic' => [
                         'title' => 'Anthropic',
                         'title-info' => 'Cấu hình your Anthropic API credentials.',
                     ],
+
                     'gemini' => [
                         'title' => 'Gemini',
                         'title-info' => 'Cấu hình your Google Gemini API credentials.',
                     ],
+
                     'groq' => [
                         'title' => 'Groq',
                         'title-info' => 'Cấu hình your Groq API credentials.',
                     ],
+
                     'xai' => [
                         'title' => 'xAI',
                         'title-info' => 'Cấu hình your xAI API credentials.',
                     ],
+
                     'deepseek' => [
                         'title' => 'DeepSeek',
                         'title-info' => 'Cấu hình your DeepSeek API credentials.',
                     ],
+
                     'mistral' => [
                         'title' => 'Mistral',
                         'title-info' => 'Cấu hình your Mistral API credentials.',
                     ],
+
                     'ollama' => [
                         'title' => 'Ollama',
                         'title-info' => 'Cấu hình your Ollama connection cài đặt.',
                         'url' => 'URL cơ sở (Base URL)',
                     ],
                 ],
+
                 'admin-features' => [
                     'info' => 'Bật và cấu hình các tính năng AI cho bảng quản trị.',
                     'title' => 'Tính năng quản trị AI',
+
                     'text-generation' => [
                         'enabled' => 'Bật',
                         'providers' => 'Nhà cung cấp',
                         'title' => 'Tạo nội dung văn bản',
                         'title-info' => 'Bật tính năng tạo văn bản bằng AI trong trình soạn thảo WYSIWYG ở trang quản trị.',
                     ],
+
                     'image-generation' => [
                         'enabled' => 'Bật',
                         'providers' => 'Nhà cung cấp',
@@ -4254,21 +4632,25 @@ return [
                         'title-info' => 'Bật tính năng tạo hình ảnh bằng AI cho sản phẩm và nội dung.',
                     ],
                 ],
+
                 'storefront-features' => [
                     'info' => 'Bật và cấu hình các tính năng AI cho cửa hàng ngoài.',
                     'title' => 'Tính năng ngoài cửa hàng',
+
                     'image-search' => [
                         'enabled' => 'Bật',
                         'model' => 'Mô hình (Model)',
                         'title' => 'Tìm kiếm sản phẩm bằng ảnh với AI',
                         'title-info' => 'Sử dụng thị giác AI để phân tích hình ảnh tải lên và trích xuất từ khóa tìm kiếm sản phẩm ngoài cửa hàng.',
                     ],
+
                     'review-translation' => [
                         'enabled' => 'Bật',
                         'model' => 'Mô hình (Model)',
                         'title' => 'Dịch đánh giá',
                         'title-info' => 'Cho phép khách hàng dịch đánh giá sang ngôn ngữ của họ trên cửa hàng.',
                     ],
+
                     'checkout-message' => [
                         'enabled' => 'Bật',
                         'model' => 'Mô hình (Model)',
@@ -4277,12 +4659,15 @@ return [
                     ],
                 ],
             ],
+
             'catalog' => [
                 'info' => 'Cài đặt cho sản phẩm, dữ liệu có cấu trúc và kho hàng.',
                 'title' => 'Danh mục sản phẩm',
+
                 'products' => [
                     'info' => 'Trang sản phẩm, giỏ hàng, tìm kiếm, kích thước ảnh, đánh giá và chia sẻ.',
                     'title' => 'Sản phẩm',
+
                     'settings' => [
                         'compare-options' => 'Tùy chọn so sánh sản phẩm',
                         'image-search-option' => 'Tùy chọn tìm kiếm bằng hình ảnh',
@@ -4290,6 +4675,7 @@ return [
                         'title-info' => 'Bật hoặc tắt tính năng so sánh sản phẩm và tìm kiếm bằng hình ảnh.',
                         'wishlist-options' => 'Tùy chọn danh sách yêu thích',
                     ],
+
                     'search' => [
                         'admin-mode' => 'Chế độ tìm kiếm quản trị',
                         'admin-mode-info' => 'Tìm kiếm tổng thể và datagrid trong quản trị sẽ dựa trên công cụ tìm kiếm đã chọn.',
@@ -4305,23 +4691,27 @@ return [
                         'title' => 'Tìm kiếm',
                         'title-info' => 'Chọn giữa Database và Elasticsearch cho tìm kiếm sản phẩm. Khuyên dùng Elasticsearch nếu có lượng lớn sản phẩm.',
                     ],
+
                     'guest-checkout' => [
                         'allow-guest-checkout' => 'Cho phép khách vãng lai thanh toán',
                         'allow-guest-checkout-hint' => 'Gợi ý: Nếu bật, tùy chọn này có thể cấu hình riêng cho từng sản phẩm.',
                         'title' => 'Thanh toán không cần đăng nhập',
                         'title-info' => 'Thanh toán khách vãng lai cho phép mua hàng mà không cần tạo tài khoản, giúp quy trình nhanh chóng và thuận tiện.',
                     ],
+
                     'product-view-page' => [
                         'allow-no-of-related-products' => 'Số lượng sản phẩm liên quan tối đa',
                         'allow-no-of-up-sells-products' => 'Số lượng sản phẩm bán thêm tối đa',
                         'title' => 'Cấu hình trang chi tiết sản phẩm',
                         'title-info' => 'Số lượng sản phẩm liên quan và bán thêm hiển thị trên trang sản phẩm.',
                     ],
+
                     'cart-view-page' => [
                         'allow-no-of-cross-sells-products' => 'Số lượng sản phẩm bán chéo tối đa',
                         'title' => 'Cấu hình trang giỏ hàng',
                         'title-info' => 'Số lượng sản phẩm bán chéo hiển thị trên trang giỏ hàng.',
                     ],
+
                     'storefront' => [
                         'buy-now-button-display' => 'Cho phép khách hàng mua ngay sản phẩm',
                         'cheapest-first' => 'Giá thấp đến cao',
@@ -4339,6 +4729,7 @@ return [
                         'title' => 'Cửa hàng ngoài (Storefront)',
                         'title-info' => 'Cách sắp xếp và hiển thị sản phẩm trên trang danh mục và tìm kiếm.',
                     ],
+
                     'small-image' => [
                         'height' => 'Chiều cao',
                         'placeholder' => 'Ảnh giữ chỗ kích thước nhỏ',
@@ -4346,6 +4737,7 @@ return [
                         'title-info' => 'Kích thước ảnh sản phẩm nhỏ và ảnh giữ chỗ mặc định.',
                         'width' => 'Chiều rộng',
                     ],
+
                     'medium-image' => [
                         'height' => 'Chiều cao',
                         'placeholder' => 'Ảnh giữ chỗ kích thước vừa',
@@ -4353,6 +4745,7 @@ return [
                         'title-info' => 'Kích thước ảnh sản phẩm vừa và ảnh giữ chỗ mặc định.',
                         'width' => 'Chiều rộng',
                     ],
+
                     'large-image' => [
                         'height' => 'Chiều cao',
                         'placeholder' => 'Ảnh giữ chỗ kích thước lớn',
@@ -4360,6 +4753,7 @@ return [
                         'title-info' => 'Kích thước ảnh sản phẩm lớn và ảnh giữ chỗ mặc định.',
                         'width' => 'Chiều rộng',
                     ],
+
                     'review' => [
                         'allow-customer-review' => 'Cho phép khách hàng đánh giá',
                         'allow-guest-review' => 'Cho phép khách vãng lai đánh giá',
@@ -4370,12 +4764,14 @@ return [
                         'title' => 'Đánh giá',
                         'title-info' => 'Đối tượng được đánh giá sản phẩm và cách hiển thị đánh giá trên trang sản phẩm.',
                     ],
+
                     'attribute' => [
                         'file-upload-size' => 'Dung lượng tệp tải lên cho phép (KB)',
                         'image-upload-size' => 'Dung lượng ảnh tải lên cho phép (KB)',
                         'title' => 'Thuộc tính',
                         'title-info' => 'Dung lượng tệp và ảnh tối đa được phép tải lên.',
                     ],
+
                     'social-share' => [
                         'title-info' => 'Chọn which share buttons appear on the sản phẩm page, and the message they carry.',
                         'title' => 'Chia sẻ mạng xã hội',
@@ -4391,9 +4787,11 @@ return [
                         'enable-share-email' => 'Bật chia sẻ qua Email?',
                     ],
                 ],
+
                 'rich-snippets' => [
                     'info' => 'Dữ liệu có cấu trúc thêm vào trang cửa hàng cho công cụ tìm kiếm.',
                     'title' => 'Dữ liệu có cấu trúc (Rich Snippets)',
+
                     'products' => [
                         'enable' => 'Kích hoạt',
                         'show-categories' => 'Hiển thị danh mục',
@@ -4406,6 +4804,7 @@ return [
                         'title' => 'Sản phẩm',
                         'title-info' => 'Chọn which sản phẩm details are included in the structured data.',
                     ],
+
                     'categories' => [
                         'enable' => 'Kích hoạt',
                         'show-search-input-field' => 'Hiển thị ô tìm kiếm',
@@ -4413,9 +4812,11 @@ return [
                         'title-info' => 'Thêm category structured data to storefront Trang tĩnh so Tìm kiếm engines can read it.',
                     ],
                 ],
+
                 'inventory' => [
                     'title' => 'Kho hàng',
                     'title-info' => 'Cấu hình kho hàng cài đặt to allow back đơn hàng and define the out-of-stock threshold.',
+
                     'product-stock-options' => [
                         'allow-back-orders' => 'Cho phép đặt hàng khi hết hàng (Backorders)',
                         'max-qty-allowed-in-cart' => 'Số lượng tối đa cho phép trong giỏ hàng',
@@ -4426,12 +4827,15 @@ return [
                     ],
                 ],
             ],
+
             'customer' => [
                 'info' => 'Cài đặt cho địa chỉ, captcha và tài khoản khách hàng.',
                 'title' => 'Khách hàng',
+
                 'address' => [
                     'info' => 'Thiết lập country, state, zip and lines in a street địa chỉ.',
                     'title' => 'Địa chỉ',
+
                     'requirements' => [
                         'city' => 'Thành phố',
                         'country' => 'Quốc gia',
@@ -4440,15 +4844,18 @@ return [
                         'title-info' => 'Những trường địa chỉ bắt buộc khách hàng phải điền.',
                         'zip' => 'Zip',
                     ],
+
                     'information' => [
                         'street-lines' => 'Số dòng cho trường địa chỉ đường/phố',
                         'title' => 'Thông tin',
                         'title-info' => 'Số dòng địa chỉ hiển thị trên biểu mẫu.',
                     ],
                 ],
+
                 'captcha' => [
                     'info' => 'Khóa và trạng thái Google reCAPTCHA Enterprise.',
                     'title' => 'Google Captcha',
+
                     'credentials' => [
                         'api-key' => 'Khóa API',
                         'api-key-info' => 'Sau khi tạo dự án trên Google Cloud, tạo khóa API tại mục Thông tin xác thực trong APIs & Services.',
@@ -4463,24 +4870,29 @@ return [
                         'title' => 'Thông tin xác thực',
                         'title-info' => 'Thông tin xác thực Google reCAPTCHA Enterprise và ngưỡng điểm tối thiểu để chấp nhận yêu cầu.',
                     ],
+
                     'validations' => [
                         'captcha' => 'Đã xảy ra sự cố! Vui lòng thử lại.',
                         'required' => 'Vui lòng chọn CAPTCHA',
                     ],
                 ],
+
                 'settings' => [
                     'settings-info' => 'Thiết lập wishlist, login redirect, new account options, newsletter, email verification and social login.',
                     'title' => 'Cài đặt',
+
                     'login-as-customer' => [
                         'allow-option' => 'Cho phép quản trị viên đăng nhập với tư cách khách hàng',
                         'title' => 'Đăng nhập với tư cách khách hàng',
                         'title-info' => 'Bật tính năng “Đăng nhập với tư cách khách hàng”.',
                     ],
+
                     'wishlist' => [
                         'allow-option' => 'Bật tính năng danh sách yêu thích',
                         'title' => 'Danh sách yêu thích',
                         'title-info' => 'Bật hoặc tắt tính năng danh sách yêu thích.',
                     ],
+
                     'login-options' => [
                         'account' => 'Tài khoản',
                         'home' => 'Trang chủ',
@@ -4488,11 +4900,13 @@ return [
                         'title' => 'Tùy chọn đăng nhập',
                         'title-info' => 'Cấu hình login options to determine the redirect page for khách hàng after login.',
                     ],
+
                     'create-new-account-option' => [
                         'news-letter' => 'Cho phép nhận bản tin',
                         'news-letter-info' => 'Bật tùy chọn đăng ký nhận tin tại trang đăng ký tài khoản.',
                         'title' => 'Tạo New Account Options',
                         'title-info' => 'Thiết lập options for new accounts, including assigning a default khách hàng group and enabling the newsletter subscription option during sign-up.',
+
                         'default-group' => [
                             'general' => 'Thông tin chung',
                             'guest' => 'Khách vãng lai',
@@ -4501,90 +4915,113 @@ return [
                             'wholesale' => 'Bán buôn / Khách sỉ',
                         ],
                     ],
+
                     'newsletter' => [
                         'subscription' => 'Cho phép đăng ký nhận tin',
                         'subscription-info' => 'Hiển thị biểu mẫu đăng ký nhận tin ở chân trang cửa hàng.',
                         'title' => 'Đăng ký nhận tin',
                         'title-info' => 'Đăng ký nhận bản tin ngoài cửa hàng.',
                     ],
+
                     'email' => [
                         'email-verification' => 'Bật xác minh email khi đăng ký',
                         'title' => 'Xác minh email',
                         'title-info' => 'Yêu cầu khách hàng mới xác nhận địa chỉ email trước khi đăng nhập.',
                     ],
+
                     'social-login' => [
                         'title' => 'Đăng nhập mạng xã hội',
                         'info' => 'Cho phép khách đăng nhập bằng tài khoản mạng xã hội bên ngoài.',
+
                         'google' => [
                             'enable-google' => 'Bật đăng nhập Google',
+
                             'client-id' => [
                                 'title' => 'Mã khách hàng (Client ID)',
                                 'title-info' => 'Mã định danh duy nhất do Google cung cấp khi tạo ứng dụng OAuth.',
                             ],
+
                             'client-secret' => [
                                 'title' => 'Khóa bí mật (Client Secret)',
                                 'title-info' => 'Khóa bí mật của ứng dụng Google OAuth.',
                             ],
+
                             'redirect' => [
                                 'title' => 'URL chuyển hướng',
                                 'title-info' => 'URL chuyển hướng sau khi xác thực với Google.',
                             ],
                         ],
+
                         'facebook' => [
                             'enable-facebook' => 'Bật đăng nhập Facebook',
+
                             'client-id' => [
                                 'title' => 'Mã khách hàng (Client ID)',
                                 'title-info' => 'App ID do Facebook cung cấp khi tạo ứng dụng trên Facebook Developer Console.',
                             ],
+
                             'client-secret' => [
                                 'title' => 'Khóa bí mật (Client Secret)',
                                 'title-info' => 'App Secret của ứng dụng Facebook. Hãy giữ bảo mật.',
                             ],
+
                             'redirect' => [
                                 'title' => 'URL chuyển hướng',
                                 'title-info' => 'URL chuyển hướng sau khi xác thực với Facebook.',
                             ],
                         ],
+
                         'github' => [
                             'enable-github' => 'Bật đăng nhập GitHub',
+
                             'client-id' => [
                                 'title' => 'Mã khách hàng (Client ID)',
                                 'title-info' => 'Mã định danh duy nhất do GitHub cung cấp khi tạo ứng dụng OAuth.',
                             ],
+
                             'client-secret' => [
                                 'title' => 'Khóa bí mật (Client Secret)',
                                 'title-info' => 'Khóa bí mật của ứng dụng GitHub OAuth.',
                             ],
+
                             'redirect' => [
                                 'title' => 'URL chuyển hướng',
                                 'title-info' => 'URL chuyển hướng sau khi xác thực với GitHub.',
                             ],
                         ],
+
                         'linkedin' => [
                             'enable-linkedin' => 'Bật đăng nhập LinkedIn',
+
                             'client-id' => [
                                 'title' => 'Mã khách hàng (Client ID)',
                                 'title-info' => 'Mã định danh duy nhất do LinkedIn cung cấp khi tạo ứng dụng OAuth.',
                             ],
+
                             'client-secret' => [
                                 'title' => 'Khóa bí mật (Client Secret)',
                                 'title-info' => 'Khóa bí mật của ứng dụng LinkedIn OAuth.',
                             ],
+
                             'redirect' => [
                                 'title' => 'URL chuyển hướng',
                                 'title-info' => 'URL chuyển hướng sau khi xác thực với LinkedIn.',
                             ],
                         ],
+
                         'twitter' => [
                             'enable-twitter' => 'Bật đăng nhập X (Twitter)',
+
                             'client-id' => [
                                 'title' => 'Mã khách hàng (Client ID)',
                                 'title-info' => 'Mã định danh duy nhất do X (Twitter) cung cấp khi tạo ứng dụng OAuth.',
                             ],
+
                             'client-secret' => [
                                 'title' => 'Khóa bí mật (Client Secret)',
                                 'title-info' => 'Khóa bí mật của ứng dụng X (Twitter) OAuth.',
                             ],
+
                             'redirect' => [
                                 'title' => 'URL chuyển hướng',
                                 'title-info' => 'URL chuyển hướng sau khi xác thực với X (Twitter).',
@@ -4593,9 +5030,11 @@ return [
                     ],
                 ],
             ],
+
             'email' => [
                 'info' => 'Trình gửi thư, thông tin người gửi và thông báo cửa hàng gửi đi.',
                 'title' => 'Email',
+
                 'smtp' => [
                     'brevo-api-key' => 'Khóa API Brevo',
                     'brevo-api-key-info' => 'Tạo a v3 API key in your Brevo account under SMTP & API.',
@@ -4614,6 +5053,7 @@ return [
                     'title' => 'Trình gửi thư (Mail Driver)',
                     'username' => 'Tên người dùng',
                 ],
+
                 'email-settings' => [
                     'admin-email' => 'Địa chỉ Email quản trị',
                     'admin-email-tip' => 'Tất cả thông báo quản trị cho kênh này sẽ được gửi đến địa chỉ này.',
@@ -4632,6 +5072,7 @@ return [
                     'title' => 'Cài đặt Email',
                     'title-info' => 'Tên và địa chỉ cửa hàng dùng để gửi email và hiển thị ở chân trang.',
                 ],
+
                 'notifications' => [
                     'cancel-order' => 'Gửi thông báo cho khách hàng sau khi hủy đơn hàng',
                     'cancel-order-mail-to-admin' => 'Gửi email thông báo cho quản trị viên khi hủy đơn hàng',
@@ -4653,12 +5094,15 @@ return [
                     'verification' => 'Gửi email xác thực sau khi khách hàng đăng ký',
                 ],
             ],
+
             'sales' => [
                 'info' => 'Cài đặt cho vận chuyển, thanh toán, đơn hàng, hóa đơn, thuế, thanh toán và đổi trả.',
                 'title' => 'Bán hàng',
+
                 'shipping-setting' => [
                     'info' => 'Địa chỉ xuất phát của các đơn hàng.',
                     'title' => 'Cài đặt vận chuyển',
+
                     'origin' => [
                         'bank-details' => 'Thông tin tài khoản ngân hàng',
                         'city' => 'Thành phố',
@@ -4673,9 +5117,11 @@ return [
                         'zip' => 'Zip',
                     ],
                 ],
+
                 'shipping-methods' => [
                     'info' => 'Các phương thức vận chuyển được cung cấp khi thanh toán.',
                     'title' => 'Phương thức vận chuyển',
+
                     'free-shipping' => [
                         'description' => 'Mô tả',
                         'page-title' => 'Miễn phí vận chuyển',
@@ -4683,6 +5129,7 @@ return [
                         'title' => 'Tiêu đề',
                         'title-info' => 'Phương thức vận chuyển miễn phí.',
                     ],
+
                     'flat-rate-shipping' => [
                         'description' => 'Mô tả',
                         'page-title' => 'Vận chuyển đồng giá (Flat Rate)',
@@ -4697,6 +5144,7 @@ return [
                         ],
                     ],
                 ],
+
                 'payment-methods' => [
                     'accepted-currencies' => 'Các loại tiền tệ chấp nhận',
                     'accepted-currencies-info' => 'Thêm Tiền tệ Mã comma separated e.g. USD,INR,...',
@@ -4781,14 +5229,17 @@ return [
                     'webhook-test-secret' => 'Khóa ký Webhook thử nghiệm',
                     'webhook-test-secret-info' => 'Khóa ký Webhook của Stripe trong chế độ thử nghiệm.',
                 ],
+
                 'order-settings' => [
                     'info' => 'Thử lại tạo đơn, mã đơn, giá trị đơn hàng tối thiểu và đặt lại.',
                     'title' => 'Cài đặt đơn hàng',
+
                     'order-creation' => [
                         'info' => 'Cấu hình đơn hàng creation retry attempts when errors occur during checkout.',
                         'max-retry-attempts' => 'Số lần thử lại tối đa',
                         'title' => 'Tạo đơn hàng',
                     ],
+
                     'order-number' => [
                         'generator' => 'Bộ tạo mã đơn hàng',
                         'info' => 'Cách định dạng và tạo mã đơn hàng.',
@@ -4797,6 +5248,7 @@ return [
                         'suffix' => 'Hậu tố mã đơn hàng',
                         'title' => 'Cài đặt mã đơn hàng',
                     ],
+
                     'minimum-order' => [
                         'description' => 'Mô tả',
                         'enable' => 'Kích hoạt',
@@ -4806,6 +5258,7 @@ return [
                         'minimum-order-amount' => 'Giá trị đơn hàng tối thiểu',
                         'title' => 'Cài đặt đơn hàng tối thiểu',
                     ],
+
                     'reorder' => [
                         'admin-reorder' => 'Quản trị viên đặt lại đơn hàng',
                         'admin-reorder-info' => 'Cho phép quản trị viên đặt lại đơn hàng từ bảng quản trị.',
@@ -4814,15 +5267,18 @@ return [
                         'shop-reorder-info' => 'Cho phép khách hàng đặt lại đơn hàng từ cửa hàng.',
                         'title' => 'Cho phép đặt lại đơn hàng',
                     ],
+
                     'stock-options' => [
                         'allow-back-orders' => 'Cho phép đặt hàng khi hết hàng',
                         'info' => 'Tùy chọn tồn kho cho sản phẩm.',
                         'title' => 'Tùy chọn tồn kho',
                     ],
                 ],
+
                 'invoice-settings' => [
                     'info' => 'Mã hóa đơn, điều khoản thanh toán, bản in PDF và nhắc nhở.',
                     'title' => 'Cài đặt hóa đơn',
+
                     'invoice-number' => [
                         'generator' => 'Tạo mã hóa đơn',
                         'info' => 'Cách định dạng và tạo mã hóa đơn.',
@@ -4831,6 +5287,7 @@ return [
                         'suffix' => 'Hậu tố mã hóa đơn',
                         'title' => 'Cài đặt mã hóa đơn',
                     ],
+
                     'payment-terms' => [
                         'due-duration' => 'Thời hạn thanh toán',
                         'due-duration-day' => ':due-duration Ngày',
@@ -4838,6 +5295,7 @@ return [
                         'info' => 'Thời hạn thanh toán sau khi hóa đơn được phát hành.',
                         'title' => 'Điều khoản thanh toán',
                     ],
+
                     'pdf-print-outs' => [
                         'footer-text' => 'Văn bản chân trang',
                         'footer-text-info' => 'Nhập text that will appear in the footer of the PDF.',
@@ -4850,6 +5308,7 @@ return [
                         'order-id-title' => 'Hiển thị mã đơn hàng trên tiêu đề',
                         'title' => 'Bản in PDF',
                     ],
+
                     'invoice-reminders' => [
                         'info' => 'Số lần gửi nhắc nhở thanh toán hóa đơn và khoảng cách giữa các lần.',
                         'interval-between-reminders' => 'Khoảng thời gian giữa các lần nhắc',
@@ -4857,9 +5316,11 @@ return [
                         'title' => 'Nhắc nhở thanh toán hóa đơn',
                     ],
                 ],
+
                 'taxes' => [
                     'title' => 'Thuế',
                     'title-info' => 'Danh mục thuế, cách tính thuế và cách hiển thị thuế.',
+
                     'categories' => [
                         'title' => 'Danh mục thuế',
                         'title-info' => 'Danh mục thuế áp dụng cho vận chuyển và mặc định cho sản phẩm mới.',
@@ -4867,6 +5328,7 @@ return [
                         'shipping' => 'Danh mục thuế vận chuyển',
                         'none' => 'Không có',
                     ],
+
                     'calculation' => [
                         'after-discount' => 'Sau chiết khấu',
                         'apply-tax-on' => 'Áp dụng thuế lên',
@@ -4883,6 +5345,7 @@ return [
                         'title' => 'Cài đặt tính toán',
                         'title-info' => 'Cơ sở tính thuế và giá nhập vào đã bao gồm thuế hay chưa.',
                     ],
+
                     'default-destination-calculation' => [
                         'default-country' => 'Quốc gia mặc định',
                         'default-post-code' => 'Mã bưu điện mặc định',
@@ -4890,6 +5353,7 @@ return [
                         'title' => 'Tính toán điểm đến mặc định',
                         'title-info' => 'Địa chỉ dùng để tính thuế trước khi khách hàng nhập địa chỉ của họ.',
                     ],
+
                     'shopping-cart' => [
                         'show-tax-breakdown' => 'Hiển thị chi tiết thuế',
                         'show-tax-breakdown-info' => 'Hiển thị chi tiết thuế theo từng sản phẩm và mức thuế trong tóm tắt giỏ hàng.',
@@ -4902,6 +5366,7 @@ return [
                         'including-tax' => 'Đã gồm thuế',
                         'both' => 'Bao gồm cả gồm thuế và chưa thuế',
                     ],
+
                     'sales' => [
                         'title' => 'Cài đặt hiển thị đơn hàng, hóa đơn, hoàn tiền',
                         'title-info' => 'Cách hiển thị thuế trên đơn hàng, hóa đơn và hoàn tiền.',
@@ -4913,9 +5378,11 @@ return [
                         'both' => 'Bao gồm cả gồm thuế và chưa thuế',
                     ],
                 ],
+
                 'checkout' => [
                     'title' => 'Thanh toán',
                     'info' => 'Thanh toán khách, trang giỏ hàng, giỏ thu nhỏ và tóm tắt giỏ hàng.',
+
                     'shopping-cart' => [
                         'cart-page' => 'Trang giỏ hàng',
                         'cart-page-info' => 'Kiểm soát hiển thị trang giỏ hàng để nâng cao trải nghiệm mua sắm.',
@@ -4928,6 +5395,7 @@ return [
                         'info' => 'Thanh toán khách, trang giỏ hàng, sản phẩm bán chéo và ước tính vận chuyển.',
                         'title' => 'Giỏ hàng',
                     ],
+
                     'my-cart' => [
                         'display-item-quantities' => 'Hiển thị số lượng sản phẩm',
                         'display-number-in-cart' => 'Hiển thị số lượng mặt hàng trong giỏ',
@@ -4935,6 +5403,7 @@ return [
                         'summary' => 'Tóm tắt',
                         'title' => 'Giỏ hàng của tôi',
                     ],
+
                     'mini-cart' => [
                         'display-mini-cart' => 'Hiển thị giỏ hàng thu nhỏ (Mini Cart)',
                         'info' => 'Hiển thị giỏ hàng thu nhỏ và thông tin ưu đãi bên trong.',
@@ -4942,6 +5411,7 @@ return [
                         'title' => 'Giỏ hàng thu nhỏ (Mini Cart)',
                     ],
                 ],
+
                 'rma' => [
                     'afternoon' => 'Buổi chiều',
                     'all-products' => 'Tất cả sản phẩm',
@@ -4986,6 +5456,7 @@ return [
                     'specific-products' => 'Sản phẩm cụ thể',
                     'title' => 'Đổi trả (RMA)',
                     'yes' => 'Có',
+
                     'setting' => [
                         'info' => 'Thiết lập how returns (RMA) work in your store: the return window, allowed attachment file types, eligible sản phẩm types, the return policy shown to khách hàng, and whether cancelled or declined returns can be reopened.',
                         'read' => 'Đọc chính sách',
@@ -4994,17 +5465,21 @@ return [
                     ],
                 ],
             ],
+
             'cache-management' => [
                 'title' => 'Quản lý bộ nhớ đệm (Cache)',
                 'info' => 'Quản lý application cache, clear or rebuild cached data for Cấu hình, routes, views, and more.',
+
                 'general' => [
                     'title' => 'Thông tin chung',
                     'info' => 'Xóa và tạo lại bộ nhớ đệm ứng dụng.',
+
                     'cache-actions' => [
                         'title' => 'Hành động bộ nhớ đệm',
                         'info' => 'Sử dụng các nút bên dưới để xóa hoặc xây dựng lại bộ nhớ đệm cụ thể.',
                     ],
                 ],
+
                 'clear-cache-title' => 'Xóa bộ nhớ đệm',
                 'clear-cache-info' => 'Xóa dữ liệu đệm để ứng dụng tạo lại dữ liệu mới trong lần yêu cầu tiếp theo.',
                 'build-cache-title' => 'Xây dựng bộ nhớ đệm',
@@ -5022,6 +5497,7 @@ return [
                 'console-entries' => 'mục',
                 'console-empty' => 'Thực hiện hành động bộ nhớ đệm để xem kết quả tại đây...',
                 'console-unknown-error' => 'Đã xảy ra lỗi không mong muốn.',
+
                 'results' => [
                     'clear-all' => 'Tất cả bộ nhớ đệm đã được xóa thành công.',
                     'clear-config' => 'Bộ nhớ đệm cấu hình đã được xóa.',
@@ -5036,6 +5512,7 @@ return [
                     'build-routes' => 'Bộ nhớ đệm định tuyến đã được xây dựng thành công.',
                     'build-views' => 'Các view đã được biên dịch thành công.',
                 ],
+
                 'actions' => [
                     'clear-all' => 'Xóa tất cả bộ nhớ đệm',
                     'clear-config' => 'Xóa bộ nhớ đệm cấu hình',
@@ -5050,9 +5527,11 @@ return [
                     'build-routes' => 'Lưu đệm định tuyến',
                     'build-views' => 'Lưu đệm giao diện (Views)',
                 ],
+
                 'full-page-cache' => [
                     'title' => 'Bộ nhớ đệm toàn trang (FPC)',
                     'info' => 'Phục vụ các trang cửa hàng từ bộ nhớ đệm thay vì tạo mới cho từng lượt khách.',
+
                     'settings' => [
                         'title' => 'Cài đặt',
                         'info' => 'Bật hoặc tắt bộ nhớ đệm trang và chọn thời gian lưu đệm.',
@@ -5067,6 +5546,7 @@ return [
             ],
         ],
     ],
+
     'components' => [
         'layouts' => [
             'header' => [
@@ -5076,6 +5556,7 @@ return [
                 'my-account' => 'Tài khoản của tôi',
                 'notifications' => 'Thông báo',
                 'visit-shop' => 'Xem cửa hàng',
+
                 'mega-search' => [
                     'categories' => 'Danh mục',
                     'customers' => 'Khách hàng',
@@ -5093,8 +5574,11 @@ return [
                     'title' => 'Tìm kiếm tổng thể',
                 ],
             ],
+
             'sidebar' => [
+
                 'appearance' => 'Tùy biến giao diện',
+
                 'sections' => 'Các phân đoạn',
                 'attribute-families' => 'Nhóm thuộc tính',
                 'attributes' => 'Thuộc tính',
@@ -5153,16 +5637,19 @@ return [
                 'url-rewrites' => 'Viết lại URL',
                 'users' => 'Quản trị viên',
             ],
+
             'powered-by' => [
                 'description' => 'Phát triển bởi :bagisto, một dự án mã nguồn mở của :webkul.',
             ],
         ],
+
         'datagrid' => [
             'index' => [
                 'must-select-a-mass-action' => 'Vui lòng chọn một hành động hàng loạt.',
                 'must-select-a-mass-action-option' => 'Vui lòng chọn tùy chọn cho hành động hàng loạt.',
                 'no-records-selected' => 'Chưa có bản ghi nào được chọn.',
             ],
+
             'toolbar' => [
                 'length-of' => 'Hiển thị :length',
                 'sort-by' => 'Sắp xếp theo',
@@ -5170,11 +5657,13 @@ return [
                 'per-page' => 'Mỗi trang',
                 'results' => ':total Kết quả',
                 'selected' => 'Đã chọn :total',
+
                 'mass-actions' => [
                     'select-action' => 'Chọn Hành động',
                     'select-option' => 'Chọn Option',
                     'submit' => 'Gửi',
                 ],
+
                 'filter' => [
                     'apply-filters-btn' => 'Áp dụng bộ lọc',
                     'back-btn' => 'Quay lại',
@@ -5195,27 +5684,33 @@ return [
                     'update-filter' => 'Cập nhật bộ lọc',
                     'updated-success' => 'Cập nhật Bộ lọc has been thành công.',
                 ],
+
                 'search' => [
                     'title' => 'Tìm kiếm...',
                 ],
             ],
+
             'filters' => [
                 'select' => 'Chọn',
                 'title' => 'Bộ lọc',
+
                 'dropdown' => [
                     'searchable' => [
                         'atleast-two-chars' => 'Nhập ít nhất 2 ký tự...',
                         'no-results' => 'Không tìm thấy kết quả...',
                     ],
                 ],
+
                 'custom-filters' => [
                     'clear-all' => 'Xóa tất cả',
                     'title' => 'Bộ lọc tùy chỉnh',
                 ],
+
                 'boolean-options' => [
                     'false' => 'Sai',
                     'true' => 'Đúng',
                 ],
+
                 'date-options' => [
                     'last-month' => 'Tháng trước',
                     'last-six-months' => '6 tháng gần đây',
@@ -5226,6 +5721,7 @@ return [
                     'today' => 'Hôm nay',
                     'yesterday' => 'Hôm qua',
                 ],
+
                 'number-options' => [
                     'between' => 'Ở giữa',
                     'equals' => 'Bằng',
@@ -5237,12 +5733,14 @@ return [
                     'to' => 'Đến',
                 ],
             ],
+
             'table' => [
                 'actions' => 'Hành động',
                 'no-records-available' => 'Không có bản ghi nào.',
                 'no-records-hint' => 'Hãy thử điều chỉnh bộ lọc hoặc quay lại sau khi có thêm dữ liệu.',
             ],
         ],
+
         'modal' => [
             'confirm' => [
                 'agree-btn' => 'Đồng ý',
@@ -5251,6 +5749,7 @@ return [
                 'title' => 'Bạn có chắc chắn không?',
             ],
         ],
+
         'products' => [
             'search' => [
                 'add-btn' => 'Thêm sản phẩm',
@@ -5262,6 +5761,7 @@ return [
                 'title' => 'Tìm kiếm sản phẩm',
             ],
         ],
+
         'media' => [
             'images' => [
                 'add-image-btn' => 'Thêm hình ảnh',
@@ -5270,6 +5770,7 @@ return [
                 'allowed-types' => 'png, jpeg, jpg',
                 'image' => 'Hình ảnh',
                 'not-allowed-error' => 'Chỉ cho phép tệp hình ảnh (.jpeg, .jpg, .png, ...).',
+
                 'ai-generation' => [
                     'apply' => 'Áp dụng',
                     'generate' => 'Tạo',
@@ -5289,6 +5790,7 @@ return [
                     'square' => 'Khổ vuông (:1)',
                     'title' => 'Tạo hình ảnh bằng AI',
                 ],
+
                 'placeholders' => [
                     'front' => 'Mặt trước',
                     'next' => 'Tiếp theo',
@@ -5297,6 +5799,7 @@ return [
                     'use-cases' => 'Trường hợp sử dụng',
                     'zoom' => 'Phóng to',
                 ],
+
                 'seo' => [
                     'alt-text' => 'Văn bản thay thế (Alt Text)',
                     'alt-text-info' => 'Lưu cho ngôn ngữ hiện tại. Nếu để trống sẽ dùng tên sản phẩm.',
@@ -5312,19 +5815,23 @@ return [
                     'title' => 'SEO hình ảnh',
                 ],
             ],
+
             'videos' => [
                 'add-video-btn' => 'Thêm Video',
                 'allowed-types' => 'mp4, webm, mkv',
                 'not-allowed-error' => 'Chỉ cho phép các tệp video (.mp4, .mov, .ogg, ...).',
                 'video' => 'Video',
+
                 'seo' => [
                     'info' => 'Đặt tên có ý nghĩa cho tệp video.',
                     'title' => 'SEO video',
                 ],
             ],
         ],
+
         'tinymce' => [
             'ai-btn-tile' => 'Trí tuệ nhân tạo (Magic AI)',
+
             'ai-generation' => [
                 'apply' => 'Áp dụng',
                 'enabled' => 'Bật',
@@ -5336,6 +5843,7 @@ return [
                 'prompt' => 'Lời nhắc (Prompt)',
                 'title' => 'Trợ lý AI',
             ],
+
             'errors' => [
                 'file-extension-mismatch' => 'Phần mở rộng tệp không khớp với định dạng tệp.',
                 'file-upload-failed' => 'Tải tệp lên thất bại.',
@@ -5347,9 +5855,13 @@ return [
             ],
         ],
     ],
+
     'acl' => [
+
         'activate' => 'Kích hoạt',
+
         'appearance' => 'Tùy biến giao diện',
+
         'sections' => 'Các phần',
         'addresses' => 'Địa chỉ',
         'attribute-families' => 'Nhóm thuộc tính',
@@ -5408,30 +5920,36 @@ return [
         'url-rewrites' => 'Viết lại URL',
         'users' => 'Quản trị viên',
         'view' => 'Xem',
+
         'rma' => [
             'title' => 'Đổi trả (RMA)',
+
             'requests' => [
                 'create' => 'Tạo mới',
                 'title' => 'Yêu cầu RMA',
             ],
+
             'reasons' => [
                 'create' => 'Tạo mới',
                 'delete' => 'Xóa',
                 'edit' => 'Chỉnh sửa',
                 'title' => 'Lý do RMA',
             ],
+
             'rules' => [
                 'create' => 'Tạo mới',
                 'delete' => 'Xóa',
                 'edit' => 'Chỉnh sửa',
                 'title' => 'Quy tắc RMA',
             ],
+
             'statuses' => [
                 'create' => 'Tạo mới',
                 'delete' => 'Xóa',
                 'edit' => 'Chỉnh sửa',
                 'title' => 'Trạng thái RMA',
             ],
+
             'custom-fields' => [
                 'create' => 'Tạo mới',
                 'delete' => 'Xóa',
@@ -5440,31 +5958,38 @@ return [
             ],
         ],
     ],
+
     'errors' => [
         'dashboard' => 'Bảng điều khiển',
         'go-back' => 'Quay lại',
         'support' => 'Nếu sự cố vẫn tiếp diễn, vui lòng liên hệ tại :link (:class, :email).',
+
         '404' => [
             'description' => 'Trang bạn đang tìm kiếm không tồn tại hoặc đã bị di chuyển.',
             'title' => '404 Không tìm thấy trang',
         ],
+
         '401' => [
             'description' => 'Bạn cần đăng nhập để truy cập tài nguyên này.',
             'title' => '401 Chưa được cấp quyền',
         ],
+
         '403' => [
             'description' => 'Bạn không có quyền truy cập vào khu vực này.',
             'title' => '403 Truy cập bị từ chối',
         ],
+
         '500' => [
             'description' => 'Đã xảy ra lỗi nội bộ trên máy chủ. Vui lòng thử lại sau.',
             'title' => '500 Lỗi máy chủ',
         ],
+
         '503' => [
             'description' => 'Hệ thống đang bảo trì hoặc quá tải. Vui lòng quay lại sau.',
             'title' => '503 Dịch vụ không khả dụng',
         ],
     ],
+
     'export' => [
         'csv' => 'Xuất tệp CSV',
         'download' => 'Tải xuống',
@@ -5475,16 +6000,20 @@ return [
         'xlsx' => 'Xuất tệp XLSX',
         'yes' => 'Có',
     ],
+
     'validations' => [
         'slug-being-used' => 'Đường dẫn slug này đã được sử dụng.',
         'slug-reserved' => 'Đường dẫn slug này đã được hệ thống giữ trước.',
     ],
+
     'footer' => [
         'copy-right' => 'Phát triển bởi Bagisto, một dự án cộng đồng của Webkul.',
     ],
+
     'emails' => [
         'dear' => 'Kính gửi :admin_name',
         'thanks' => 'Nếu bạn cần bất kỳ sự trợ giúp nào, vui lòng liên hệ với chúng tôi tại <a href=":link" style=":style">:email</a>.<br/>Xin cảm ơn!',
+
         'admin' => [
             'forgot-password' => [
                 'description' => 'Bạn nhận được email này vì chúng tôi đã nhận được yêu cầu đặt lại mật khẩu cho tài khoản của bạn.',
@@ -5493,15 +6022,18 @@ return [
                 'subject' => 'Email đặt lại mật khẩu',
             ],
         ],
+
         'customers' => [
             'registration' => [
                 'description' => 'Tài khoản khách hàng mới đã được tạo thành công. Khách hàng hiện có thể đăng nhập bằng địa chỉ email và mật khẩu. Sau khi đăng nhập, họ có thể truy cập các dịch vụ như xem lại đơn hàng, quản lý danh sách yêu thích và cập nhật thông tin tài khoản.',
                 'greeting' => 'Chào mừng khách hàng mới :customer_name vừa đăng ký tài khoản thành công!',
                 'subject' => 'Customer Registration mới',
             ],
+
             'gdpr' => [
                 'new-delete-request' => 'Request For Data Xóa mới',
                 'new-update-request' => 'Request For Data Cập nhật mới',
+
                 'new-request' => [
                     'customer-name' => 'Tên khách hàng: ',
                     'delete-summary' => 'Tóm tắt yêu cầu xóa',
@@ -5510,6 +6042,7 @@ return [
                     'request-type' => 'Loại yêu cầu: ',
                     'update-summary' => 'Tóm tắt yêu cầu cập nhật',
                 ],
+
                 'status-update' => [
                     'subject' => 'Yêu cầu GDPR đã được cập nhật',
                     'summary' => 'Trạng thái yêu cầu GDPR đã được cập nhật',
@@ -5519,6 +6052,7 @@ return [
                 ],
             ],
         ],
+
         'orders' => [
             'created' => [
                 'greeting' => 'Bạn có đơn hàng mới :order_id đặt vào lúc :created_at',
@@ -5526,36 +6060,42 @@ return [
                 'summary' => 'Tóm tắt đơn hàng',
                 'title' => 'Xác nhận đơn hàng!',
             ],
+
             'invoiced' => [
                 'greeting' => 'Hóa đơn #:invoice_id cho đơn hàng :order_id tạo vào lúc :created_at',
                 'subject' => 'Invoice Confirmation mới',
                 'summary' => 'Tóm tắt hóa đơn',
                 'title' => 'Xác nhận hóa đơn!',
             ],
+
             'shipped' => [
                 'greeting' => 'Bạn đã giao đơn hàng :order_id đặt vào lúc :created_at',
                 'subject' => 'Shipment Confirmation mới',
                 'summary' => 'Tóm tắt lô hàng giao',
                 'title' => 'Đơn hàng đã được giao!',
             ],
+
             'inventory-source' => [
                 'greeting' => 'Bạn đã giao đơn hàng :order_id đặt vào lúc :created_at',
                 'subject' => 'Shipment Confirmation mới',
                 'summary' => 'Tóm tắt lô hàng giao',
                 'title' => 'Đơn hàng đã được giao!',
             ],
+
             'refunded' => [
                 'greeting' => 'Bạn đã hoàn tiền cho đơn hàng :order_id đặt vào lúc :created_at',
                 'subject' => 'Refund Confirmation mới',
                 'summary' => 'Tóm tắt hoàn tiền',
                 'title' => 'Đơn hàng đã được hoàn tiền!',
             ],
+
             'canceled' => [
                 'greeting' => 'Bạn đã hủy đơn hàng :order_id đặt vào lúc :created_at',
                 'subject' => 'Đơn hàng đã hủy mới',
                 'summary' => 'Tóm tắt đơn hàng',
                 'title' => 'Đơn hàng đã bị hủy!',
             ],
+
             'billing-address' => 'Địa chỉ thanh toán',
             'carrier' => 'Đơn vị vận chuyển',
             'contact' => 'Liên hệ',
@@ -5578,6 +6118,7 @@ return [
             'tax' => 'Thuế',
             'tracking-number' => 'Mã vận đơn: :tracking_number',
         ],
+
         'rma' => [
             'conversation' => [
                 'heading' => 'Xin chào :name',
@@ -5588,10 +6129,12 @@ return [
             ],
         ],
     ],
+
     'eu_withdrawal' => [
         'menu' => [
             'eu_withdrawals' => 'Quyền rút lui (EU)',
         ],
+
         'acl' => [
             'title' => 'Quyền rút lui (EU)',
             'view' => 'Xem',
@@ -5599,9 +6142,11 @@ return [
             'mark_refunded' => 'Đánh dấu đã hoàn tiền',
             'resend_confirmation' => 'Gửi lại xác nhận',
         ],
+
         'config' => [
             'title' => 'Quyền rút lui (EU)',
             'info' => 'Cấu hình nút rút lui hợp đồng theo quy định EU.',
+
             'general' => [
                 'title' => 'Thông tin chung',
                 'info' => 'Công tắc chính cho nút rút lui EU trên kênh này.',
@@ -5609,14 +6154,17 @@ return [
                 'enabled_info' => 'Khi bật, khách hàng thấy nút rút lui hợp đồng trên trang đơn hàng.',
             ],
         ],
+
         'index' => [
             'title' => 'Quyền rút lui (EU)',
         ],
+
         'view' => [
             'title' => 'Yêu cầu rút lui :uuid',
             'heading' => 'Rút lui hợp đồng',
             'back' => 'Quay lại danh sách',
             'guest_badge' => 'Khách vãng lai',
+
             'evidence' => 'Bằng chứng',
             'evidence_note' => 'Bất biến — ghi nhận lúc gửi',
             'status' => 'Trạng thái',
@@ -5630,6 +6178,7 @@ return [
             'channel' => 'Kênh bán hàng',
             'locale' => 'Ngôn ngữ',
             'reason' => 'Lý do của khách hàng',
+
             'timeline' => 'Dòng thời gian',
             'timeline_received' => 'Đã nhận tuyên bố',
             'timeline_received_desc' => 'Khách hàng đã gửi yêu cầu rút lui khỏi hợp đồng.',
@@ -5654,10 +6203,12 @@ return [
             'timeline_resolution' => 'Đang chờ xử lý',
             'timeline_resolution_desc' => 'Đang chờ quản trị viên xem xét và quyết định.',
             'timeline_resolution_pending' => 'Đang chờ thao tác quản trị viên',
+
             'confirmation_sent_at' => 'Xác nhận gửi lúc',
             'confirmation_error' => 'Lỗi xác nhận',
             'declined_at' => 'Từ chối lúc',
             'refunded_at' => 'Hoàn tiền lúc',
+
             'actions' => 'Hành động',
             'actions_note' => 'Hoàn tiền được xử lý thủ công qua các công cụ hiện có của Bagisto.',
             'resend_confirmation' => 'Gửi lại email xác nhận',
@@ -5673,11 +6224,13 @@ return [
             'send_final_confirmation' => 'Gửi email xác nhận kết quả',
             'send_final_confirmation_confirm_msg' => 'Gửi email thông báo trạng thái cuối cùng cho khách hàng?',
         ],
+
         'status' => [
             'received' => 'Đã nhận',
             'refunded' => 'Đã hoàn tiền',
             'declined' => 'Bị từ chối',
         ],
+
         'datagrid' => [
             'received_at' => 'Nhận lúc',
             'uuid' => 'Mã tham chiếu',
@@ -5690,6 +6243,7 @@ return [
             'confirmation_sent_at' => 'Đã gửi xác nhận',
             'view' => 'Xem',
         ],
+
         'flash' => [
             'declined' => 'Yêu cầu rút lui đã bị từ chối.',
             'refunded' => 'Yêu cầu rút lui đã được đánh dấu hoàn tiền.',

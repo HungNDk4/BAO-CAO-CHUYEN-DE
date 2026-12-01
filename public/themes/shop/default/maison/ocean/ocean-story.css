@@ -280,7 +280,7 @@ h2 i {
     justify-content: center;
     cursor: grab;
     user-select: none;
-    touch-action: pan-y;
+    touch-action: none;
 }
 
 .bottle-stage:active {
@@ -297,6 +297,21 @@ h2 i {
     position: relative;
     width: 100%;
     height: 100%;
+}
+
+.bottle-fallback {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 32px rgba(2, 10, 22, 0.72));
+}
+
+.bottle-stage:not(.bottle-3d-ready) .bottle-360-canvas,
+.bottle-stage:not(.bottle-3d-ready) .bottle-hint,
+.bottle-3d-ready .bottle-fallback {
+    visibility: hidden;
 }
 
 .bottle-360-canvas {

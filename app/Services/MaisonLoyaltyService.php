@@ -102,7 +102,7 @@ class MaisonLoyaltyService
             return $order->created_at && Carbon::parse($order->created_at)->greaterThanOrEqualTo($windowStart);
         })->sortBy('created_at')->values();
 
-        $rollingSpend = (float) $qualifyingOrders->sum(static fn ($order) => (float) ($order->grand_total ?? 0));
+        $rollingSpend = (float) $qualifyingOrders->sum(static fn ($order) => max(0, (float) $order->base_grand_total - (float) $order->base_grand_total_refunded));
 
         $targetTierIndex = 0;
 
@@ -112,25 +112,28 @@ class MaisonLoyaltyService
             }
         }
 
-        $currentTier = self::TIERS[$targetTierIndex];
-        $nextTier = self::TIERS[$targetTierIndex + 1] ?? null;
-
         $previousCode = $customer->group?->code ?? 'general';
         $transition = 'unchanged';
 
         if ($syncGroup && in_array($previousCode, ['general', 'silver', 'gold', 'platinum'], true)) {
-            $targetGroup = $this->customerGroupRepository->findOneByField('code', $currentTier['code']);
+            $targetGroup = $this->customerGroupRepository->findOneByField('code', self::TIERS[$targetTierIndex]['code']);
 
             if ($targetGroup && (int) $customer->customer_group_id !== (int) $targetGroup->id) {
                 $this->customerRepository->update([
                     'customer_group_id' => $targetGroup->id,
                 ], $customer->id);
 
+                $customer->customer_group_id = $targetGroup->id;
+                $customer->setRelation('group', $targetGroup);
+
                 $prevIdx = $this->tierIndexByCode($previousCode);
                 $transition = $targetTierIndex > $prevIdx ? 'upgraded' : 'downgraded';
             }
         }
 
+        $currentTierIndex = $this->tierIndexByCode($customer->group?->code ?? 'general');
+        $currentTier = self::TIERS[$currentTierIndex];
+        $nextTier = self::TIERS[$currentTierIndex + 1] ?? null;
         $amountToNext = $nextTier ? max(0, $nextTier['minSpend'] - $rollingSpend) : 0;
         $progressPercent = 100;
 

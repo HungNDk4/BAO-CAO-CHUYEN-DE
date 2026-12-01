@@ -1,6 +1,9 @@
 <?php
 
 return [
+    'voucher-copy' => 'Copy',
+    'voucher-copied' => 'Copied',
+    'voucher-manual' => 'Copy this voucher code',
     'title' => 'The Blue Hour',
     'sound_on' => 'Enable sound',
     'sound_off' => 'Mute sound',
@@ -25,5 +28,5 @@ return [
     'floor' => 'On the seabed',
     'floor_story' => 'A piece of wood rests in the sand. Water has smoothed every edge, but its grain still holds the warmth of the forest.',
     'discover' => 'Discover',
-    'rotate_hint' => 'Glide cursor to rotate 360°',
+    'rotate_hint' => 'Drag to rotate the bottle',
 ];

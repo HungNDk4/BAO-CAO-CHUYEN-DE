@@ -20,10 +20,13 @@
                     </div>
                     <button
                         type="button"
-                        onclick="navigator.clipboard?.writeText('{{ $voucher['code'] }}'); this.textContent = 'Đã chép'; setTimeout(() => { this.textContent = 'Sao chép'; }, 1800);"
+                        data-voucher-code="{{ $voucher['code'] }}"
+                        data-copy-voucher
+                        data-copy-success="{{ trans('landing.voucher-copied') }}"
+                        data-copy-manual="{{ trans('landing.voucher-manual') }}"
                         style="flex-shrink: 0; border: 1px solid rgba(212, 182, 124, 0.55); background: rgba(212, 182, 124, 0.14); color: #ead2a1; padding: 5px 10px; border-radius: 6px; font-size: 11px; cursor: pointer;"
                     >
-                        Sao chép
+                        {{ trans('landing.voucher-copy') }}
                     </button>
                 </div>
             @endforeach

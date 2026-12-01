@@ -1,5 +1,4 @@
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
-import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js';
+import * as THREE from './vendor/three/three.module.min.js';
 
 const stageEls = [...document.querySelectorAll('.bottle-stage')];
 if (!stageEls.length) {
@@ -470,7 +469,6 @@ function createStage3D(stageEl) {
 
     const id = stageEl.dataset.bottleId || 'profondo';
     const chapterIndex = Number(stageEl.dataset.chapterIndex || 0);
-    const glbUrl = stageEl.dataset.glbUrl || '';
     const slideEl = stageEl.closest('.chapter-slide');
 
     const renderer = new THREE.WebGLRenderer({
@@ -507,29 +505,7 @@ function createStage3D(stageEl) {
     const pivot = new THREE.Group();
     scene.add(pivot);
 
-    let bottleModel = buildProceduralBottle(id);
-    pivot.add(bottleModel);
-
-    if (glbUrl) {
-        const loader = new GLTFLoader();
-        loader.load(
-            glbUrl,
-            (gltf) => {
-                const loadedRoot = gltf.scene;
-                const box = new THREE.Box3().setFromObject(loadedRoot);
-                const size = box.getSize(new THREE.Vector3());
-                const center = box.getCenter(new THREE.Vector3());
-                const scale = 2.8 / Math.max(size.x, size.y, size.z, 0.001);
-                loadedRoot.scale.setScalar(scale);
-                loadedRoot.position.sub(center.multiplyScalar(scale));
-                pivot.remove(bottleModel);
-                bottleModel = loadedRoot;
-                pivot.add(bottleModel);
-            },
-            undefined,
-            () => {}
-        );
-    }
+    pivot.add(buildProceduralBottle(id));
 
     let active = false;
     let dragging = false;
@@ -556,7 +532,7 @@ function createStage3D(stageEl) {
     }
 
     function tick(now) {
-        if (!active) {
+        if (!active || renderer.getContext().isContextLost()) {
             rafId = null;
             return;
         }
@@ -565,8 +541,8 @@ function createStage3D(stageEl) {
         const dtScale = dt / 0.01667;
         lastNow = now;
 
-        const nx = hasPointer ? globalNX : 0.5;
-        const ny = hasPointer ? globalNY : 0.5;
+        const nx = !reducedMotion.matches && hasPointer ? globalNX : 0.5;
+        const ny = !reducedMotion.matches && hasPointer ? globalNY : 0.5;
 
         if (!reducedMotion.matches && !dragging) {
             autoYaw += dt * 0.34;
@@ -607,6 +583,7 @@ function createStage3D(stageEl) {
         }
 
         renderer.render(scene, camera);
+        stageEl.classList.add('bottle-3d-ready');
         rafId = requestAnimationFrame(tick);
     }
 
@@ -651,8 +628,13 @@ function createStage3D(stageEl) {
         if (active) syncSize();
     });
 
-    syncSize();
-    renderer.render(scene, camera);
+    canvas.addEventListener('webglcontextlost', () => {
+        stageEl.classList.remove('bottle-3d-ready');
+    });
+
+    canvas.addEventListener('webglcontextrestored', () => {
+        if (active && !rafId) rafId = requestAnimationFrame(tick);
+    });
 
     return {
         chapterIndex,
@@ -675,7 +657,14 @@ function createStage3D(stageEl) {
     };
 }
 
-const controllers = stageEls.map(createStage3D).filter(Boolean);
+const controllers = stageEls.flatMap((stage) => {
+    try {
+        const controller = createStage3D(stage);
+        return controller ? [controller] : [];
+    } catch {
+        return [];
+    }
+});
 
 function syncActiveChapter(chapterIdx) {
     controllers.forEach((ctrl) => ctrl.setActive(ctrl.chapterIndex === chapterIdx));

@@ -6,6 +6,7 @@ return [
             'integrity' => [
                 'qty-missing' => 'Ít nhất một sản phẩm phải có số lượng lớn hơn 1.',
             ],
+
             'invalid-file-extension' => 'Phát hiện định dạng tệp không hợp lệ.',
             'inventory-warning' => 'Số lượng yêu cầu không khả dụng, vui lòng thử lại sau.',
             'missing-links' => 'Thiếu liên kết tải về cho sản phẩm này.',
@@ -39,6 +40,7 @@ return [
         'abstract' => [
             'offers' => 'Mua :qty với giá :price mỗi sản phẩm và tiết kiệm :discount',
         ],
+
         'bundle' => 'Gói sản phẩm (Bundle)',
         'booking' => 'Đặt chỗ (Booking)',
         'configurable' => 'Sản phẩm có biến thể (Configurable)',
