@@ -49,8 +49,9 @@ return [
         'gateway_submit_manual' => 'Nhấn vào đây nếu trình duyệt không tự chuyển hướng',
         'gateway_not_configured' => 'Cổng thanh toán SePay Sandbox chưa được cấu hình Merchant ID / Secret Key.',
         'gateway_return_success' => 'Đã hoàn tất thao tác trên Cổng SePay. Hệ thống đang đồng bộ trạng thái đơn hàng.',
-        'gateway_return_error' => 'Giao dịch qua Cổng SePay gặp lỗi. Bạn có thể thử thanh toán lại bên dưới.',
-        'gateway_return_cancel' => 'Bạn đã hủy giao dịch trên Cổng SePay. Bạn có thể thử thanh toán lại bất kỳ lúc nào.',
+        'gateway_return_error' => 'Giao dịch qua Cổng SePay gặp lỗi. Đơn hàng đã được tự động hủy, vui lòng đặt lại đơn mới.',
+        'gateway_return_cancel' => 'Bạn đã hủy giao dịch trên Cổng SePay. Đơn hàng đã được tự động hủy.',
+        'gateway_canceled_title' => 'Thanh toán chưa hoàn tất — Đơn hàng đã hủy',
     ],
     'scent_finder' => [
         'title' => 'Tìm Mùi Hương Hợp Gu',

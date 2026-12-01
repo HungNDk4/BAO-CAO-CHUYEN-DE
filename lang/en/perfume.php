@@ -49,8 +49,9 @@ return [
         'gateway_submit_manual' => 'Click here if your browser does not redirect automatically',
         'gateway_not_configured' => 'SePay Sandbox Gateway is not configured (missing Merchant ID or Secret Key).',
         'gateway_return_success' => 'Returned from SePay Gateway. Syncing order payment status.',
-        'gateway_return_error' => 'SePay Gateway payment failed. You can retry below.',
-        'gateway_return_cancel' => 'Payment was canceled on SePay Gateway. You can retry anytime.',
+        'gateway_return_error' => 'SePay Gateway payment failed. The order has been automatically canceled; please place a new order.',
+        'gateway_return_cancel' => 'Payment was canceled on SePay Gateway. The order has been automatically canceled.',
+        'gateway_canceled_title' => 'Payment Not Completed — Order Canceled',
     ],
     'scent_finder' => [
         'title' => 'Perfume Scent Finder',
