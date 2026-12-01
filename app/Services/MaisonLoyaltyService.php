@@ -85,10 +85,70 @@ class MaisonLoyaltyService
     ) {}
 
     /**
+     * Return all loyalty tiers localized for the active storefront locale.
+     */
+    public function getLocalizedTiers(): array
+    {
+        return [
+            [
+                'code' => 'general',
+                'name' => trans('shop::maison.loyalty.tier-general-name'),
+                'english' => 'Member',
+                'minSpend' => 0,
+                'discount' => 0,
+                'accent' => '#d8eaf6',
+                'perks' => [
+                    trans('shop::maison.loyalty.tier-general-perk-1'),
+                    trans('shop::maison.loyalty.tier-general-perk-2'),
+                ],
+            ],
+            [
+                'code' => 'silver',
+                'name' => trans('shop::maison.loyalty.tier-silver-name'),
+                'english' => 'Silver Atelier',
+                'minSpend' => 3000000,
+                'discount' => 3,
+                'accent' => '#e3edf5',
+                'perks' => [
+                    trans('shop::maison.loyalty.tier-silver-perk-1'),
+                    trans('shop::maison.loyalty.tier-silver-perk-2'),
+                ],
+            ],
+            [
+                'code' => 'gold',
+                'name' => trans('shop::maison.loyalty.tier-gold-name'),
+                'english' => 'Gold Collector',
+                'minSpend' => 10000000,
+                'discount' => 6,
+                'accent' => '#f0daaa',
+                'perks' => [
+                    trans('shop::maison.loyalty.tier-gold-perk-1'),
+                    trans('shop::maison.loyalty.tier-gold-perk-2'),
+                    trans('shop::maison.loyalty.tier-gold-perk-3'),
+                ],
+            ],
+            [
+                'code' => 'platinum',
+                'name' => trans('shop::maison.loyalty.tier-platinum-name'),
+                'english' => 'Noir Privé',
+                'minSpend' => 25000000,
+                'discount' => 10,
+                'accent' => '#faf0d4',
+                'perks' => [
+                    trans('shop::maison.loyalty.tier-platinum-perk-1'),
+                    trans('shop::maison.loyalty.tier-platinum-perk-2'),
+                    trans('shop::maison.loyalty.tier-platinum-perk-3'),
+                ],
+            ],
+        ];
+    }
+
+    /**
      * Evaluate a customer's rolling 6-month spend and optionally sync their CustomerGroup tier.
      */
     public function evaluateCustomer(object $customer, bool $syncGroup = true): array
     {
+        $tiers = $this->getLocalizedTiers();
         $windowStart = Carbon::now()->subMonths(self::WINDOW_MONTHS);
         $orders = $this->orderRepository->findWhere([
             'customer_id' => $customer->id,
@@ -103,10 +163,11 @@ class MaisonLoyaltyService
         })->sortBy('created_at')->values();
 
         $rollingSpend = (float) $qualifyingOrders->sum(static fn ($order) => max(0, (float) $order->base_grand_total - (float) $order->base_grand_total_refunded));
+        $points = (int) floor($rollingSpend / 10000);
 
         $targetTierIndex = 0;
 
-        foreach (self::TIERS as $idx => $tier) {
+        foreach ($tiers as $idx => $tier) {
             if ($rollingSpend >= $tier['minSpend']) {
                 $targetTierIndex = $idx;
             }
@@ -116,7 +177,7 @@ class MaisonLoyaltyService
         $transition = 'unchanged';
 
         if ($syncGroup && in_array($previousCode, ['general', 'silver', 'gold', 'platinum'], true)) {
-            $targetGroup = $this->customerGroupRepository->findOneByField('code', self::TIERS[$targetTierIndex]['code']);
+            $targetGroup = $this->customerGroupRepository->findOneByField('code', $tiers[$targetTierIndex]['code']);
 
             if ($targetGroup && (int) $customer->customer_group_id !== (int) $targetGroup->id) {
                 $this->customerRepository->update([
@@ -132,8 +193,8 @@ class MaisonLoyaltyService
         }
 
         $currentTierIndex = $this->tierIndexByCode($customer->group?->code ?? 'general');
-        $currentTier = self::TIERS[$currentTierIndex];
-        $nextTier = self::TIERS[$currentTierIndex + 1] ?? null;
+        $currentTier = $tiers[$currentTierIndex];
+        $nextTier = $tiers[$currentTierIndex + 1] ?? null;
         $amountToNext = $nextTier ? max(0, $nextTier['minSpend'] - $rollingSpend) : 0;
         $progressPercent = 100;
 
@@ -147,9 +208,26 @@ class MaisonLoyaltyService
             ? Carbon::parse($oldestOrder->created_at)->addMonths(self::WINDOW_MONTHS)->format('d/m/Y')
             : null;
 
+        $history = $qualifyingOrders->reverse()->values()->map(static function ($order): array {
+            $counted = max(0, (float) $order->base_grand_total - (float) $order->base_grand_total_refunded);
+            $createdAt = $order->created_at ? Carbon::parse($order->created_at) : null;
+
+            return [
+                'id' => (int) $order->id,
+                'incrementId' => (string) $order->increment_id,
+                'date' => $createdAt ? $createdAt->format('d/m/Y') : '—',
+                'expiresAt' => $createdAt ? $createdAt->copy()->addMonths(self::WINDOW_MONTHS)->format('d/m/Y') : '—',
+                'amount' => $counted,
+                'points' => (int) floor($counted / 10000),
+                'status' => (string) $order->status,
+                'viewUrl' => route('shop.customers.account.orders.view', $order->id),
+            ];
+        })->all();
+
         return [
             'windowMonths' => self::WINDOW_MONTHS,
             'rollingSpend' => $rollingSpend,
+            'points' => $points,
             'qualifyingOrderCount' => $qualifyingOrders->count(),
             'currentTier' => $currentTier,
             'nextTier' => $nextTier,
@@ -157,7 +235,8 @@ class MaisonLoyaltyService
             'progressPercent' => $progressPercent,
             'nextReviewDate' => $nextReviewDate,
             'transition' => $transition,
-            'allTiers' => self::TIERS,
+            'history' => $history,
+            'allTiers' => $tiers,
         ];
     }
 

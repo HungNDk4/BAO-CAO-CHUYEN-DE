@@ -43,8 +43,8 @@
     display: grid;
     place-items: center;
     overflow: hidden;
-    background: radial-gradient(ellipse at 52% 46%, #18344d 0%, #0d1f32 46%, #07111e 80%);
-    border: 1px solid rgba(212, 182, 124, 0.14);
+    background: radial-gradient(ellipse at 52% 46%, #547d9c 0%, #3b5d79 46%, #2a445a 80%);
+    border: 1px solid rgba(240, 218, 170, 0.14);
 }
 
 .spotlight {
@@ -65,7 +65,7 @@
     left: 16px;
     z-index: 4;
     padding: 6px 12px;
-    background: rgba(8, 19, 33, 0.88);
+    background: rgba(46, 73, 99, 0.88);
     border: 1px solid var(--gold-muted);
     font-size: 11px;
     color: var(--gold-bright);
@@ -87,11 +87,11 @@
 }
 
 .bottle-stage-inner.studio-mode img {
-    background: rgba(8, 19, 32, 0.35);
+    background: rgba(46, 73, 98, 0.35);
     padding: 0;
-    border: 1px solid rgba(212, 182, 124, 0.28);
+    border: 1px solid rgba(240, 218, 170, 0.28);
     border-radius: 6px;
-    box-shadow: 0 24px 36px rgba(0, 0, 0, 0.58);
+    box-shadow: 0 24px 36px rgba(18, 35, 50, 0.32);
     max-height: min(50vh, 390px);
     max-width: min(74%, 390px);
 }
@@ -100,7 +100,7 @@
     height: min(56vh, 430px);
     max-width: 72%;
     object-fit: contain;
-    filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.65));
+    filter: drop-shadow(0 24px 30px rgba(18, 35, 50, 0.36));
     transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -119,8 +119,8 @@
     right: 2%;
     bottom: 92px;
     height: 22px;
-    background: linear-gradient(180deg, #86623f, #442f20 55%, #191513 100%);
-    box-shadow: 0 18px 28px rgba(0, 0, 0, 0.65), 0 2px 0 rgba(212, 182, 124, 0.32);
+    background: linear-gradient(180deg, #86623f, #66747e 55%, #435869 100%);
+    box-shadow: 0 18px 28px rgba(18, 35, 50, 0.36), 0 2px 0 rgba(240, 218, 170, 0.32);
     z-index: 1;
 }
 
@@ -135,7 +135,7 @@
     width: 66px;
     height: 66px;
     border: 1px solid var(--border-subtle);
-    background: rgba(11, 24, 39, 0.85);
+    background: rgba(49, 78, 105, 0.85);
     padding: 4px;
     opacity: 0.72;
     transition: opacity 0.2s, border-color 0.2s, transform 0.2s;
@@ -155,7 +155,7 @@
 }
 
 .detail-thumb {
-    background: #102135;
+    background: #416582;
     color: var(--gold-bright);
     font: 500 11px/1.2 var(--font-display);
     letter-spacing: 0.12em;
@@ -218,7 +218,7 @@
     display: grid;
     gap: 10px;
     padding: 16px;
-    background: rgba(12, 26, 42, 0.72);
+    background: rgba(50, 80, 108, 0.72);
     border: 1px solid var(--border-subtle);
     font-size: 13px;
     color: var(--text-secondary);
@@ -270,7 +270,7 @@
 
 .size {
     border: 1px solid var(--border-subtle);
-    background: #0e1e31;
+    background: #3e617d;
     padding: 12px 18px;
     font-size: 13px;
     text-align: left;
@@ -287,7 +287,7 @@
 
 .size.selected {
     border-color: var(--gold);
-    background: rgba(212, 182, 124, 0.14);
+    background: rgba(240, 218, 170, 0.14);
 }
 
 .price-line {
@@ -310,7 +310,7 @@
 .quantity {
     height: 52px;
     border: 1px solid var(--border-subtle);
-    background: #0c1b2c;
+    background: #385873;
     display: flex;
     align-items: center;
     justify-content: space-around;
@@ -334,8 +334,8 @@
     height: 52px;
     flex: 1;
     border: 0;
-    background: linear-gradient(135deg, #d7bd8b, #be9b60);
-    color: #0b1420;
+    background: linear-gradient(135deg, #f1ddb1, #d5b97f);
+    color: #182b3b;
     font: 600 13px/1 var(--font-sans);
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -362,7 +362,7 @@
 /* === STORY SECTION === */
 .story {
     padding: 96px 5vw 106px;
-    background: linear-gradient(180deg, #091625, #0e2033 52%, #091625);
+    background: linear-gradient(180deg, #314f67, #3f627e 52%, #314f67);
     border-top: 1px solid var(--border-subtle);
 }
 
@@ -423,7 +423,7 @@
 /* === RELATED === */
 .related {
     padding: 72px 5vw 88px;
-    background: #07111e;
+    background: #2a445a;
     border-top: 1px solid var(--border-subtle);
 }
 
@@ -454,9 +454,9 @@
     padding: 88px 6vw 96px;
     border-top: 1px solid var(--border-subtle);
     background:
-        radial-gradient(ellipse at 18% 18%, rgba(212, 182, 124, 0.08), transparent 52%),
+        radial-gradient(ellipse at 18% 18%, rgba(240, 218, 170, 0.08), transparent 52%),
         radial-gradient(ellipse at 85% 85%, rgba(78, 122, 152, 0.09), transparent 56%),
-        linear-gradient(180deg, #071220 0%, #0a1728 50%, #07111e 100%);
+        linear-gradient(180deg, #2c475d 0%, #34526b 50%, #2a445a 100%);
 }
 
 .dossier-inner {
@@ -472,7 +472,7 @@
     flex-wrap: wrap;
     margin-bottom: 42px;
     padding-bottom: 22px;
-    border-bottom: 1px solid rgba(212, 182, 124, 0.22);
+    border-bottom: 1px solid rgba(240, 218, 170, 0.22);
 }
 
 .dossier-header h2 {
@@ -489,10 +489,10 @@
     font: 500 10px/1.4 var(--font-sans);
     letter-spacing: 0.2em;
     color: var(--gold);
-    border: 1px solid rgba(212, 182, 124, 0.34);
+    border: 1px solid rgba(240, 218, 170, 0.34);
     padding: 8px 14px;
     text-transform: uppercase;
-    background: rgba(12, 26, 42, 0.65);
+    background: rgba(50, 80, 108, 0.65);
 }
 
 .dossier-grid {
@@ -505,9 +505,9 @@
 .dossier-story-card {
     position: relative;
     padding: 34px 34px 32px;
-    border: 1px solid rgba(212, 182, 124, 0.26);
-    background: linear-gradient(145deg, rgba(13, 28, 45, 0.9), rgba(8, 18, 30, 0.92));
-    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.38);
+    border: 1px solid rgba(240, 218, 170, 0.26);
+    background: linear-gradient(145deg, rgba(51, 82, 111, 0.9), rgba(46, 72, 96, 0.92));
+    box-shadow: 0 24px 50px rgba(18, 35, 50, 0.21);
 }
 
 .dossier-story-card::before {
@@ -516,7 +516,7 @@
     top: 12px;
     right: 24px;
     font: 400 72px/1 var(--font-display);
-    color: rgba(212, 182, 124, 0.16);
+    color: rgba(240, 218, 170, 0.16);
     pointer-events: none;
 }
 
@@ -539,7 +539,7 @@
 .dossier-ritual {
     margin-top: 28px;
     padding-top: 24px;
-    border-top: 1px solid rgba(212, 182, 124, 0.16);
+    border-top: 1px solid rgba(240, 218, 170, 0.16);
 }
 
 .dossier-ritual p {
@@ -551,8 +551,8 @@
 .dossier-guarantee {
     margin-top: 20px;
     padding: 14px 16px;
-    border: 1px solid rgba(212, 182, 124, 0.32);
-    background: rgba(212, 182, 124, 0.08);
+    border: 1px solid rgba(240, 218, 170, 0.32);
+    background: rgba(240, 218, 170, 0.08);
     font: 500 12.5px/1.55 var(--font-sans);
     color: var(--gold-bright);
 }
@@ -565,8 +565,8 @@
 
 .dossier-pyramid {
     padding: 26px 28px;
-    border: 1px solid rgba(212, 182, 124, 0.22);
-    background: rgba(11, 24, 39, 0.72);
+    border: 1px solid rgba(240, 218, 170, 0.22);
+    background: rgba(49, 78, 105, 0.72);
 }
 
 .dossier-pyramid-list {
@@ -581,7 +581,7 @@
     gap: 12px;
     align-items: baseline;
     padding-bottom: 12px;
-    border-bottom: 1px solid rgba(212, 182, 124, 0.12);
+    border-bottom: 1px solid rgba(240, 218, 170, 0.12);
 }
 
 .dossier-tier:last-child {
@@ -609,8 +609,8 @@
 
 .dossier-specs {
     padding: 26px 28px;
-    border: 1px solid rgba(212, 182, 124, 0.22);
-    background: rgba(11, 24, 39, 0.72);
+    border: 1px solid rgba(240, 218, 170, 0.22);
+    background: rgba(49, 78, 105, 0.72);
 }
 
 .dossier-specs-grid {
@@ -622,8 +622,8 @@
 
 .dossier-spec-item {
     padding: 12px 14px;
-    border: 1px solid rgba(212, 182, 124, 0.14);
-    background: rgba(7, 17, 29, 0.68);
+    border: 1px solid rgba(240, 218, 170, 0.14);
+    background: rgba(45, 71, 95, 0.68);
 }
 
 .dossier-spec-item span {
@@ -691,7 +691,7 @@
     display: flex;
     flex-direction: column;
     border: 1px solid var(--border-subtle);
-    background: rgba(12, 26, 42, 0.55);
+    background: rgba(50, 80, 108, 0.55);
     padding: 20px;
     transition: border-color 0.25s, transform 0.25s;
 }
@@ -709,8 +709,8 @@
 }
 
 .related-thumb.studio {
-    background: rgba(8, 19, 32, 0.35);
-    border: 1px solid rgba(212, 182, 124, 0.24);
+    background: rgba(46, 73, 98, 0.35);
+    border: 1px solid rgba(240, 218, 170, 0.24);
     border-radius: 6px;
     padding: 10px;
 }

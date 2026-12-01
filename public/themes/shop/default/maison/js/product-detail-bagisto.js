@@ -1,8 +1,20 @@
 (function () {
     const catalog = window.MAISON_CATALOG || [];
     const bagisto = window.MAISON_BAGISTO || {};
+    const i18n = bagisto.i18n || {};
     const current = bagisto.currentProduct || null;
     if (!current) return;
+
+    function t(section, key, fallback, replacements = {}) {
+        let value = i18n?.[section]?.[key];
+        if (typeof value !== 'string' || !value.length) {
+            value = fallback;
+        }
+        return Object.entries(replacements).reduce(
+            (text, [name, val]) => text.replaceAll(`:${name}`, String(val)),
+            value
+        );
+    }
 
     const meta = catalog.find((p) => p.sku === current.sku) || null;
     const cutouts = window.MAISON_CUTOUTS || {};
@@ -55,15 +67,15 @@
 
         if (mode === 'bottle') {
             heroBottle.src = bottleImg;
-            heroBottle.alt = `${current.name} - ảnh chai`;
+            heroBottle.alt = current.name;
             stageInner.classList.toggle('studio-mode', !isTransparent);
         } else if (mode === 'box') {
             heroBottle.src = boxImg;
-            heroBottle.alt = `${current.name} - chai và hộp`;
+            heroBottle.alt = current.name;
             stageInner.classList.toggle('studio-mode', !cutouts[current.sku] && !isTransparent);
         } else if (mode === 'macro') {
             heroBottle.src = bottleImg;
-            heroBottle.alt = `${current.name} - cận cảnh nhãn`;
+            heroBottle.alt = current.name;
             stageInner.classList.toggle('studio-mode', !isTransparent);
             heroBottle.classList.add('macro-zoom');
             if (zoomBadge) zoomBadge.hidden = false;
@@ -95,7 +107,7 @@
         ? meta.brand
         : (current.brand || meta?.brand || 'MAISON P&H');
     const resolvedVolume = (meta && meta.volume) || current.capacity || '100 ml';
-    const resolvedConcentration = (meta && meta.concentration) || current.concentration || 'Chính hãng';
+    const resolvedConcentration = (meta && meta.concentration) || current.concentration || t('spotlight', 'authentic', 'Chính hãng');
     const resolvedFamily = current.fragranceFamily || meta?.categoryLabel || current.sku;
     const hasEditorial = Boolean(meta && meta.name && meta.italicPart);
     const dossier = current.dossier || null;
@@ -105,7 +117,11 @@
     if (hasEditorial) {
         if (eyebrowEl) eyebrowEl.textContent = `${resolvedBrand} · ${meta.collection || resolvedFamily}`;
         if (titleEl) titleEl.innerHTML = `${escapeHtml(meta.name)}<br><i>${escapeHtml(meta.italicPart)}</i>`;
-        if (subtitleEl) subtitleEl.textContent = meta.subtitle || 'Tuyển chọn chính hãng tại Maison P&H.';
+        if (subtitleEl) {
+            subtitleEl.textContent = ((bagisto.locale || 'vi') === 'vi' && meta.subtitle)
+                ? meta.subtitle
+                : `${resolvedBrand} · ${resolvedConcentration}`;
+        }
         if (descEl) descEl.textContent = conciseDesc;
     } else {
         const splitTitle = splitDisplayTitle(current.name);
@@ -130,15 +146,15 @@
         if (hasNotes) {
             notesEl.hidden = false;
             notesEl.innerHTML = `
-                <span><b>ĐẦU</b> <em>${escapeHtml(effectiveNotes.top || '—')}</em></span>
-                <span><b>GIỮA</b> <em>${escapeHtml(effectiveNotes.heart || '—')}</em></span>
-                <span><b>CUỐI</b> <em>${escapeHtml(effectiveNotes.base || '—')}</em></span>
+                <span><b>${escapeHtml(t('pdp', 'noteTopShort', 'ĐẦU'))}</b> <em>${escapeHtml(effectiveNotes.top || '—')}</em></span>
+                <span><b>${escapeHtml(t('pdp', 'noteHeartShort', 'GIỮA'))}</b> <em>${escapeHtml(effectiveNotes.heart || '—')}</em></span>
+                <span><b>${escapeHtml(t('pdp', 'noteBaseShort', 'CUỐI'))}</b> <em>${escapeHtml(effectiveNotes.base || '—')}</em></span>
             `;
         } else {
             const specRows = [
-                current.fragranceFamily ? `<span><b>NHÓM HƯƠNG</b> <em>${escapeHtml(current.fragranceFamily)}</em></span>` : '',
-                current.concentration ? `<span><b>NỒNG ĐỘ</b> <em>${escapeHtml(current.concentration)}</em></span>` : '',
-                current.capacity ? `<span><b>DUNG TÍCH</b> <em>${escapeHtml(current.capacity)}</em></span>` : ''
+                current.fragranceFamily ? `<span><b>${escapeHtml(t('pdp', 'specFamily', 'NHÓM HƯƠNG'))}</b> <em>${escapeHtml(current.fragranceFamily)}</em></span>` : '',
+                current.concentration ? `<span><b>${escapeHtml(t('pdp', 'specConcentration', 'NỒNG ĐỘ'))}</b> <em>${escapeHtml(current.concentration)}</em></span>` : '',
+                current.capacity ? `<span><b>${escapeHtml(t('pdp', 'specVolume', 'DUNG TÍCH'))}</b> <em>${escapeHtml(current.capacity)}</em></span>` : ''
             ].filter(Boolean);
             if (specRows.length > 0) {
                 notesEl.hidden = false;
@@ -163,13 +179,15 @@
     ];
 
     if (current.decantProduct && current.decantProduct.id) {
+        const decantTitle = t('pdp', 'decantTitle', 'Chiết 10 ml');
+        const decantSub = t('pdp', 'decantSub', 'Ống thử chính hãng');
         variants.push({
             productId: current.decantProduct.id,
             available: true,
             sku: current.decantProduct.sku,
-            label: 'Chiết 10 ml · Ống thủy tinh',
-            title: 'Chiết 10 ml',
-            sub: 'Ống thử chính hãng',
+            label: `${decantTitle} · ${decantSub}`,
+            title: decantTitle,
+            sub: decantSub,
             price: Number(current.decantProduct.price)
         });
     }
@@ -213,7 +231,7 @@
 
     document.getElementById('add')?.addEventListener('click', async () => {
         if (!bagisto.cartStoreUrl || !selectedVariant.productId || !selectedVariant.available) {
-            window.MaisonShell?.showToast('Tạm thời chưa thể đặt sản phẩm này.');
+            window.MaisonShell?.showToast(t('shell', 'toastUnavailable', 'Tạm thời chưa thể đặt sản phẩm này.'));
             return;
         }
         try {
@@ -231,22 +249,35 @@
             });
             const data = await res.json();
             if (res.ok) {
-                window.MaisonShell?.showToast(data.message || `Đã thêm ${current.name} vào giỏ hàng`);
+                window.MaisonShell?.showToast(data.message || t('shell', 'toastAddedCart', 'Đã thêm :name vào giỏ hàng', { name: current.name }));
                 await window.MaisonShell?.refreshCart?.();
                 window.MaisonShell?.openCart?.();
             } else {
-                window.MaisonShell?.showToast(data.message || 'Không thể thêm sản phẩm vào giỏ hàng.');
+                window.MaisonShell?.showToast(data.message || t('shell', 'toastAddFailed', 'Không thể thêm sản phẩm vào giỏ hàng.'));
             }
         } catch {
-            window.MaisonShell?.showToast('Lỗi kết nối giỏ hàng, vui lòng thử lại.');
+            window.MaisonShell?.showToast(t('shell', 'toastCartNetworkError', 'Lỗi kết nối giỏ hàng, vui lòng thử lại.'));
         }
     });
 
     if (chaptersEl) {
-        const chapters = meta?.chapters || [
-            { moment: 'VỪA XỊT', title: 'Khoảnh khắc mở đầu', text: 'Nốt hương đầu lan tỏa thanh sạch và tinh tế trên làn da.' },
-            { moment: 'KHI DỊU XUỐNG', title: 'Chiều sâu tầng hương giữa', text: 'Hương thơm dịu lại, hòa quyện tự nhiên cùng nhịp thở.' },
-            { moment: 'LỚP HƯƠNG CÒN LẠI', title: 'Dư âm bền bỉ', text: 'Lớp hương cuối lưu giữ trầm ấm suốt nhiều giờ.' }
+        const useEditorialChapters = (bagisto.locale || 'vi') === 'vi' && Array.isArray(meta?.chapters);
+        const chapters = useEditorialChapters ? meta.chapters : [
+            {
+                moment: t('pdp', 'chapter1Moment', 'VỪA XỊT'),
+                title: t('pdp', 'chapter1Title', 'Khoảnh khắc mở đầu'),
+                text: t('pdp', 'chapter1Text', 'Nốt hương đầu lan tỏa thanh sạch và tinh tế trên làn da.')
+            },
+            {
+                moment: t('pdp', 'chapter2Moment', 'KHI DỊU XUỐNG'),
+                title: t('pdp', 'chapter2Title', 'Chiều sâu tầng hương giữa'),
+                text: t('pdp', 'chapter2Text', 'Hương thơm dịu lại, hòa quyện tự nhiên cùng nhịp thở.')
+            },
+            {
+                moment: t('pdp', 'chapter3Moment', 'LỚP HƯƠNG CÒN LẠI'),
+                title: t('pdp', 'chapter3Title', 'Dư âm bền bỉ'),
+                text: t('pdp', 'chapter3Text', 'Lớp hương cuối lưu giữ trầm ấm suốt nhiều giờ.')
+            }
         ];
         chaptersEl.innerHTML = chapters.map((ch, idx) => `
             <article class="reveal" style="--reveal-delay:${idx * 90}ms">
@@ -265,21 +296,21 @@
         const pyramidBlock = hasDossierNotes
             ? `
                 <div class="dossier-pyramid reveal">
-                    <p class="dossier-label">KIM TỰ THÁP 3 TẦNG HƯƠNG</p>
+                    <p class="dossier-label">${escapeHtml(t('pdp', 'dossierPyramidLabel', 'KIM TỰ THÁP 3 TẦNG HƯƠNG'))}</p>
                     <div class="dossier-pyramid-list">
                         <div class="dossier-tier">
                             <span class="dossier-tier-num">01</span>
-                            <span class="dossier-tier-name">Hương đầu</span>
+                            <span class="dossier-tier-name">${escapeHtml(t('spotlight', 'topNotes', 'Hương đầu'))}</span>
                             <span class="dossier-tier-notes">${escapeHtml(effectiveNotes.top || '—')}</span>
                         </div>
                         <div class="dossier-tier">
                             <span class="dossier-tier-num">02</span>
-                            <span class="dossier-tier-name">Hương giữa</span>
+                            <span class="dossier-tier-name">${escapeHtml(t('spotlight', 'heartNotes', 'Hương giữa'))}</span>
                             <span class="dossier-tier-notes">${escapeHtml(effectiveNotes.heart || '—')}</span>
                         </div>
                         <div class="dossier-tier">
                             <span class="dossier-tier-num">03</span>
-                            <span class="dossier-tier-name">Hương cuối</span>
+                            <span class="dossier-tier-name">${escapeHtml(t('spotlight', 'baseNotes', 'Hương cuối'))}</span>
                             <span class="dossier-tier-notes">${escapeHtml(effectiveNotes.base || '—')}</span>
                         </div>
                     </div>
@@ -290,7 +321,7 @@
         const specsBlock = specsList.length
             ? `
                 <div class="dossier-specs reveal" style="--reveal-delay:90ms">
-                    <p class="dossier-label">THÔNG SỐ KỸ THUẬT &amp; HOÀN CẢNH SỬ DỤNG</p>
+                    <p class="dossier-label">${escapeHtml(t('pdp', 'dossierSpecsLabel', 'THÔNG SỐ KỸ THUẬT & HOÀN CẢNH SỬ DỤNG'))}</p>
                     <div class="dossier-specs-grid">
                         ${specsList.map((spec) => `
                             <div class="dossier-spec-item">
@@ -307,17 +338,17 @@
             <div class="dossier-inner">
                 <div class="dossier-header reveal">
                     <div>
-                        <p class="eyebrow"><span></span> ATELIER DOSSIER · HỒ SƠ ĐIỀU HƯƠNG</p>
-                        <h2>Câu chuyện &amp; bản sắc của <i>${escapeHtml(current.name)}</i></h2>
+                        <p class="eyebrow"><span></span> ${escapeHtml(t('pdp', 'dossierEyebrow', 'ATELIER DOSSIER · HỒ SƠ ĐIỀU HƯƠNG'))}</p>
+                        <h2>${escapeHtml(t('pdp', 'dossierTitlePrefix', 'Câu chuyện & bản sắc của'))} <i>${escapeHtml(current.name)}</i></h2>
                     </div>
                     <span class="dossier-stamp">SKU · ${escapeHtml(current.sku)}</span>
                 </div>
                 <div class="dossier-grid">
                     <div class="dossier-story-card reveal">
-                        <p class="dossier-label">CÂU CHUYỆN &amp; CẢM HỨNG MÙI HƯƠNG</p>
+                        <p class="dossier-label">${escapeHtml(t('pdp', 'dossierStoryLabel', 'CÂU CHUYỆN & CẢM HỨNG MÙI HƯƠNG'))}</p>
                         <blockquote class="dossier-quote">${escapeHtml(dossier.story || conciseDesc)}</blockquote>
                         <div class="dossier-ritual">
-                            <p class="dossier-label">NGHI THỨC LƯU HƯƠNG &amp; BẢO QUẢN</p>
+                            <p class="dossier-label">${escapeHtml(t('pdp', 'dossierRitualLabel', 'NGHI THỨC LƯU HƯƠNG & BẢO QUẢN'))}</p>
                             <p>${escapeHtml(dossier.usage || '')}</p>
                         </div>
                         <div class="dossier-guarantee">${escapeHtml(dossier.guarantee || '')}</div>

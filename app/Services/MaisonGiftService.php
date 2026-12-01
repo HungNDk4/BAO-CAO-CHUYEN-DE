@@ -125,9 +125,11 @@ class MaisonGiftService
                 continue;
             }
 
-            $discountLabel = $rule->action_type === 'by_percent'
-                ? 'Giảm '.rtrim(rtrim(number_format((float) $rule->discount_amount, 2, '.', ''), '0'), '.').'%'
-                : 'Giảm '.core()->currency((float) $rule->discount_amount);
+            $discountValue = $rule->action_type === 'by_percent'
+                ? rtrim(rtrim(number_format((float) $rule->discount_amount, 2, '.', ''), '0'), '.').'%'
+                : core()->currency((float) $rule->discount_amount);
+
+            $discountLabel = trans('shop::maison.gifts.discount-prefix', ['value' => $discountValue]);
 
             $vouchers[] = [
                 'code' => (string) $coupon->code,
@@ -141,11 +143,56 @@ class MaisonGiftService
     }
 
     /**
-     * Return all complimentary gift tiers for frontend display.
+     * Return all complimentary gift tiers localized for frontend display.
      */
     public function getTiers(): array
     {
-        return self::GIFT_TIERS;
+        return [
+            [
+                'id' => 'tier_1',
+                'minAmount' => 1,
+                'badge' => trans('shop::maison.gifts.tier-1-badge'),
+                'title' => trans('shop::maison.gifts.tier-1-title'),
+                'items' => [
+                    trans('shop::maison.gifts.tier-1-item-1'),
+                    trans('shop::maison.gifts.tier-1-item-2'),
+                    trans('shop::maison.gifts.tier-1-item-3'),
+                ],
+            ],
+            [
+                'id' => 'tier_2',
+                'minAmount' => 2500000,
+                'badge' => trans('shop::maison.gifts.tier-2-badge'),
+                'title' => trans('shop::maison.gifts.tier-2-title'),
+                'items' => [
+                    trans('shop::maison.gifts.tier-2-item-1'),
+                    trans('shop::maison.gifts.tier-2-item-2'),
+                    trans('shop::maison.gifts.tier-2-item-3'),
+                ],
+            ],
+            [
+                'id' => 'tier_3',
+                'minAmount' => 5000000,
+                'badge' => trans('shop::maison.gifts.tier-3-badge'),
+                'title' => trans('shop::maison.gifts.tier-3-title'),
+                'items' => [
+                    trans('shop::maison.gifts.tier-3-item-1'),
+                    trans('shop::maison.gifts.tier-3-item-2'),
+                    trans('shop::maison.gifts.tier-3-item-3'),
+                ],
+            ],
+            [
+                'id' => 'tier_4',
+                'minAmount' => 10000000,
+                'badge' => trans('shop::maison.gifts.tier-4-badge'),
+                'title' => trans('shop::maison.gifts.tier-4-title'),
+                'items' => [
+                    trans('shop::maison.gifts.tier-4-item-1'),
+                    trans('shop::maison.gifts.tier-4-item-2'),
+                    trans('shop::maison.gifts.tier-4-item-3'),
+                ],
+            ],
+        ];
     }
 
     /**
@@ -153,20 +200,21 @@ class MaisonGiftService
      */
     public function resolveForAmount(float $subtotal): array
     {
+        $tiers = $this->getTiers();
         $activeTier = null;
-        $nextTier = self::GIFT_TIERS[0];
+        $nextTier = $tiers[0];
 
         if ($subtotal > 0) {
-            foreach (self::GIFT_TIERS as $idx => $tier) {
+            foreach ($tiers as $idx => $tier) {
                 if ($subtotal >= $tier['minAmount']) {
                     $activeTier = $tier;
-                    $nextTier = self::GIFT_TIERS[$idx + 1] ?? null;
+                    $nextTier = $tiers[$idx + 1] ?? null;
                 }
             }
         }
 
         $amountToNext = $nextTier ? max(0, $nextTier['minAmount'] - $subtotal) : 0;
-        $maxThreshold = self::GIFT_TIERS[count(self::GIFT_TIERS) - 1]['minAmount'];
+        $maxThreshold = $tiers[count($tiers) - 1]['minAmount'];
         $progressPercent = $subtotal > 0
             ? (int) min(100, max(12, round(($subtotal / $maxThreshold) * 100)))
             : 0;

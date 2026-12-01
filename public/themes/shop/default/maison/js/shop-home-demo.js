@@ -77,36 +77,21 @@
             ? `${p.concentration}${p.volume ? ` · ${p.volume}` : ''}`
             : (p.volume ? `${p.categoryLabel || authenticLabel} · ${p.volume}` : (p.categoryLabel || authenticLabel));
         const url = p.url || `product-detail-demo.html?sku=${encodeURIComponent(p.sku)}`;
-        const hasNotes = Boolean(p.notes && (p.notes.top || p.notes.heart || p.notes.base));
-        const pyramidHTML = hasNotes
-            ? `
-                <div class="spotlight-tier">
-                    <span>${escapeHtml(t('spotlight', 'topNotes', 'Hương đầu'))}</span>
-                    <p>${escapeHtml(p.notes.top || '—')}</p>
-                </div>
-                <div class="spotlight-tier">
-                    <span>${escapeHtml(t('spotlight', 'heartNotes', 'Hương giữa'))}</span>
-                    <p>${escapeHtml(p.notes.heart || '—')}</p>
-                </div>
-                <div class="spotlight-tier">
-                    <span>${escapeHtml(t('spotlight', 'baseNotes', 'Hương cuối'))}</span>
-                    <p>${escapeHtml(p.notes.base || '—')}</p>
-                </div>
-            `
-            : `
-                <div class="spotlight-tier">
-                    <span>${escapeHtml(t('spotlight', 'fragranceFamily', 'Nhóm hương'))}</span>
-                    <p>${escapeHtml(p.fragranceFamily || p.categoryLabel || t('categories', 'curated', 'Tuyển chọn'))}</p>
-                </div>
-                <div class="spotlight-tier">
-                    <span>${escapeHtml(t('spotlight', 'concentration', 'Nồng độ'))}</span>
-                    <p>${escapeHtml(p.concentration || 'Eau de Parfum')}</p>
-                </div>
-                <div class="spotlight-tier">
-                    <span>${escapeHtml(t('spotlight', 'volume', 'Dung tích'))}</span>
-                    <p>${escapeHtml(p.volume || t('spotlight', 'standard', 'Tiêu chuẩn'))}</p>
-                </div>
-            `;
+        const notes = p.notes || {};
+        const pyramidHTML = `
+            <div class="spotlight-tier">
+                <span>${escapeHtml(t('spotlight', 'topNotes', 'Hương đầu'))}</span>
+                <p>${escapeHtml(notes.top || '—')}</p>
+            </div>
+            <div class="spotlight-tier">
+                <span>${escapeHtml(t('spotlight', 'heartNotes', 'Hương giữa'))}</span>
+                <p>${escapeHtml(notes.heart || '—')}</p>
+            </div>
+            <div class="spotlight-tier">
+                <span>${escapeHtml(t('spotlight', 'baseNotes', 'Hương cuối'))}</span>
+                <p>${escapeHtml(notes.base || '—')}</p>
+            </div>
+        `;
 
         vitrineSpotlight.innerHTML = `
             <div class="spotlight-head">

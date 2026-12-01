@@ -34,10 +34,13 @@ class PerfumeStoreServiceProvider extends ServiceProvider
             $html = <<<'HTML'
 <link rel="stylesheet" href="/fonts/perfume-fonts.css">
 <style>
-    html, body, .font-poppins {
+    * {
+        font-family: inherit;
+    }
+    html, body, .font-poppins, .font-sans {
         font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif !important;
     }
-    .font-dmserif, .dmserif {
+    .font-dmserif, .dmserif, .brand-wordmark, .brand-wordmark span {
         font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif !important;
     }
 </style>
@@ -80,6 +83,10 @@ HTML;
 
         Event::listen('bagisto.shop.checkout.cart.summary.grand_total.after', static function ($viewRenderEventManager): void {
             $viewRenderEventManager->addTemplate('shop::partials.maison-checkout-gifts');
+        });
+
+        Event::listen('bagisto.shop.customers.account.orders.view.before', static function ($viewRenderEventManager): void {
+            $viewRenderEventManager->addTemplate('shop::partials.maison-order-cancel-reason');
         });
     }
 

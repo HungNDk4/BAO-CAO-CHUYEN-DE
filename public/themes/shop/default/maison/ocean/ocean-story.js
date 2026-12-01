@@ -50,8 +50,11 @@
         const echoVideo = document.createElement('video');
         echoVideo.muted = true;
         echoVideo.playsInline = true;
+        echoVideo.disablePictureInPicture = true;
+        echoVideo.disableRemotePlayback = true;
         echoVideo.loop = false;
         echoVideo.preload = 'metadata';
+        echoVideo.dataset.deck = primaryVideo.id || '';
         echoVideo.setAttribute('aria-hidden', 'true');
         echoVideo.src = primaryVideo.getAttribute('src') || primaryVideo.currentSrc;
         plane.insertBefore(echoVideo, canvas);
@@ -310,25 +313,25 @@
     function resolveAdjacentTransition(fromIdx, toIdx) {
         if (fromIdx === 0 && toIdx === 1) {
             return opened
-                ? { video: txVideos.bottleSubmerge, maxSec: 3.45, rate: 1.15, fadeIn: 0.34, fadeOut: 0.58 }
-                : { video: txVideos.submerge, maxSec: 3.45, rate: 1.12, fadeIn: 0.36, fadeOut: 0.58 };
+                ? { video: txVideos.bottleSubmerge, maxSec: 15, rate: 1.35, fadeIn: 0.34, fadeOut: 0.58 }
+                : { video: txVideos.submerge, maxSec: 15, rate: 1.35, fadeIn: 0.36, fadeOut: 0.58 };
         }
         if (fromIdx === 1 && toIdx === 2) {
-            return { video: txVideos.approachRift, maxSec: 3.15, rate: 1.22, fadeIn: 0.32, fadeOut: 0.55 };
+            return { video: txVideos.approachRift, maxSec: 15, rate: 1.35, fadeIn: 0.32, fadeOut: 0.55 };
         }
         if (fromIdx === 2 && toIdx === 3) {
-            return { video: txVideos.approachFloor, maxSec: 2.7, rate: 1.22, fadeIn: 0.32, fadeOut: 0.55 };
+            return { video: txVideos.approachFloor, maxSec: 15, rate: 1.35, fadeIn: 0.32, fadeOut: 0.55 };
         }
         if (fromIdx === 3 && toIdx === 2) {
-            return { video: txVideos.riseFloor, maxSec: 2.7, rate: 1.22, fadeIn: 0.32, fadeOut: 0.55 };
+            return { video: txVideos.riseFloor, maxSec: 15, rate: 1.35, fadeIn: 0.32, fadeOut: 0.55 };
         }
         if (fromIdx === 2 && toIdx === 1) {
-            return { video: txVideos.riseRift, maxSec: 3.15, rate: 1.22, fadeIn: 0.32, fadeOut: 0.55 };
+            return { video: txVideos.riseRift, maxSec: 15, rate: 1.35, fadeIn: 0.32, fadeOut: 0.55 };
         }
         if (fromIdx === 1 && toIdx === 0) {
             return opened
-                ? { video: txVideos.riseBottle, maxSec: 3.45, rate: 1.18, fadeIn: 0.34, fadeOut: 0.58 }
-                : { video: txVideos.riseSurface, maxSec: 3.45, rate: 1.18, fadeIn: 0.34, fadeOut: 0.58 };
+                ? { video: txVideos.riseBottle, maxSec: 15, rate: 1.35, fadeIn: 0.34, fadeOut: 0.58 }
+                : { video: txVideos.riseSurface, maxSec: 15, rate: 1.35, fadeIn: 0.34, fadeOut: 0.58 };
         }
         return null;
     }
@@ -422,7 +425,7 @@
         isTransitioning = false;
         document.body.classList.remove('is-diving');
         if (canvas) {
-            canvas.style.opacity = '0';
+            canvas.style.opacity = '1';
         }
         activateRestingMedia(targetIndex);
         setActiveSlide(targetIndex);
@@ -522,7 +525,9 @@
             const ratio = Math.max(0, Math.min(1, effectiveTime / Math.max(0.5, targetEnd)));
 
             let alpha = 1;
-            if (effectiveTime < tx.fadeIn) {
+            if (vid.readyState < 2 || cur <= 0.015) {
+                alpha = 0;
+            } else if (effectiveTime < tx.fadeIn) {
                 alpha = easeInOutSine(effectiveTime / tx.fadeIn);
             } else if (effectiveTime > targetEnd - tx.fadeOut) {
                 const outU = Math.max(0, Math.min(1, (effectiveTime - (targetEnd - tx.fadeOut)) / tx.fadeOut));
@@ -556,7 +561,7 @@
             animRaf = requestAnimationFrame(monitor);
         }).catch(() => {
             resetAllTxVideos();
-            runCanvasTransition(fromIndex, toIndex);
+            finishChapterSettlement(toIndex);
         });
     }
 
@@ -589,7 +594,7 @@
         if (tx?.video) {
             runNativeVideoTransition(currentChapter, clamped, tx);
         } else if (canvas && ctx) {
-            runCanvasTransition(currentChapter, clamped);
+            finishChapterSettlement(clamped);
         } else {
             finishChapterSettlement(clamped);
         }
@@ -716,7 +721,108 @@
         return found >= 0 ? found : 0;
     }
 
-    preloadSequence();
+
+    let pointerTargetX = 0;
+    let pointerTargetY = 0;
+    let pointerCurX = 0;
+    let pointerCurY = 0;
+    let parallaxRaf = null;
+
+    function applyCursorParallax() {
+        parallaxRaf = null;
+        if (reducedMotion.matches || document.hidden) return;
+
+        pointerCurX += (pointerTargetX - pointerCurX) * 0.085;
+        pointerCurY += (pointerTargetY - pointerCurY) * 0.085;
+
+        const activeSlide = slides[currentChapter];
+        if (activeSlide) {
+            activeSlide.style.setProperty('--copy-x', `${(-pointerCurX * 10).toFixed(2)}px`);
+            activeSlide.style.setProperty('--copy-y', `${(-pointerCurY * 7).toFixed(2)}px`);
+            activeSlide.style.setProperty('--panel-x', `${(pointerCurX * 14).toFixed(2)}px`);
+            activeSlide.style.setProperty('--panel-y', `${(pointerCurY * 10).toFixed(2)}px`);
+            activeSlide.style.setProperty('--panel-rx', `${(-pointerCurY * 4.2).toFixed(2)}deg`);
+            activeSlide.style.setProperty('--panel-ry', `${(pointerCurX * 4.8).toFixed(2)}deg`);
+            activeSlide.style.setProperty('--glow-x', `${(50 + pointerCurX * 36).toFixed(1)}%`);
+            activeSlide.style.setProperty('--glow-y', `${(45 + pointerCurY * 36).toFixed(1)}%`);
+        }
+
+        const settled = Math.abs(pointerTargetX - pointerCurX) < 0.002 && Math.abs(pointerTargetY - pointerCurY) < 0.002;
+        if (!settled) {
+            parallaxRaf = requestAnimationFrame(applyCursorParallax);
+        }
+    }
+
+    function scheduleCursorParallax() {
+        if (reducedMotion.matches || document.hidden || parallaxRaf) return;
+        parallaxRaf = requestAnimationFrame(applyCursorParallax);
+    }
+
+    window.addEventListener('pointermove', (event) => {
+        if (event.pointerType === 'touch') return;
+        pointerTargetX = Math.max(-1, Math.min(1, (event.clientX / Math.max(1, window.innerWidth)) * 2 - 1));
+        pointerTargetY = Math.max(-1, Math.min(1, (event.clientY / Math.max(1, window.innerHeight)) * 2 - 1));
+        scheduleCursorParallax();
+    }, { passive: true });
+
+    window.addEventListener('pointerleave', () => {
+        pointerTargetX = 0;
+        pointerTargetY = 0;
+        scheduleCursorParallax();
+    });
+
+    function drawVideoLayer(video, alpha) {
+        if (!ctx || !canvas || !video || alpha <= 0.004 || video.readyState < 2 || !video.videoWidth || !video.videoHeight) {
+            return false;
+        }
+        const cw = canvas.width;
+        const ch = canvas.height;
+        const vw = video.videoWidth;
+        const vh = video.videoHeight;
+        const isIdle = video.id === 'idle' || video.dataset.deck === 'idle';
+        const zoom = isIdle ? 1 : 1.12;
+        const ox = isIdle ? 0.5 : 0.36;
+        const oy = isIdle ? 0.5 : 0.42;
+
+        const baseScale = Math.max(cw / vw, ch / vh);
+        const effScale = baseScale * zoom;
+        const drawW = vw * effScale;
+        const drawH = vh * effScale;
+        const dx = cw * ox - drawW * ox;
+        const dy = ch * oy - drawH * oy;
+
+        ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+        ctx.drawImage(video, dx, dy, drawW, drawH);
+        ctx.globalAlpha = 1;
+        return true;
+    }
+
+    function renderBackdropCanvas() {
+        if (ctx && canvas && plane && !document.hidden) {
+            const baseVideos = plane.querySelectorAll('video.current');
+            const echoVideos = plane.querySelectorAll('video.loop-echo');
+            const txActive = plane.querySelectorAll('video.tx-active');
+
+            baseVideos.forEach((v) => {
+                const a = v.style.opacity === '' ? 1 : Number(v.style.opacity);
+                drawVideoLayer(v, Number.isFinite(a) ? a : 1);
+            });
+            echoVideos.forEach((v) => {
+                const a = Number(v.style.opacity || 0);
+                drawVideoLayer(v, Number.isFinite(a) ? a : 0);
+            });
+            txActive.forEach((v) => {
+                const a = Number(v.style.opacity || 0);
+                drawVideoLayer(v, Number.isFinite(a) ? a : 0);
+            });
+        }
+        requestAnimationFrame(renderBackdropCanvas);
+    }
+
     resizeCanvas();
     finishChapterSettlement(resolveInitialChapter());
+    if (ctx && canvas) {
+        canvas.style.opacity = '1';
+        requestAnimationFrame(renderBackdropCanvas);
+    }
 })();

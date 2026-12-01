@@ -23,6 +23,10 @@
         $productUrls = [];
     }
 
+    $profondoUrl = $productUrls['PERFUME-0104'] ?? route('shop.search.index', ['query' => 'Profondo']);
+    $bleuUrl = $productUrls['PERFUME-0102'] ?? route('shop.search.index', ['query' => 'Bleu de Chanel']);
+    $santalUrl = $productUrls['PERFUME-0153'] ?? route('shop.search.index', ['query' => 'Santal 33']);
+
     $landingBaseQuery = \Illuminate\Support\Arr::except(request()->query(), ['locale']);
     $landingViUrl = request()->url().'?'.http_build_query(array_merge($landingBaseQuery, ['locale' => 'vi']));
     $landingEnUrl = request()->url().'?'.http_build_query(array_merge($landingBaseQuery, ['locale' => 'en']));
@@ -40,31 +44,25 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/ocean/ocean-story.css') }}?v=20">
-    <script defer src="{{ asset('themes/shop/default/maison/ocean/ocean-story.js') }}?v=18"></script>
-    <script type="module" src="{{ asset('themes/shop/default/maison/ocean/ocean-bottles-3d.js') }}?v=3"></script>
+    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/ocean/ocean-story.css') }}?v=33">
+    <script defer src="{{ asset('themes/shop/default/maison/ocean/ocean-story.js') }}?v=33"></script>
     <script defer src="{{ asset('themes/shop/default/maison/ocean/ocean-audio.js') }}?v=3"></script>
 </head>
 <body class="guided-ocean" data-ocean-depth="0">
     <div class="backdrop" aria-hidden="true">
         <div class="plane">
-            <video id="idle" src="{{ route('shop.maison.media', 'ocean/preview-media/maison-ocean.mp4') }}?v=2" poster="{{ asset('themes/shop/default/maison/ocean/preview-media/surface.png') }}" muted playsinline preload="auto"></video>
-            <video id="reveal" src="{{ route('shop.maison.media', 'ocean/preview-media/fracture.mp4') }}" muted playsinline preload="auto"></video>
-            <video id="bottle" src="{{ route('shop.maison.media', 'ocean/preview-media/bottle-loop.mp4') }}" muted loop playsinline preload="metadata"></video>
-            <video id="shallow" src="{{ route('shop.maison.media', 'ocean/preview-media/shallow-loop.mp4') }}" muted playsinline preload="metadata"></video>
-            <video id="rift" src="{{ route('shop.maison.media', 'ocean/rift-anchored.mp4') }}?v=2" muted playsinline preload="metadata"></video>
-            <video id="floor" src="{{ route('shop.maison.media', 'ocean/floor-anchored.mp4') }}?v=2" muted playsinline preload="metadata"></video>
-            <video id="tx-submerge" class="tx-video" src="{{ route('shop.maison.media', 'ocean/preview-media/submerge.mp4') }}" muted playsinline preload="auto"></video>
-            <video id="tx-bottle-submerge" class="tx-video" src="{{ route('shop.maison.media', 'ocean/preview-media/bottle-submerge.mp4') }}" muted playsinline preload="none"></video>
-            <video id="tx-approach-rift" class="tx-video" src="{{ route('shop.maison.media', 'ocean/approach-rift.mp4') }}" muted playsinline preload="none"></video>
-            <video id="tx-approach-floor" class="tx-video" src="{{ route('shop.maison.media', 'ocean/approach-floor.mp4') }}" muted playsinline preload="none"></video>
-            <video id="tx-rise-surface" class="tx-video" src="{{ route('shop.maison.media', 'ocean/preview-media/rise-to-surface.mp4') }}" muted playsinline preload="none"></video>
-            <video id="tx-rise-bottle" class="tx-video" src="{{ route('shop.maison.media', 'ocean/preview-media/rise-to-bottle.mp4') }}" muted playsinline preload="none"></video>
-            <video id="tx-rise-rift" class="tx-video" src="{{ route('shop.maison.media', 'ocean/rise-from-rift.mp4') }}" muted playsinline preload="none"></video>
-            <video id="tx-rise-floor" class="tx-video" src="{{ route('shop.maison.media', 'ocean/rise-from-floor.mp4') }}" muted playsinline preload="none"></video>
+            <video id="idle" src="{{ asset('themes/shop/default/maison/ocean/coast/surface.mp4') }}" poster="{{ asset('themes/shop/default/maison/ocean/coast/surface.jpg') }}" muted playsinline disablepictureinpicture disableremoteplayback preload="auto"></video>
+            <video id="shallow" src="{{ asset('themes/shop/default/maison/ocean/coast/profondo.mp4') }}" muted playsinline disablepictureinpicture disableremoteplayback preload="auto"></video>
+            <video id="rift" src="{{ asset('themes/shop/default/maison/ocean/coast/bleu.mp4') }}" muted playsinline disablepictureinpicture disableremoteplayback preload="auto"></video>
+            <video id="floor" src="{{ asset('themes/shop/default/maison/ocean/coast/santal.mp4') }}" muted playsinline disablepictureinpicture disableremoteplayback preload="metadata"></video>
+            <video id="tx-submerge" class="tx-video" src="{{ asset('themes/shop/default/maison/ocean/coast/down-1.mp4') }}" muted playsinline disablepictureinpicture disableremoteplayback preload="auto"></video>
+            <video id="tx-approach-rift" class="tx-video" src="{{ asset('themes/shop/default/maison/ocean/coast/down-2.mp4') }}" muted playsinline disablepictureinpicture disableremoteplayback preload="auto"></video>
+            <video id="tx-approach-floor" class="tx-video" src="{{ asset('themes/shop/default/maison/ocean/coast/down-3.mp4') }}?v=2" muted playsinline disablepictureinpicture disableremoteplayback preload="metadata"></video>
+            <video id="tx-rise-surface" class="tx-video" src="{{ asset('themes/shop/default/maison/ocean/coast/up-1.mp4') }}" muted playsinline disablepictureinpicture disableremoteplayback preload="metadata"></video>
+            <video id="tx-rise-rift" class="tx-video" src="{{ asset('themes/shop/default/maison/ocean/coast/up-2.mp4') }}" muted playsinline disablepictureinpicture disableremoteplayback preload="metadata"></video>
+            <video id="tx-rise-floor" class="tx-video" src="{{ asset('themes/shop/default/maison/ocean/coast/up-3.mp4') }}?v=2" muted playsinline disablepictureinpicture disableremoteplayback preload="metadata"></video>
             <canvas
                 id="ocean-canvas"
-                data-frame-base="{{ asset('themes/shop/default/maison/ocean/frames/frame_') }}"
                 data-frame-count="138"
                 data-retry-gem="{{ trans('landing.retry_gem') }}"
             ></canvas>
@@ -93,9 +91,9 @@
                 <p class="chapter-lead">{{ trans('landing.intro') }}<br>{{ trans('landing.intro_end') }}</p>
             </div>
             <div class="plane target-plane">
-                <button id="gem" type="button" aria-label="{{ trans('landing.gem_label') }}">
-                    <span>{{ trans('landing.gem') }}</span>
-                </button>
+                <a class="coast-bottle coast-bottle-0" href="{{ $profondoUrl }}"><span>Acqua di Giò Profondo ↗</span></a>
+                <a class="coast-bottle coast-bottle-1" href="{{ $bleuUrl }}"><span>Bleu de Chanel ↗</span></a>
+                <a class="coast-bottle coast-bottle-2" href="{{ $santalUrl }}"><span>Santal 33 ↗</span></a>
             </div>
             <p class="status" role="status"></p>
             <a href="#profondo" class="down" data-chapter-jump="1">↓ &nbsp; {{ trans('landing.dive') }}</a>
@@ -106,23 +104,32 @@
                 <p class="place">{{ trans('landing.surface') }}</p>
                 <h2>Acqua di Giò<br><i>Profondo</i></h2>
                 <p class="chapter-lead">{{ trans('landing.surface_story') }}</p>
-                <a class="product" href="{{ $productUrls['PERFUME-0104'] ?? route('shop.cabinet.index') }}">
+                <a class="product" href="{{ $profondoUrl }}">
                     <img src="{{ asset('themes/shop/default/maison/ocean/acqua-di-gio-profondo.png') }}" alt="Acqua di Giò Profondo">
                     <span>{{ trans('landing.discover') }} Profondo ↗</span>
                 </a>
             </div>
-            <div
-                class="bottle-stage bottle-stage--profondo"
-                data-bottle-id="profondo"
-                data-chapter-index="1"
-                aria-label="Acqua di Giò Profondo 360°"
-            >
-                <div class="bottle-float-wrap">
-                    <img class="bottle-fallback" src="{{ asset('themes/shop/default/maison/ocean/acqua-di-gio-profondo.png') }}" alt="" decoding="async">
-                    <canvas class="bottle-360-canvas" width="420" height="520"></canvas>
-                </div>
-                <span class="bottle-hint">{{ trans('landing.rotate_hint') }}</span>
-            </div>
+            <article class="story-panel" aria-label="Acqua di Giò Profondo">
+                <p class="story-panel-kicker">{{ trans('landing.profondo_kicker') }}</p>
+                <h3 class="story-panel-title">{{ trans('landing.profondo_story_title') }}</h3>
+                <p class="story-panel-body">{{ trans('landing.profondo_story_p1') }}</p>
+                <p class="story-panel-body">{{ trans('landing.profondo_story_p2') }}</p>
+                <dl class="story-panel-notes">
+                    <div>
+                        <dt>{{ trans('landing.note_top') }}</dt>
+                        <dd>{{ trans('landing.profondo_note_top') }}</dd>
+                    </div>
+                    <div>
+                        <dt>{{ trans('landing.note_heart') }}</dt>
+                        <dd>{{ trans('landing.profondo_note_heart') }}</dd>
+                    </div>
+                    <div>
+                        <dt>{{ trans('landing.note_base') }}</dt>
+                        <dd>{{ trans('landing.profondo_note_base') }}</dd>
+                    </div>
+                </dl>
+                <p class="story-panel-mood">{{ trans('landing.profondo_mood') }}</p>
+            </article>
         </section>
 
         <section class="chapter-slide chapter-showcase" id="bleu" data-chapter="2" aria-hidden="true">
@@ -130,23 +137,32 @@
                 <p class="place">{{ trans('landing.rift') }}</p>
                 <h2>Bleu de <i>Chanel</i></h2>
                 <p class="chapter-lead">{{ trans('landing.rift_story') }}</p>
-                <a class="product" href="{{ $productUrls['PERFUME-0102'] ?? route('shop.cabinet.index') }}">
+                <a class="product" href="{{ $bleuUrl }}">
                     <img src="{{ asset('themes/shop/default/maison/ocean/bleu-de-chanel-parfum.png') }}" alt="Bleu de Chanel">
                     <span>{{ trans('landing.discover') }} Bleu de Chanel ↗</span>
                 </a>
             </div>
-            <div
-                class="bottle-stage bottle-stage--bleu"
-                data-bottle-id="bleu"
-                data-chapter-index="2"
-                aria-label="Bleu de Chanel Parfum 360°"
-            >
-                <div class="bottle-float-wrap">
-                    <img class="bottle-fallback" src="{{ asset('themes/shop/default/maison/ocean/bleu-de-chanel-parfum.png') }}" alt="" decoding="async">
-                    <canvas class="bottle-360-canvas" width="420" height="520"></canvas>
-                </div>
-                <span class="bottle-hint">{{ trans('landing.rotate_hint') }}</span>
-            </div>
+            <article class="story-panel" aria-label="Bleu de Chanel">
+                <p class="story-panel-kicker">{{ trans('landing.bleu_kicker') }}</p>
+                <h3 class="story-panel-title">{{ trans('landing.bleu_story_title') }}</h3>
+                <p class="story-panel-body">{{ trans('landing.bleu_story_p1') }}</p>
+                <p class="story-panel-body">{{ trans('landing.bleu_story_p2') }}</p>
+                <dl class="story-panel-notes">
+                    <div>
+                        <dt>{{ trans('landing.note_top') }}</dt>
+                        <dd>{{ trans('landing.bleu_note_top') }}</dd>
+                    </div>
+                    <div>
+                        <dt>{{ trans('landing.note_heart') }}</dt>
+                        <dd>{{ trans('landing.bleu_note_heart') }}</dd>
+                    </div>
+                    <div>
+                        <dt>{{ trans('landing.note_base') }}</dt>
+                        <dd>{{ trans('landing.bleu_note_base') }}</dd>
+                    </div>
+                </dl>
+                <p class="story-panel-mood">{{ trans('landing.bleu_mood') }}</p>
+            </article>
         </section>
 
         <section class="chapter-slide chapter-showcase" id="santal" data-chapter="3" aria-hidden="true">
@@ -154,23 +170,32 @@
                 <p class="place">{{ trans('landing.floor') }}</p>
                 <h2>Santal <i>33</i></h2>
                 <p class="chapter-lead">{{ trans('landing.floor_story') }}</p>
-                <a class="product" href="{{ $productUrls['PERFUME-0153'] ?? route('shop.cabinet.index') }}">
+                <a class="product" href="{{ $santalUrl }}">
                     <img src="{{ asset('themes/shop/default/maison/ocean/le-labo-santal-33.png') }}" alt="Santal 33">
                     <span>{{ trans('landing.discover') }} Santal 33 ↗</span>
                 </a>
             </div>
-            <div
-                class="bottle-stage bottle-stage--santal"
-                data-bottle-id="santal"
-                data-chapter-index="3"
-                aria-label="Le Labo Santal 33 360°"
-            >
-                <div class="bottle-float-wrap">
-                    <img class="bottle-fallback" src="{{ asset('themes/shop/default/maison/ocean/le-labo-santal-33.png') }}" alt="" decoding="async">
-                    <canvas class="bottle-360-canvas" width="420" height="520"></canvas>
-                </div>
-                <span class="bottle-hint">{{ trans('landing.rotate_hint') }}</span>
-            </div>
+            <article class="story-panel" aria-label="Santal 33">
+                <p class="story-panel-kicker">{{ trans('landing.santal_kicker') }}</p>
+                <h3 class="story-panel-title">{{ trans('landing.santal_story_title') }}</h3>
+                <p class="story-panel-body">{{ trans('landing.santal_story_p1') }}</p>
+                <p class="story-panel-body">{{ trans('landing.santal_story_p2') }}</p>
+                <dl class="story-panel-notes">
+                    <div>
+                        <dt>{{ trans('landing.note_top') }}</dt>
+                        <dd>{{ trans('landing.santal_note_top') }}</dd>
+                    </div>
+                    <div>
+                        <dt>{{ trans('landing.note_heart') }}</dt>
+                        <dd>{{ trans('landing.santal_note_heart') }}</dd>
+                    </div>
+                    <div>
+                        <dt>{{ trans('landing.note_base') }}</dt>
+                        <dd>{{ trans('landing.santal_note_base') }}</dd>
+                    </div>
+                </dl>
+                <p class="story-panel-mood">{{ trans('landing.santal_mood') }}</p>
+            </article>
             <div class="seabed-links">
                 <a href="{{ route('shop.order_tracking.index') }}">{{ trans('perfume.tracking.title') }}</a>
                 <span aria-hidden="true">·</span>

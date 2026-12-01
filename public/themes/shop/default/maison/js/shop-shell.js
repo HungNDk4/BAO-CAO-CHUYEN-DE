@@ -80,9 +80,11 @@
                 fragranceFamily: dbItem.fragranceFamily || '',
                 hoverNote: ed.hoverNote || dbItem.shortDescription || t('shell', 'defaultHoverNote', 'Tuyển chọn chính hãng tại Maison P&H.'),
                 moods: ed.moods || [],
-                notes: (ed.notes && (ed.notes.top || ed.notes.heart || ed.notes.base))
-                    ? ed.notes
-                    : (dbItem.notes || { top: '', heart: '', base: '' })
+                notes: (searchLocale !== 'vi' && dbItem.notes && (dbItem.notes.top || dbItem.notes.heart || dbItem.notes.base))
+                    ? dbItem.notes
+                    : ((ed.notes && (ed.notes.top || ed.notes.heart || ed.notes.base))
+                        ? ed.notes
+                        : (dbItem.notes || { top: '', heart: '', base: '' }))
             };
         });
         window.MAISON_CATALOG = catalog;

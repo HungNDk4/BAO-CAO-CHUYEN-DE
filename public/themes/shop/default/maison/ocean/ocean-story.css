@@ -60,31 +60,29 @@ button:focus-visible {
 
 .backdrop .plane {
     isolation: isolate;
-    background: #091422 url(preview-media/surface.png) center / cover;
+    background: #091422 url(coast/surface.jpg) center / cover;
 }
 
 .plane video {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0;
-    z-index: 0;
+    left: -200vw;
+    top: -200vh;
+    width: 320px;
+    height: 180px;
+    opacity: 0.001 !important;
+    z-index: -1;
     pointer-events: none;
 }
 
-.plane video.current {
-    opacity: 1;
-    z-index: 1;
-}
-
-.plane video.loop-echo {
-    z-index: 2;
-}
-
-.plane video.tx-active {
-    z-index: 3;
+.plane video::-webkit-media-controls,
+.plane video::-webkit-media-controls-enclosure,
+.plane video::-webkit-media-controls-panel,
+.plane video::-webkit-media-controls-start-playback-button,
+.plane video::-webkit-media-controls-overlay-play-button {
+    display: none !important;
+    -webkit-appearance: none;
+    opacity: 0 !important;
+    pointer-events: none !important;
 }
 
 #ocean-canvas {
@@ -93,9 +91,8 @@ button:focus-visible {
     width: 100%;
     height: 100%;
     z-index: 4;
-    opacity: 0;
+    opacity: 1;
     pointer-events: none;
-    will-change: opacity;
 }
 
 .veil {
@@ -267,88 +264,85 @@ h2 i {
     border-color: #b5d6e4;
 }
 
-.bottle-stage {
+.story-panel {
     position: relative;
     z-index: 3;
-    flex: 0 0 auto;
-    width: clamp(220px, 23vw, 315px);
-    aspect-ratio: 420 / 520;
-    padding: 12px;
-    margin-right: clamp(1rem, 4.5vw, 5.5rem);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: grab;
-    user-select: none;
-    touch-action: none;
+    flex: 0 1 31rem;
+    max-width: 31rem;
+    padding: clamp(1.45rem, 2.4vw, 2.2rem) clamp(1.5rem, 2.6vw, 2.4rem);
+    background:
+        radial-gradient(420px circle at var(--glow-x, 50%) var(--glow-y, 35%), rgba(206, 230, 245, 0.16), transparent 60%),
+        linear-gradient(155deg, rgba(16, 36, 54, 0.72), rgba(8, 22, 36, 0.56));
+    border: 1px solid rgba(214, 232, 244, 0.24);
+    border-radius: 3px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 24px 54px rgba(3, 12, 22, 0.42), inset 0 1px 0 rgba(235, 245, 252, 0.14);
+    transform:
+        perspective(1100px)
+        translate3d(var(--panel-x, 0px), var(--panel-y, 0px), 0)
+        rotateX(var(--panel-rx, 0deg))
+        rotateY(var(--panel-ry, 0deg));
+    transform-style: preserve-3d;
+    will-change: transform;
 }
 
-.bottle-stage:active {
-    cursor: grabbing;
-}
-
-.bottle-stage--santal {
-    width: clamp(205px, 21vw, 285px);
-    align-self: flex-end;
-    margin-bottom: 4svh;
-}
-
-.bottle-float-wrap {
-    position: relative;
-    width: 100%;
-    height: 100%;
-}
-
-.bottle-fallback {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    filter: drop-shadow(0 20px 32px rgba(2, 10, 22, 0.72));
-}
-
-.bottle-stage:not(.bottle-3d-ready) .bottle-360-canvas,
-.bottle-stage:not(.bottle-3d-ready) .bottle-hint,
-.bottle-3d-ready .bottle-fallback {
-    visibility: hidden;
-}
-
-.bottle-360-canvas {
-    width: 100%;
-    height: 100%;
-    display: block;
-}
-
-.bottle-stage--profondo .bottle-360-canvas {
-    filter: drop-shadow(0 20px 32px rgba(2, 10, 22, 0.72));
-}
-
-.bottle-stage--bleu .bottle-360-canvas {
-    filter: drop-shadow(0 24px 38px rgba(1, 6, 16, 0.85));
-}
-
-.bottle-stage--santal .bottle-360-canvas {
-    filter: drop-shadow(0 22px 34px rgba(2, 8, 18, 0.86));
-}
-
-.bottle-hint {
-    position: absolute;
-    bottom: -1.15rem;
-    left: 50%;
-    transform: translateX(-50%);
-    white-space: nowrap;
-    font: 400 0.68rem/1 'Be Vietnam Pro', sans-serif;
-    letter-spacing: 0.16em;
+.story-panel-kicker {
+    margin: 0 0 0.7rem;
+    font: 500 0.68rem/1.4 'Be Vietnam Pro', sans-serif;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: rgba(234, 210, 161, 0.66);
-    opacity: 0.72;
-    transition: opacity 0.6s ease;
-    pointer-events: none;
+    color: var(--gold-bright);
 }
 
-.bottle-stage.has-interacted .bottle-hint {
-    opacity: 0;
+.story-panel-title {
+    margin: 0 0 1rem;
+    font: 400 clamp(1.5rem, 2.3vw, 2.05rem)/1.2 'Cormorant Garamond', 'Times New Roman', serif;
+    letter-spacing: -0.015em;
+    color: #f7f9fb;
+}
+
+.story-panel-body {
+    margin: 0 0 0.85rem;
+    font: 300 0.92rem/1.72 'Be Vietnam Pro', sans-serif;
+    color: rgba(233, 241, 247, 0.88);
+}
+
+.story-panel-notes {
+    margin: 1.15rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(214, 232, 244, 0.18);
+    display: grid;
+    gap: 0.55rem;
+}
+
+.story-panel-notes > div {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 0.75rem;
+    align-items: baseline;
+}
+
+.story-panel-notes dt {
+    font: 500 0.68rem/1.4 'Be Vietnam Pro', sans-serif;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ice);
+}
+
+.story-panel-notes dd {
+    margin: 0;
+    font: 400 0.84rem/1.5 'Be Vietnam Pro', sans-serif;
+    color: #f4f7fa;
+}
+
+.story-panel-mood {
+    margin: 1.1rem 0 0;
+    padding-top: 0.85rem;
+    border-top: 1px solid rgba(214, 232, 244, 0.14);
+    font: italic 400 1.02rem/1.4 'Cormorant Garamond', 'Times New Roman', serif;
+    letter-spacing: 0.04em;
+    color: var(--gold-bright);
 }
 
 .seabed-links {
@@ -459,19 +453,32 @@ h2 i {
         padding-top: 11.5svh;
     }
 
-    .bottle-stage {
-        align-self: center;
-        width: min(44vw, 185px);
-        margin-right: 0;
-        margin-bottom: 0;
-        padding: 10px;
+    .story-panel {
+        width: 100%;
+        max-width: 100%;
+        padding: 1.15rem 1.25rem;
     }
 
-    .bottle-stage--santal {
-        align-self: center;
-        width: min(42vw, 175px);
-        margin-right: 0;
-        margin-bottom: 0;
+    .story-panel-body {
+        font-size: 0.82rem;
+        line-height: 1.55;
+        margin-bottom: 0.55rem;
+    }
+
+    .story-panel-notes {
+        margin-top: 0.75rem;
+        padding-top: 0.7rem;
+        gap: 0.35rem;
+    }
+
+    .story-panel-notes > div {
+        grid-template-columns: 4.8rem 1fr;
+    }
+
+    .story-panel-mood {
+        margin-top: 0.7rem;
+        padding-top: 0.6rem;
+        font-size: 0.9rem;
     }
 
     .status {
@@ -528,13 +535,8 @@ h2 i {
         height: 2.4rem;
     }
 
-    .bottle-stage {
-        width: min(42vw, 170px);
-    }
-
-    .bottle-hint {
-        bottom: -1rem;
-        font-size: 0.64rem;
+    .story-panel-body:nth-of-type(2) {
+        display: none;
     }
 
     #gem {
@@ -567,4 +569,17 @@ h2 i {
     .bottle-float-wrap {
         animation: none !important;
     }
+}
+
+.coast-bottle { position:absolute; pointer-events:auto; display:grid; align-items:end; justify-items:center; border-radius:12%; color:ivory; text-decoration:none; }
+.coast-bottle-0 { left:61.7%; top:48%; width:11.2%; height:39%; }
+.coast-bottle-1 { left:60.8%; top:11%; width:7.8%; height:20%; }
+.coast-bottle-2 { left:86%; top:28%; width:7%; height:25%; }
+.coast-bottle span { white-space:nowrap; padding:.35em .7em; background:transparent; text-shadow:0 2px 14px rgba(4,14,24,.96), 0 0 24px rgba(4,14,24,.82); border-radius:2px; opacity:0; transition:opacity .25s; }
+.coast-bottle:is(:hover,:focus-visible) span { opacity:1; }
+.coast-bottle:is(:hover,:focus-visible) { box-shadow:0 12px 18px -12px #b9d9ee; }
+@media(max-aspect-ratio:1/1) {
+ #surface .target-plane { inset:auto 1rem 5rem; width:auto; height:auto; transform:none; display:flex; justify-content:center; gap:.4rem; }
+ .coast-bottle { position:static; width:auto; height:auto; min-height:44px; align-items:center; }
+ .coast-bottle span { opacity:1; font-size:.8rem; }
 }
