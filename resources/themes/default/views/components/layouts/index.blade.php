@@ -10,6 +10,8 @@
     $shippingInfo = $maisonCatalogService->getShippingConfig();
     $catalog = $maisonCatalogService->getCabinetCatalog();
     $maisonProducts = $catalog['bySku'];
+    $maisonGiftTiers = app(\App\Services\MaisonGiftService::class)->getTiers();
+    $maisonI18n = $maisonCatalogService->getFrontendI18n();
 @endphp
 
 <!DOCTYPE html>
@@ -48,8 +50,8 @@
             href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
         />
 
-        <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/shop-shell.css') }}?v={{ filemtime(public_path('themes/shop/default/maison/css/shop-shell.css')) }}">
-        <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/maison-bagisto-theme.css') }}?v={{ filemtime(public_path('themes/shop/default/maison/css/maison-bagisto-theme.css')) }}">
+        <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/shop-shell.css') }}?v=7">
+        <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/maison-bagisto-theme.css') }}?v=3">
 
         @stack('styles')
 
@@ -114,6 +116,7 @@
         {!! view_render_event('bagisto.shop.layout.vue-app-mount.before') !!}
         <script>
             window.MAISON_BAGISTO = window.MAISON_BAGISTO || {
+                locale: '{{ app()->getLocale() }}',
                 csrfToken: '{{ csrf_token() }}',
                 searchUrl: '{{ route('shop.search.index') }}',
                 cartPageUrl: '{{ route('shop.checkout.cart.index') }}',
@@ -124,6 +127,8 @@
                 cartDestroyUrl: '{{ route('shop.api.checkout.cart.destroy') }}',
                 subscriptionUrl: '{{ route('shop.maison.subscription') }}',
                 shippingInfo: @json($shippingInfo),
+                giftTiers: @json($maisonGiftTiers),
+                i18n: @json($maisonI18n),
                 dbItems: @json($catalog['items']),
                 products: @json($maisonProducts)
             };
@@ -147,7 +152,7 @@
         {!! view_render_event('bagisto.shop.layout.vue-app-mount.after') !!}
 
         <script defer src="{{ asset('themes/shop/default/maison/js/catalog-data.js') }}?v=4"></script>
-        <script defer src="{{ asset('themes/shop/default/maison/js/shop-shell.js') }}?v={{ filemtime(public_path('themes/shop/default/maison/js/shop-shell.js')) }}"></script>
+        <script defer src="{{ asset('themes/shop/default/maison/js/shop-shell.js') }}?v=10"></script>
 
         <script type="text/javascript">
             {!! core()->getConfigData('general.content.custom_scripts.custom_javascript') !!}

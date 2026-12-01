@@ -1,43 +1,585 @@
-*{box-sizing:border-box}
-:root{color-scheme:dark;background:#071321;color:#f5f1e9;font:16px/1.5 'Be Vietnam Pro',Arial,sans-serif}
-body{margin:0}
-a,button{color:inherit}
-a{text-decoration:none}
-a:focus-visible,button:focus-visible{outline:2px solid #e2f1ff;outline-offset:5px}
-.backdrop{position:fixed;inset:0;overflow:hidden;pointer-events:none}
-.plane{position:absolute;left:50%;top:50%;width:max(100%,177.778svh);height:max(100%,56.25vw);transform:translate(-50%,-50%)}
-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
-.backdrop .plane{isolation:isolate;background:#091422 url(preview-media/surface.png) center/cover}.plane video{transition:none}.plane video.current{opacity:1;z-index:1}.plane video.incoming{z-index:2;opacity:1;animation:sea-arrive .38s ease-out both}@keyframes sea-arrive{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){.plane video.incoming{animation-duration:1ms}}
-.veil{position:absolute;inset:0;background:linear-gradient(90deg,#051224a6,transparent 76%),linear-gradient(0deg,#02081888,transparent 26%)}
-header,main,footer{position:relative}
-header{position:absolute;top:0;left:5%;width:90%;height:80px;border-bottom:1px solid #e7eef840;display:flex;align-items:center;justify-content:space-between;z-index:3}
-header>a:last-child,.down,footer a{font-size:.9rem}
-.brand,footer span{font:1.55rem 'Lora','Times New Roman',serif}
-#surface{position:relative;height:100svh;overflow:hidden}
-.copy{position:absolute;left:7%;top:39%}
-h1,h2{font:normal clamp(4rem,8vw,9rem)/1.04 'Lora','Times New Roman',serif;letter-spacing:-.04em;margin:0}
-h1 i,h2 i{font-weight:400;color:#c6d8ed}
-.copy p,.chapter p:not(.place){font:1.2rem/1.55 'Lora','Times New Roman',serif}
-.down{position:absolute;left:7%;bottom:5%}
-.target-plane{pointer-events:none}
-#gem{position:absolute;left:68%;top:40%;width:22%;height:25%;pointer-events:auto;cursor:pointer;border:0;background:transparent;border-radius:55%}
-#gem span{position:absolute;top:104%;left:50%;transform:translateX(-50%);white-space:nowrap;border:1px solid #dce4f06b;border-radius:2rem;padding:.5rem 1rem;background:#081426ba;font:1rem 'Lora','Times New Roman',serif}
-#gem:hover span,#gem:focus-visible span{background:#14304c}
-.status{position:absolute;right:8%;bottom:11%;font:1.2rem 'Lora','Times New Roman',serif}
-.crossing{height:70svh}
-.chapter{min-height:100svh;display:flex;align-items:center;padding:10svh 8vw}
-.chapter>div{max-width:37rem}
-.chapter h2{font-size:clamp(3.2rem,6.5vw,7rem)}
-.chapter .place{margin:0 0 1rem;color:#c0d4e2;font-size:.95rem}
-.chapter p:not(.place){max-width:29rem;text-shadow:0 1px 8px #001020}
-.product{display:inline-flex;align-items:center;gap:1rem;margin-top:1rem;border-bottom:1px solid #cedae180;padding-bottom:.5rem}
-.product img{width:3.2rem;height:3.2rem;object-fit:contain;background:#fff}
-.product:hover{color:#b5d6e4}
-footer{display:flex;align-items:center;justify-content:space-between;padding:3rem 7%;background:#051222}
-@media(max-aspect-ratio:1/1){.plane{left:auto;right:-18svh;transform:translateY(-50%)}.copy{top:21%}.status{bottom:16%}}
-@media(prefers-reduced-motion:reduce){.crossing{height:15svh}}
+* {
+    box-sizing: border-box;
+}
 
+:root {
+    color-scheme: dark;
+    background: #071321;
+    color: #f5f1e9;
+    font: 16px/1.5 'Be Vietnam Pro', Arial, sans-serif;
+    --gold-bright: #ead2a1;
+    --ice: #c6d8ed;
+}
 
-.sound-toggle{position:fixed;right:clamp(1rem,4vw,4rem);bottom:1.25rem;z-index:5;border:1px solid #cadcea66;border-radius:1.5rem;background:#071423df;color:#f4efe8;padding:.55rem 1rem;cursor:pointer;font:0.9rem/1.3 'Lora','Times New Roman',serif}
-.sound-toggle:hover{background:#183144}
-footer{padding-bottom:5rem}
+html,
+body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #071321;
+}
+
+body.guided-ocean {
+    overscroll-behavior: none;
+    touch-action: none;
+}
+
+a,
+button {
+    color: inherit;
+    font-family: inherit;
+}
+
+a {
+    text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #e2f1ff;
+    outline-offset: 5px;
+}
+
+.backdrop {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.plane {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 177.778svh);
+    height: max(100%, 56.25vw);
+    transform: translate(-50%, -50%);
+}
+
+.backdrop .plane {
+    isolation: isolate;
+    background: #091422 url(coast/surface.jpg) center / cover;
+}
+
+.plane video {
+    position: absolute;
+    left: -200vw;
+    top: -200vh;
+    width: 320px;
+    height: 180px;
+    opacity: 0.001 !important;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.plane video::-webkit-media-controls,
+.plane video::-webkit-media-controls-enclosure,
+.plane video::-webkit-media-controls-panel,
+.plane video::-webkit-media-controls-start-playback-button,
+.plane video::-webkit-media-controls-overlay-play-button {
+    display: none !important;
+    -webkit-appearance: none;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+#ocean-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 4;
+    opacity: 1;
+    pointer-events: none;
+}
+
+.veil {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    background:
+        linear-gradient(90deg, rgba(5, 18, 36, 0.68), rgba(5, 18, 36, 0.14) 55%, rgba(5, 18, 36, 0.18) 100%),
+        linear-gradient(0deg, rgba(2, 8, 24, 0.54), transparent 26%);
+}
+
+.ocean-header {
+    position: fixed;
+    top: 0;
+    left: 5%;
+    width: 90%;
+    height: 80px;
+    border-bottom: 1px solid rgba(231, 238, 248, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 20;
+}
+
+.brand {
+    font: 400 1.55rem/1 'Cormorant Garamond', 'Times New Roman', serif;
+}
+
+.locale-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    color: rgba(245, 241, 233, 0.64);
+}
+
+.locale-nav a {
+    transition: color 0.25s ease;
+}
+
+.locale-nav a.is-current,
+.locale-nav a:hover {
+    color: #fff;
+}
+
+.header-cta {
+    font-size: 0.9rem;
+    transition: color 0.25s ease;
+}
+
+.header-cta:hover {
+    color: var(--gold-bright);
+}
+
+.guided-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.chapter-slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding: 96px 8vw 96px 7%;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(28px);
+    transition:
+        opacity 0.72s cubic-bezier(0.25, 0.1, 0.25, 1),
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0.72s;
+    pointer-events: none;
+}
+
+.chapter-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition:
+        opacity 0.88s cubic-bezier(0.22, 1, 0.36, 1) 0.1s,
+        transform 0.96s cubic-bezier(0.22, 1, 0.36, 1) 0.1s,
+        visibility 0s linear 0s;
+    pointer-events: auto;
+}
+
+.chapter-showcase {
+    justify-content: space-between;
+    gap: clamp(2rem, 5vw, 5.5rem);
+    padding-right: clamp(5%, 9vw, 11%);
+}
+
+.chapter-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 34rem;
+    transform: translate3d(var(--copy-x, 0px), var(--copy-y, 0px), 0);
+    will-change: transform;
+}
+
+h1,
+h2 {
+    font: 400 clamp(4rem, 8vw, 9rem)/1.04 'Cormorant Garamond', 'Times New Roman', serif;
+    letter-spacing: -0.04em;
+    margin: 0;
+}
+
+.chapter-slide:not(#surface) h2 {
+    font-size: clamp(3rem, 5.8vw, 6.2rem);
+}
+
+h1 i,
+h2 i {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--ice);
+}
+
+.place {
+    margin: 0 0 1rem;
+    color: #c0d4e2;
+    font-size: 0.95rem;
+}
+
+.chapter-lead {
+    margin: 1.15rem 0 0;
+    max-width: 29rem;
+    font: 400 1.2rem/1.55 'Cormorant Garamond', 'Times New Roman', serif;
+    text-shadow: 0 1px 8px #001020;
+}
+
+.down {
+    position: absolute;
+    left: 7%;
+    bottom: 5%;
+    z-index: 2;
+    font-size: 0.9rem;
+    opacity: 0.86;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.down:hover {
+    opacity: 1;
+    transform: translateY(2px);
+}
+
+.product {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.2rem;
+    border-bottom: 1px solid rgba(206, 218, 225, 0.5);
+    padding-bottom: 0.5rem;
+    transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.product img {
+    width: 3.2rem;
+    height: 3.2rem;
+    object-fit: contain;
+    background: #fff;
+}
+
+.product:hover {
+    color: #b5d6e4;
+    border-color: #b5d6e4;
+}
+
+.story-panel {
+    position: relative;
+    z-index: 3;
+    flex: 0 1 31rem;
+    max-width: 31rem;
+    padding: clamp(1.45rem, 2.4vw, 2.2rem) clamp(1.5rem, 2.6vw, 2.4rem);
+    background:
+        radial-gradient(420px circle at var(--glow-x, 50%) var(--glow-y, 35%), rgba(206, 230, 245, 0.16), transparent 60%),
+        linear-gradient(155deg, rgba(16, 36, 54, 0.72), rgba(8, 22, 36, 0.56));
+    border: 1px solid rgba(214, 232, 244, 0.24);
+    border-radius: 3px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 24px 54px rgba(3, 12, 22, 0.42), inset 0 1px 0 rgba(235, 245, 252, 0.14);
+    transform:
+        perspective(1100px)
+        translate3d(var(--panel-x, 0px), var(--panel-y, 0px), 0)
+        rotateX(var(--panel-rx, 0deg))
+        rotateY(var(--panel-ry, 0deg));
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.story-panel-kicker {
+    margin: 0 0 0.7rem;
+    font: 500 0.68rem/1.4 'Be Vietnam Pro', sans-serif;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+}
+
+.story-panel-title {
+    margin: 0 0 1rem;
+    font: 400 clamp(1.5rem, 2.3vw, 2.05rem)/1.2 'Cormorant Garamond', 'Times New Roman', serif;
+    letter-spacing: -0.015em;
+    color: #f7f9fb;
+}
+
+.story-panel-body {
+    margin: 0 0 0.85rem;
+    font: 300 0.92rem/1.72 'Be Vietnam Pro', sans-serif;
+    color: rgba(233, 241, 247, 0.88);
+}
+
+.story-panel-notes {
+    margin: 1.15rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(214, 232, 244, 0.18);
+    display: grid;
+    gap: 0.55rem;
+}
+
+.story-panel-notes > div {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 0.75rem;
+    align-items: baseline;
+}
+
+.story-panel-notes dt {
+    font: 500 0.68rem/1.4 'Be Vietnam Pro', sans-serif;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ice);
+}
+
+.story-panel-notes dd {
+    margin: 0;
+    font: 400 0.84rem/1.5 'Be Vietnam Pro', sans-serif;
+    color: #f4f7fa;
+}
+
+.story-panel-mood {
+    margin: 1.1rem 0 0;
+    padding-top: 0.85rem;
+    border-top: 1px solid rgba(214, 232, 244, 0.14);
+    font: italic 400 1.02rem/1.4 'Cormorant Garamond', 'Times New Roman', serif;
+    letter-spacing: 0.04em;
+    color: var(--gold-bright);
+}
+
+.seabed-links {
+    position: absolute;
+    left: 7%;
+    bottom: 1.65rem;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.85rem;
+    color: rgba(245, 241, 233, 0.72);
+}
+
+.seabed-links a {
+    transition: color 0.25s ease;
+}
+
+.seabed-links a:hover {
+    color: var(--gold-bright);
+}
+
+.target-plane {
+    pointer-events: none;
+    z-index: 1;
+}
+
+#gem {
+    position: absolute;
+    left: 68%;
+    top: 40%;
+    width: 22%;
+    height: 25%;
+    pointer-events: auto;
+    cursor: pointer;
+    border: 0;
+    background: transparent;
+    border-radius: 55%;
+}
+
+#gem[hidden] {
+    display: none;
+}
+
+#gem span {
+    position: absolute;
+    top: 104%;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    border: 1px solid rgba(220, 228, 240, 0.42);
+    border-radius: 2rem;
+    padding: 0.5rem 1rem;
+    background: rgba(8, 20, 38, 0.73);
+    font: 1rem 'Cormorant Garamond', 'Times New Roman', serif;
+    transition: background 0.25s ease;
+}
+
+#gem:hover span,
+#gem:focus-visible span {
+    background: #14304c;
+}
+
+.status {
+    position: absolute;
+    right: 8%;
+    bottom: 11%;
+    margin: 0;
+    font: 1.2rem 'Cormorant Garamond', 'Times New Roman', serif;
+}
+
+.sound-toggle {
+    position: fixed;
+    right: clamp(1rem, 4vw, 4rem);
+    bottom: 1.25rem;
+    z-index: 25;
+    border: 1px solid rgba(202, 220, 234, 0.4);
+    border-radius: 1.5rem;
+    background: rgba(7, 20, 35, 0.87);
+    color: #f4efe8;
+    padding: 0.55rem 1rem;
+    cursor: pointer;
+    font: 0.9rem/1.3 'Cormorant Garamond', 'Times New Roman', serif;
+    transition: background 0.25s ease;
+}
+
+.sound-toggle:hover {
+    background: #183144;
+}
+
+@media (max-aspect-ratio: 1 / 1) {
+    .plane {
+        left: auto;
+        right: -18svh;
+        transform: translateY(-50%);
+    }
+
+    .chapter-slide {
+        align-items: flex-start;
+        padding-top: 18svh;
+    }
+
+    .chapter-showcase {
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        gap: 1.25rem;
+        padding-top: 11.5svh;
+    }
+
+    .story-panel {
+        width: 100%;
+        max-width: 100%;
+        padding: 1.15rem 1.25rem;
+    }
+
+    .story-panel-body {
+        font-size: 0.82rem;
+        line-height: 1.55;
+        margin-bottom: 0.55rem;
+    }
+
+    .story-panel-notes {
+        margin-top: 0.75rem;
+        padding-top: 0.7rem;
+        gap: 0.35rem;
+    }
+
+    .story-panel-notes > div {
+        grid-template-columns: 4.8rem 1fr;
+    }
+
+    .story-panel-mood {
+        margin-top: 0.7rem;
+        padding-top: 0.6rem;
+        font-size: 0.9rem;
+    }
+
+    .status {
+        bottom: 16%;
+    }
+}
+
+@media (max-width: 768px) {
+    .ocean-header {
+        height: 68px;
+        left: 4%;
+        width: 92%;
+    }
+
+    .brand {
+        font-size: 1.35rem;
+    }
+
+    .header-cta {
+        font-size: 0.82rem;
+    }
+
+    .chapter-slide {
+        padding: 16svh 6% 96px;
+    }
+
+    .chapter-showcase {
+        padding-top: 10.5svh;
+        gap: 0.9rem;
+    }
+
+    h1,
+    h2 {
+        font-size: clamp(2.8rem, 11vw, 4.2rem);
+    }
+
+    .chapter-slide:not(#surface) h2 {
+        font-size: clamp(2.3rem, 9vw, 3.3rem);
+    }
+
+    .chapter-lead {
+        margin-top: 0.65rem;
+        font-size: 1.02rem;
+        line-height: 1.45;
+    }
+
+    .product {
+        margin-top: 0.8rem;
+        font-size: 0.86rem;
+    }
+
+    .product img {
+        width: 2.4rem;
+        height: 2.4rem;
+    }
+
+    .story-panel-body:nth-of-type(2) {
+        display: none;
+    }
+
+    #gem {
+        left: 56%;
+        top: 52%;
+        width: 34%;
+        height: 22%;
+    }
+
+    .down {
+        left: 6%;
+        bottom: 1.6rem;
+    }
+
+    .seabed-links {
+        left: 6%;
+        bottom: 1.55rem;
+        flex-wrap: wrap;
+        font-size: 0.76rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chapter-slide,
+    .plane video,
+    .bottle-360-canvas {
+        transition-duration: 0.01ms !important;
+    }
+
+    .bottle-float-wrap {
+        animation: none !important;
+    }
+}
+
+.coast-bottle { position:absolute; pointer-events:auto; display:grid; align-items:end; justify-items:center; border-radius:12%; color:ivory; text-decoration:none; }
+.coast-bottle-0 { left:61.7%; top:48%; width:11.2%; height:39%; }
+.coast-bottle-1 { left:60.8%; top:11%; width:7.8%; height:20%; }
+.coast-bottle-2 { left:86%; top:28%; width:7%; height:25%; }
+.coast-bottle span { white-space:nowrap; padding:.35em .7em; background:transparent; text-shadow:0 2px 14px rgba(4,14,24,.96), 0 0 24px rgba(4,14,24,.82); border-radius:2px; opacity:0; transition:opacity .25s; }
+.coast-bottle:is(:hover,:focus-visible) span { opacity:1; }
+.coast-bottle:is(:hover,:focus-visible) { box-shadow:0 12px 18px -12px #b9d9ee; }
+@media(max-aspect-ratio:1/1) {
+ #surface .target-plane { inset:auto 1rem 5rem; width:auto; height:auto; transform:none; display:flex; justify-content:center; gap:.4rem; }
+ .coast-bottle { position:static; width:auto; height:auto; min-height:44px; align-items:center; }
+ .coast-bottle span { opacity:1; font-size:.8rem; }
+}

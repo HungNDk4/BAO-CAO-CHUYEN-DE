@@ -1,6 +1,17 @@
 (function () {
     const catalog = window.MAISON_CATALOG || [];
-    const shelvesContainer = document.getElementById('shelves-container');
+    const bagisto = window.MAISON_BAGISTO || {};
+    const i18n = bagisto.i18n || {};
+    const searchLocale = bagisto.locale || 'vi';
+    const vitrineWrap = document.getElementById('vitrine-wrap');
+    const vitrineStage = document.getElementById('vitrine-stage');
+    const vitrineArc = document.getElementById('vitrine-arc');
+    const vitrineSpotlight = document.getElementById('vitrine-spotlight');
+    const prevBtn = document.getElementById('vitrine-prev');
+    const nextBtn = document.getElementById('vitrine-next');
+    const dialSlider = document.getElementById('vitrine-slider');
+    const dialTicks = document.getElementById('dial-ticks');
+    const dialCounter = document.getElementById('dial-counter');
     const emptyState = document.getElementById('empty-state');
     const resultCount = document.getElementById('result-count');
     const cabinetSearch = document.getElementById('cabinet-search');
@@ -10,92 +21,305 @@
 
     let currentCategory = 'all';
     let currentMood = '';
+    let filteredItems = [];
+    let activeIndex = 0;
+    let wheelCooldown = 0;
 
-    function chunkArray(arr, size) {
-        const chunks = [];
-        for (let i = 0; i < arr.length; i += size) {
-            chunks.push(arr.slice(i, i + size));
+    function t(section, key, fallback, replacements = {}) {
+        let value = i18n?.[section]?.[key];
+        if (typeof value !== 'string' || !value.length) {
+            value = fallback;
         }
-        return chunks;
+        return Object.entries(replacements).reduce(
+            (text, [name, val]) => text.replaceAll(`:${name}`, String(val)),
+            value
+        );
     }
 
-    function createCardHTML(p, indexInRow = 0) {
-        const formatVND = window.MaisonShell ? window.MaisonShell.formatVND : (n) => n.toLocaleString('vi-VN') + ' ₫';
-        const isBagisto = Boolean(window.MAISON_BAGISTO);
-        const canOrder = !isBagisto || (Boolean(p.id) && p.inStock !== false);
-        const visualHTML = p.transparent
-            ? `<img class="cutout" src="${p.image}" alt="${p.fullName}" loading="lazy">`
-            : `<div class="studio-alcove"><img src="${p.image}" alt="${p.fullName}" loading="lazy"></div>`;
+    function escapeHtml(value) {
+        return String(value || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
 
-        return `
-            <article class="perfume reveal" style="--reveal-delay:${indexInRow * 80}ms" data-sku="${p.sku}">
-                <div class="bottle-stage">
-                    <span class="light" aria-hidden="true"></span>
-                    <div class="quick-actions">
-                        <button type="button" class="quick-btn" data-quick-add="${p.sku}" ${canOrder ? '' : 'disabled'}>${canOrder ? '+ Thêm' : 'Tạm thời chưa thể đặt'}</button>
-                        <a class="quick-btn" href="${p.url || `product-detail-demo.html?sku=${p.sku}`}">Xem ↗</a>
-                    </div>
-                    <a href="${p.url || `product-detail-demo.html?sku=${p.sku}`}" style="display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%;">
-                        ${visualHTML}
-                    </a>
-                    <span class="hover-note">${p.hoverNote}</span>
-                </div>
-                <div class="product-meta">
-                    <div>
-                        <p class="brand">${p.brand || 'MAISON P&H'}</p>
-                        <h3><a href="${p.url || `product-detail-demo.html?sku=${p.sku}`}">${p.fullName}</a></h3>
-                        <p class="volume">${p.concentration ? `${p.concentration}${p.volume ? ` · ${p.volume}` : ''}` : (p.categoryLabel || 'Chính hãng')}</p>
-                    </div>
-                    <strong>${formatVND(p.price)}</strong>
-                </div>
-            </article>
+    function padIndex(num) {
+        return String(num).padStart(2, '0');
+    }
+
+    function canOrderProduct(p) {
+        const isBagisto = Boolean(window.MAISON_BAGISTO);
+        return !isBagisto || (Boolean(p.id) && p.inStock !== false);
+    }
+
+    function formatPrice(price) {
+        return window.MaisonShell ? window.MaisonShell.formatVND(price) : `${Number(price || 0).toLocaleString('vi-VN')} ₫`;
+    }
+
+    function buildDialTicks(total) {
+        if (!dialTicks) return;
+        const tickCount = Math.min(Math.max(total, 2), 24);
+        let html = '';
+        for (let i = 0; i < tickCount; i += 1) {
+            const isMajor = i === 0 || i === tickCount - 1 || i === Math.floor((tickCount - 1) / 2) || i % 4 === 0;
+            html += `<span class="dial-tick${isMajor ? ' is-major' : ''}"><i></i></span>`;
+        }
+        dialTicks.innerHTML = html;
+    }
+
+    function renderSpotlight(p) {
+        if (!vitrineSpotlight || !p) return;
+        const canOrder = canOrderProduct(p);
+        const authenticLabel = t('spotlight', 'authentic', 'Chính hãng');
+        const subtitle = p.concentration
+            ? `${p.concentration}${p.volume ? ` · ${p.volume}` : ''}`
+            : (p.volume ? `${p.categoryLabel || authenticLabel} · ${p.volume}` : (p.categoryLabel || authenticLabel));
+        const url = p.url || `product-detail-demo.html?sku=${encodeURIComponent(p.sku)}`;
+        const notes = p.notes || {};
+        const pyramidHTML = `
+            <div class="spotlight-tier">
+                <span>${escapeHtml(t('spotlight', 'topNotes', 'Hương đầu'))}</span>
+                <p>${escapeHtml(notes.top || '—')}</p>
+            </div>
+            <div class="spotlight-tier">
+                <span>${escapeHtml(t('spotlight', 'heartNotes', 'Hương giữa'))}</span>
+                <p>${escapeHtml(notes.heart || '—')}</p>
+            </div>
+            <div class="spotlight-tier">
+                <span>${escapeHtml(t('spotlight', 'baseNotes', 'Hương cuối'))}</span>
+                <p>${escapeHtml(notes.base || '—')}</p>
+            </div>
         `;
+
+        vitrineSpotlight.innerHTML = `
+            <div class="spotlight-head">
+                <p class="spotlight-brand">${escapeHtml(p.brand || 'MAISON P&H')}</p>
+                <h3 class="spotlight-title"><a href="${escapeHtml(url)}">${escapeHtml(p.fullName)}</a></h3>
+                <p class="spotlight-sub">
+                    <span>${escapeHtml(subtitle)}</span>
+                    <span class="spotlight-price">${escapeHtml(formatPrice(p.price))}</span>
+                </p>
+            </div>
+            <div class="spotlight-pyramid">${pyramidHTML}</div>
+            <div class="spotlight-actions">
+                <button type="button" class="spotlight-add" data-vitrine-add="${escapeHtml(p.sku)}" ${canOrder ? '' : 'disabled'}>
+                    ${escapeHtml(canOrder ? t('spotlight', 'addToBag', '+ Thêm vào túi') : t('spotlight', 'unavailable', 'Tạm thời chưa thể đặt'))}
+                </button>
+                <a class="spotlight-detail" href="${escapeHtml(url)}">${escapeHtml(t('spotlight', 'viewDetails', 'Xem chi tiết ↗'))}</a>
+            </div>
+        `;
+
+        const addBtn = vitrineSpotlight.querySelector('[data-vitrine-add]');
+        addBtn?.addEventListener('click', () => {
+            if (!window.MaisonShell) return;
+            window.MaisonShell.addToCart(p.sku, `${p.volume || ''} · ${p.concentration || ''}`.replace(/^\s*·\s*|\s*·\s*$/g, ''), p.price, 1);
+        });
+    }
+
+    function syncArcTransforms() {
+        if (!vitrineArc) return;
+        const compact = window.innerWidth <= 640;
+        const stepX = compact ? 176 : 278;
+        const total = filteredItems.length;
+        const nodes = vitrineArc.querySelectorAll('.vitrine-item');
+
+        nodes.forEach((node, idx) => {
+            const offset = idx - activeIndex;
+            const abs = Math.abs(offset);
+            const hidden = abs > 3;
+
+            node.dataset.hidden = hidden ? 'true' : 'false';
+            node.classList.toggle('is-active', offset === 0);
+
+            if (hidden) {
+                const sign = offset < 0 ? -1 : 1;
+                node.style.setProperty('--v-x', `${sign * stepX * 3.25}px`);
+                node.style.setProperty('--v-y', '0px');
+                node.style.setProperty('--v-z', '-280px');
+                node.style.setProperty('--v-rot', `${sign * -40}deg`);
+                node.style.setProperty('--v-scale', '0.42');
+                node.style.setProperty('--v-opacity', '0');
+                node.style.setProperty('--v-blur', '3.5px');
+                node.style.setProperty('--v-zindex', '1');
+                node.setAttribute('aria-hidden', 'true');
+                return;
+            }
+
+            const curveX = offset === 0 ? 0 : offset * stepX * (1 - abs * 0.045);
+            const curveZ = abs === 0 ? 150 : abs === 1 ? 80 : abs === 2 ? 30 : 0;
+            const rotY = offset * -13;
+            const scale = abs === 0 ? 1.04 : abs === 1 ? 0.84 : abs === 2 ? 0.66 : 0.50;
+            const opacity = abs === 0 ? 1 : abs === 1 ? 0.84 : abs === 2 ? 0.52 : 0.22;
+            const blur = abs <= 1 ? 0 : abs === 2 ? 0.8 : 1.6;
+            const zIndex = 12 - abs * 2;
+
+            node.style.setProperty('--v-x', `${Math.round(curveX)}px`);
+            node.style.setProperty('--v-y', '0px');
+            node.style.setProperty('--v-z', `${curveZ}px`);
+            node.style.setProperty('--v-rot', `${rotY}deg`);
+            node.style.setProperty('--v-scale', String(scale));
+            node.style.setProperty('--v-opacity', String(opacity));
+            node.style.setProperty('--v-blur', `${blur}px`);
+            node.style.setProperty('--v-zindex', String(zIndex));
+            node.setAttribute('aria-hidden', 'false');
+        });
+
+        if (prevBtn) prevBtn.disabled = activeIndex <= 0;
+        if (nextBtn) nextBtn.disabled = activeIndex >= total - 1;
+        if (dialSlider) {
+            dialSlider.max = String(Math.max(total - 1, 0));
+            dialSlider.value = String(activeIndex);
+            dialSlider.disabled = total <= 1;
+        }
+        if (dialCounter) {
+            dialCounter.textContent = `${padIndex(total ? activeIndex + 1 : 0)} / ${padIndex(total)}`;
+        }
+        if (filteredItems[activeIndex]) {
+            renderSpotlight(filteredItems[activeIndex]);
+        }
+    }
+
+    function setActive(index) {
+        if (!filteredItems.length) return;
+        const clamped = Math.max(0, Math.min(index, filteredItems.length - 1));
+        if (clamped === activeIndex && vitrineSpotlight?.innerHTML) return;
+        activeIndex = clamped;
+        syncArcTransforms();
+    }
+
+    function createBottleNode(p, idx) {
+        const article = document.createElement('article');
+        article.className = 'vitrine-item';
+        article.dataset.index = String(idx);
+        article.dataset.sku = p.sku;
+
+        const cutouts = window.MAISON_CUTOUTS || {};
+        const cutoutSrc = p.transparent ? p.image : (cutouts[p.sku] || '');
+        const isCutout = Boolean(cutoutSrc);
+        const imgSrc = cutoutSrc || p.image;
+        const visualHTML = isCutout
+            ? `<img class="cutout" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.fullName)}" loading="lazy" draggable="false">`
+            : `<div class="studio-alcove"><img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.fullName)}" loading="lazy" draggable="false"></div>`;
+
+        article.innerHTML = `
+            <div class="bottle-stage">
+                <span class="light" aria-hidden="true"></span>
+                ${visualHTML}
+            </div>
+        `;
+
+        article.addEventListener('click', (e) => {
+            if (vitrineStage?.dataset.dragMoved === 'true') {
+                e.preventDefault();
+                return;
+            }
+            if (idx !== activeIndex) {
+                e.preventDefault();
+                setActive(idx);
+                return;
+            }
+            const url = p.url || `product-detail-demo.html?sku=${encodeURIComponent(p.sku)}`;
+            window.location.href = url;
+        });
+
+        return article;
     }
 
     function renderShelves() {
-        const term = (cabinetSearch?.value || '').trim().toLocaleLowerCase('vi');
+        const term = (cabinetSearch?.value || '').trim().toLocaleLowerCase(searchLocale);
 
-        const filtered = catalog.filter((p) => {
+        filteredItems = catalog.filter((p) => {
             const matchCat = currentCategory === 'all' || p.category === currentCategory;
             const matchMood = !currentMood || (p.moods || []).includes(currentMood);
-            const hay = `${p.fullName} ${p.brand || ''} ${p.categoryLabel || ''} ${(p.moods || []).join(' ')} ${p.notes?.top || ''} ${p.notes?.heart || ''} ${p.notes?.base || ''}`.toLocaleLowerCase('vi');
+            const hay = `${p.fullName} ${p.brand || ''} ${p.categoryLabel || ''} ${(p.moods || []).join(' ')} ${p.notes?.top || ''} ${p.notes?.heart || ''} ${p.notes?.base || ''}`.toLocaleLowerCase(searchLocale);
             const matchText = !term || hay.includes(term);
             return matchCat && matchMood && matchText;
         });
 
         if (resultCount) {
-            resultCount.textContent = filtered.length === catalog.length
-                ? `${catalog.length} hương thơm được tuyển chọn`
-                : `${filtered.length} / ${catalog.length} chai phù hợp`;
+            resultCount.textContent = filteredItems.length === catalog.length
+                ? t('catalog', 'resultAll', ':count hương thơm được tuyển chọn', { count: catalog.length })
+                : t('catalog', 'resultFiltered', ':matched / :total chai phù hợp', { matched: filteredItems.length, total: catalog.length });
         }
 
-        if (emptyState) {
-            emptyState.hidden = filtered.length > 0;
-        }
+        const hasItems = filteredItems.length > 0;
+        if (emptyState) emptyState.hidden = hasItems;
+        if (vitrineWrap) vitrineWrap.hidden = !hasItems;
+        if (!hasItems || !vitrineArc) return;
 
-        if (!shelvesContainer) return;
-
-        const rows = chunkArray(filtered, 3);
-        shelvesContainer.innerHTML = rows.map((row) => `
-            <div class="shelf-row">
-                ${row.map((p, idx) => createCardHTML(p, idx)).join('')}
-            </div>
-        `).join('');
-
-        window.MaisonShell?.observeReveals?.();
-
-        shelvesContainer.querySelectorAll('[data-quick-add]').forEach((btn) => {
-            btn.addEventListener('click', (e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                const sku = btn.dataset.quickAdd;
-                const p = catalog.find((c) => c.sku === sku);
-                if (p && window.MaisonShell) {
-                    window.MaisonShell.addToCart(p.sku, `${p.volume} · ${p.concentration}`, p.price, 1);
-                }
-            });
+        activeIndex = 0;
+        vitrineArc.innerHTML = '';
+        const fragment = document.createDocumentFragment();
+        filteredItems.forEach((p, idx) => {
+            fragment.appendChild(createBottleNode(p, idx));
         });
+        vitrineArc.appendChild(fragment);
+
+        buildDialTicks(filteredItems.length);
+        syncArcTransforms();
     }
+
+    prevBtn?.addEventListener('click', () => setActive(activeIndex - 1));
+    nextBtn?.addEventListener('click', () => setActive(activeIndex + 1));
+
+    dialSlider?.addEventListener('input', (e) => {
+        setActive(Number(e.target.value));
+    });
+
+    vitrineStage?.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            setActive(activeIndex - 1);
+        } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            setActive(activeIndex + 1);
+        }
+    });
+
+    vitrineStage?.addEventListener('wheel', (e) => {
+        const horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+        if (!horizontal) return;
+        e.preventDefault();
+        const now = Date.now();
+        if (now - wheelCooldown < 180) return;
+        wheelCooldown = now;
+        setActive(activeIndex + (horizontal > 0 ? 1 : -1));
+    }, { passive: false });
+
+    if (vitrineStage) {
+        let dragStartX = null;
+        vitrineStage.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('button')) return;
+            dragStartX = e.clientX;
+            vitrineStage.dataset.dragMoved = 'false';
+            vitrineStage.classList.add('is-dragging');
+        });
+        window.addEventListener('pointermove', (e) => {
+            if (dragStartX === null) return;
+            const deltaX = e.clientX - dragStartX;
+            if (Math.abs(deltaX) > 38) {
+                vitrineStage.dataset.dragMoved = 'true';
+                setActive(activeIndex + (deltaX < 0 ? 1 : -1));
+                dragStartX = e.clientX;
+            }
+        });
+        const endDrag = () => {
+            if (dragStartX === null) return;
+            dragStartX = null;
+            vitrineStage.classList.remove('is-dragging');
+            setTimeout(() => {
+                if (vitrineStage) vitrineStage.dataset.dragMoved = 'false';
+            }, 60);
+        };
+        window.addEventListener('pointerup', endDrag);
+        window.addEventListener('pointercancel', endDrag);
+    }
+
+    window.addEventListener('resize', () => {
+        if (filteredItems.length) syncArcTransforms();
+    });
 
     document.querySelectorAll('.tabs button').forEach((btn) => {
         btn.addEventListener('click', () => {

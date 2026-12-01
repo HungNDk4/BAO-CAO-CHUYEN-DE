@@ -1,7 +1,60 @@
 (function () {
+    document.addEventListener('click', async (event) => {
+        const button = event.target.closest?.('[data-copy-voucher]');
+        if (!button || button.disabled) return;
+
+        const code = button.dataset.voucherCode;
+        const label = button.textContent.trim();
+        button.disabled = true;
+
+        try {
+            if (!navigator.clipboard?.writeText) throw new Error();
+            await navigator.clipboard.writeText(code);
+        } catch {
+            const field = document.createElement('textarea');
+            field.value = code;
+            field.style.cssText = 'position:fixed;top:0;left:-9999px';
+            document.body.append(field);
+            let copied = false;
+            try {
+                field.select();
+                copied = document.execCommand('copy');
+            } catch {
+                copied = false;
+            } finally {
+                field.remove();
+            }
+            if (!copied) {
+                button.disabled = false;
+                window.prompt(button.dataset.copyManual, code);
+                button.focus({ preventScroll: true });
+                return;
+            }
+        }
+
+        button.textContent = button.dataset.copySuccess;
+        setTimeout(() => {
+            button.textContent = label;
+            button.disabled = false;
+        }, 1800);
+    });
+
     const CART_KEY = 'maison_ph_cart_v1';
     const editorialList = window.MAISON_CATALOG || [];
     const bagisto = window.MAISON_BAGISTO || null;
+    const i18n = bagisto?.i18n || {};
+    const searchLocale = bagisto?.locale || 'vi';
+
+    function t(section, key, fallback, replacements = {}) {
+        let value = i18n?.[section]?.[key];
+        if (typeof value !== 'string' || !value.length) {
+            value = fallback;
+        }
+        return Object.entries(replacements).reduce(
+            (text, [name, val]) => text.replaceAll(`:${name}`, String(val)),
+            value
+        );
+    }
 
     let catalog = editorialList;
 
@@ -20,13 +73,18 @@
                 image: ed.transparent ? ed.image : (dbItem.image || ed.image || ''),
                 transparent: Boolean(ed.transparent),
                 category: dbItem.category || ed.category || 'niche',
-                categoryLabel: dbItem.categoryLabel || ed.categoryLabel || 'Tuyển chọn',
-                brand: ed.brand || 'MAISON P&H',
-                concentration: ed.concentration || '',
-                volume: ed.volume || '',
-                hoverNote: ed.hoverNote || dbItem.shortDescription || 'Tuyển chọn chính hãng tại Maison P&H.',
+                categoryLabel: dbItem.categoryLabel || ed.categoryLabel || t('categories', 'curated', 'Tuyển chọn'),
+                brand: ed.brand || dbItem.brand || 'MAISON P&H',
+                concentration: ed.concentration || dbItem.concentration || '',
+                volume: ed.volume || dbItem.volume || '',
+                fragranceFamily: dbItem.fragranceFamily || '',
+                hoverNote: ed.hoverNote || dbItem.shortDescription || t('shell', 'defaultHoverNote', 'Tuyển chọn chính hãng tại Maison P&H.'),
                 moods: ed.moods || [],
-                notes: ed.notes || { top: '', heart: '', base: '' }
+                notes: (searchLocale !== 'vi' && dbItem.notes && (dbItem.notes.top || dbItem.notes.heart || dbItem.notes.base))
+                    ? dbItem.notes
+                    : ((ed.notes && (ed.notes.top || ed.notes.heart || ed.notes.base))
+                        ? ed.notes
+                        : (dbItem.notes || { top: '', heart: '', base: '' }))
             };
         });
         window.MAISON_CATALOG = catalog;
@@ -69,7 +127,7 @@
 
         if (bagisto && bagisto.cartStoreUrl) {
             if (!product.id || product.inStock === false) {
-                showToast('Tạm thời chưa thể đặt sản phẩm này.');
+                showToast(t('shell', 'toastUnavailable', 'Tạm thời chưa thể đặt sản phẩm này.'));
                 return;
             }
             try {
@@ -87,14 +145,14 @@
                 });
                 const data = await res.json();
                 if (res.ok) {
-                    showToast(data.message || `Đã thêm ${product.fullName} vào giỏ hàng`);
+                    showToast(data.message || t('shell', 'toastAddedCart', 'Đã thêm :name vào giỏ hàng', { name: product.fullName }));
                     await renderBagistoCart();
                     return;
                 }
-                showToast(data.message || 'Không thể thêm sản phẩm vào giỏ hàng.');
+                showToast(data.message || t('shell', 'toastAddFailed', 'Không thể thêm sản phẩm vào giỏ hàng.'));
                 return;
             } catch {
-                showToast('Lỗi kết nối giỏ hàng, vui lòng thử lại.');
+                showToast(t('shell', 'toastCartNetworkError', 'Lỗi kết nối giỏ hàng, vui lòng thử lại.'));
                 return;
             }
         }
@@ -112,7 +170,7 @@
             });
         }
         saveCart(items);
-        showToast(`Đã thêm ${product.fullName} (${variantLabel}) vào túi`);
+        showToast(t('shell', 'toastAddedBagVariant', 'Đã thêm :name (:variant) vào túi', { name: product.fullName, variant: variantLabel }));
     }
 
     let toastTimer;
@@ -146,14 +204,15 @@
             if (!container || !totalEl) return;
 
             updateShippingBanner(shipTextEl, shipFillEl, subtotal);
+            updateGiftBanner(subtotal);
 
             totalEl.textContent = cart?.formatted_sub_total || formatVND(subtotal);
 
             if (items.length === 0) {
                 container.innerHTML = `
                     <div class="cart-empty">
-                        <p>Túi hương của bạn đang trống.</p>
-                        <span>Hãy chọn một mùi hương từ tủ nước hoa để bắt đầu.</span>
+                        <p>${t('cart', 'emptyTitle', 'Túi hương của bạn đang trống.')}</p>
+                        <span>${t('cart', 'emptySubtitle', 'Hãy chọn một mùi hương từ tủ nước hoa để bắt đầu.')}</span>
                     </div>
                 `;
                 return;
@@ -175,14 +234,14 @@
                             <strong><a href="${url}">${item.name}</a></strong>
                             <span>${item.formatted_price || formatVND(item.price)}</span>
                             <div class="cart-item-qty">
-                                <button type="button" data-bg-dec="${item.id}" data-qty="${item.quantity}" aria-label="Giảm">−</button>
+                                <button type="button" data-bg-dec="${item.id}" data-qty="${item.quantity}" aria-label="${t('cart', 'decreaseAria', 'Giảm')}">−</button>
                                 <span data-bg-qty="${item.id}">${item.quantity}</span>
-                                <button type="button" data-bg-inc="${item.id}" data-qty="${item.quantity}" aria-label="Tăng">+</button>
+                                <button type="button" data-bg-inc="${item.id}" data-qty="${item.quantity}" aria-label="${t('cart', 'increaseAria', 'Tăng')}">+</button>
                             </div>
                         </div>
                         <div class="cart-item-price">
                             <strong>${item.formatted_total || formatVND(item.total)}</strong>
-                            <button type="button" class="cart-item-remove" data-bg-remove="${item.id}">Xóa</button>
+                            <button type="button" class="cart-item-remove" data-bg-remove="${item.id}">${t('cart', 'remove', 'Xóa')}</button>
                         </div>
                     </div>
                 `;
@@ -215,31 +274,122 @@
             flatRateActive: false,
             flatRate: 0,
             flatRateType: 'per_order',
-            flatRateTitle: 'Giao hàng tiêu chuẩn'
+            flatRateTitle: t('shipping', 'standardTitle', 'Giao hàng tiêu chuẩn')
         };
         const threshold = info.freeShippingThreshold;
 
         if (threshold === null || threshold === undefined) {
             if (info.flatRateActive && info.flatRate > 0) {
-                const suffix = info.flatRateType === 'per_unit' ? ' / sản phẩm' : ' / đơn';
+                const suffix = info.flatRateType === 'per_unit'
+                    ? t('shipping', 'perUnit', ' / sản phẩm')
+                    : t('shipping', 'perOrder', ' / đơn');
                 shipTextEl.textContent = `${info.flatRateTitle}: ${formatVND(info.flatRate)}${suffix}`;
             } else {
-                shipTextEl.textContent = 'Phí vận chuyển được tính theo phương thức giao hàng khi thanh toán';
+                shipTextEl.textContent = t('shipping', 'calculatedAtCheckout', 'Phí vận chuyển được tính theo phương thức giao hàng khi thanh toán');
             }
             shipFillEl.style.width = '0%';
             return;
         }
 
         if (threshold === 0 || subtotal >= threshold) {
-            shipTextEl.innerHTML = 'Bạn đã đạt điều kiện <strong>Miễn phí vận chuyển toàn quốc</strong>';
+            shipTextEl.innerHTML = `${t('shipping', 'unlockedPrefix', 'Bạn đã đạt điều kiện')} <strong>${t('shipping', 'unlockedStrong', 'Miễn phí vận chuyển toàn quốc')}</strong>`;
             shipFillEl.style.width = '100%';
         } else if (subtotal === 0) {
-            shipTextEl.textContent = `Miễn phí giao hàng toàn quốc cho đơn từ ${formatVND(threshold)}`;
+            shipTextEl.textContent = t('shipping', 'freeThreshold', 'Miễn phí giao hàng toàn quốc cho đơn từ :amount', { amount: formatVND(threshold) });
             shipFillEl.style.width = '0%';
         } else {
             const remain = threshold - subtotal;
-            shipTextEl.innerHTML = `Thêm <strong>${formatVND(remain)}</strong> để được miễn phí vận chuyển`;
+            shipTextEl.innerHTML = `${t('shipping', 'remainPrefix', 'Thêm')} <strong>${formatVND(remain)}</strong> ${t('shipping', 'remainSuffix', 'để được miễn phí vận chuyển')}`;
             shipFillEl.style.width = Math.min(100, Math.round((subtotal / threshold) * 100)) + '%';
+        }
+    }
+
+    const DEFAULT_GIFT_TIERS = [
+        {
+            minAmount: 1,
+            badge: 'Mốc 1 · Mọi đơn hàng',
+            title: 'Quà Tặng Khởi Đầu Atelier',
+            items: ['Thiệp viết tay Maison P&H', '1 Ống thử Vial 2ml chính hãng', 'Túi Tote vải Atelier cao cấp']
+        },
+        {
+            minAmount: 2500000,
+            badge: 'Mốc 2 · Từ 2.500.000 ₫',
+            title: 'Quà Tặng Tinh Tuyển',
+            items: ['Thiệp viết tay + Túi Tote vải Atelier', '2 Ống thử Vial 2ml chính hãng', 'Hộp quà Signature chống sốc 2 lớp']
+        },
+        {
+            minAmount: 5000000,
+            badge: 'Mốc 3 · Từ 5.000.000 ₫',
+            title: 'Quà Tặng Điều Hương',
+            items: ['Thiệp viết tay + Túi Tote + Hộp quà Signature', '1 Ống chiết 5ml vỏ nhôm du lịch (Niche)', '2 Ống thử Vial 2ml chính hãng']
+        },
+        {
+            minAmount: 10000000,
+            badge: 'Mốc 4 · Từ 10.000.000 ₫',
+            title: 'Đặc Quyền Noir Privé',
+            items: ['Thiệp viết tay + Túi Tote + Hộp quà Signature', '1 Chai chiết 10ml cao cấp (Santal 33 / Aventus)', 'Bộ 3 Ống thử Vial 2ml chính hãng']
+        }
+    ];
+
+    function updateGiftBanner(subtotal) {
+        const drawer = document.getElementById('cart-drawer');
+        const shipBar = drawer?.querySelector('.cart-shipping-bar');
+        if (!drawer || !shipBar) return;
+
+        let box = document.getElementById('cart-gift-box');
+        if (!box) {
+            box = document.createElement('div');
+            box.id = 'cart-gift-box';
+            box.className = 'cart-gift-banner';
+            shipBar.insertAdjacentElement('afterend', box);
+        }
+
+        const tiers = (bagisto && Array.isArray(bagisto.giftTiers) && bagisto.giftTiers.length)
+            ? bagisto.giftTiers
+            : DEFAULT_GIFT_TIERS;
+
+        let activeTier = null;
+        let nextTier = tiers[0] || null;
+        if (subtotal > 0) {
+            for (let i = 0; i < tiers.length; i += 1) {
+                if (subtotal >= tiers[i].minAmount) {
+                    activeTier = tiers[i];
+                    nextTier = tiers[i + 1] || null;
+                }
+            }
+        }
+
+        box.textContent = '';
+
+        const head = document.createElement('div');
+        head.className = 'cart-gift-head';
+        const label = document.createElement('span');
+        label.textContent = activeTier
+            ? t('gifts', 'unlocked', '✦ Đã mở khóa: :title', { title: activeTier.title })
+            : t('gifts', 'defaultHeading', '✦ Quà tặng kèm mọi đơn hàng');
+        head.appendChild(label);
+        if (activeTier?.badge) {
+            const badge = document.createElement('small');
+            badge.textContent = activeTier.badge;
+            head.appendChild(badge);
+        }
+        box.appendChild(head);
+
+        const list = document.createElement('p');
+        list.className = 'cart-gift-items';
+        const showTier = activeTier || tiers[0];
+        list.textContent = showTier ? showTier.items.join(' · ') : '';
+        box.appendChild(list);
+
+        if (subtotal > 0 && nextTier) {
+            const remain = Math.max(0, nextTier.minAmount - subtotal);
+            const hint = document.createElement('p');
+            hint.className = 'cart-gift-next';
+            hint.textContent = t('gifts', 'upgradeHint', 'Thêm :amount để nâng cấp lên :title', {
+                amount: formatVND(remain),
+                title: nextTier.title
+            });
+            box.appendChild(hint);
         }
     }
 
@@ -281,7 +431,7 @@
                 });
                 const data = await res.json().catch(() => null);
                 if (!res.ok) {
-                    showToast(data?.message || 'Không thể xóa sản phẩm khỏi giỏ hàng.');
+                    showToast(data?.message || t('shell', 'toastRemoveFailed', 'Không thể xóa sản phẩm khỏi giỏ hàng.'));
                 }
                 return;
             }
@@ -293,7 +443,7 @@
             });
             const data = await res.json().catch(() => null);
             if (!res.ok) {
-                showToast(data?.message || 'Số lượng yêu cầu vượt quá tồn kho hiện có.');
+                showToast(data?.message || t('shell', 'toastQtyExceeded', 'Số lượng yêu cầu vượt quá tồn kho hiện có.'));
             }
         });
     }
@@ -309,7 +459,7 @@
             });
             const data = await res.json().catch(() => null);
             if (!res.ok) {
-                showToast(data?.message || 'Không thể xóa sản phẩm khỏi giỏ hàng.');
+                showToast(data?.message || t('shell', 'toastRemoveFailed', 'Không thể xóa sản phẩm khỏi giỏ hàng.'));
             }
         });
     }
@@ -340,8 +490,8 @@
         if (items.length === 0) {
             container.innerHTML = `
                 <div class="cart-empty">
-                    <p>Túi hương của bạn đang trống.</p>
-                    <span>Hãy chọn một mùi hương từ tủ nước hoa để bắt đầu.</span>
+                    <p>${t('cart', 'emptyTitle', 'Túi hương của bạn đang trống.')}</p>
+                    <span>${t('cart', 'emptySubtitle', 'Hãy chọn một mùi hương từ tủ nước hoa để bắt đầu.')}</span>
                 </div>
             `;
             return;
@@ -360,14 +510,14 @@
                         <strong><a href="product-detail-demo.html?sku=${p.sku}">${p.fullName}</a></strong>
                         <span>${item.variant}</span>
                         <div class="cart-item-qty">
-                            <button type="button" data-cart-dec="${idx}" aria-label="Giảm">−</button>
+                            <button type="button" data-cart-dec="${idx}" aria-label="${t('cart', 'decreaseAria', 'Giảm')}">−</button>
                             <span>${item.qty}</span>
-                            <button type="button" data-cart-inc="${idx}" aria-label="Tăng">+</button>
+                            <button type="button" data-cart-inc="${idx}" aria-label="${t('cart', 'increaseAria', 'Tăng')}">+</button>
                         </div>
                     </div>
                     <div class="cart-item-price">
                         <strong>${formatVND(item.price * item.qty)}</strong>
-                        <button type="button" class="cart-item-remove" data-cart-remove="${idx}">Xóa</button>
+                        <button type="button" class="cart-item-remove" data-cart-remove="${idx}">${t('cart', 'remove', 'Xóa')}</button>
                     </div>
                 </div>
             `;
@@ -418,10 +568,10 @@
     function renderSearchOverlay(query = '') {
         const grid = document.getElementById('overlay-search-results');
         if (!grid) return;
-        const term = query.trim().toLocaleLowerCase('vi');
+        const term = query.trim().toLocaleLowerCase(searchLocale);
         const matches = catalog.filter((p) => {
             if (!term) return true;
-            const hay = `${p.fullName} ${p.brand || ''} ${p.categoryLabel || ''} ${(p.moods || []).join(' ')} ${p.notes?.top || ''} ${p.notes?.heart || ''} ${p.notes?.base || ''}`.toLocaleLowerCase('vi');
+            const hay = `${p.fullName} ${p.brand || ''} ${p.categoryLabel || ''} ${(p.moods || []).join(' ')} ${p.notes?.top || ''} ${p.notes?.heart || ''} ${p.notes?.base || ''}`.toLocaleLowerCase(searchLocale);
             return hay.includes(term);
         }).slice(0, 12);
 
@@ -429,7 +579,7 @@
             const emptyMsg = document.createElement('p');
             emptyMsg.style.color = 'var(--text-muted)';
             emptyMsg.style.gridColumn = '1 / -1';
-            emptyMsg.textContent = `Không tìm thấy chai nước hoa phù hợp với "${query}".`;
+            emptyMsg.textContent = t('search', 'empty', 'Không tìm thấy chai nước hoa phù hợp với ":query".', { query });
             grid.replaceChildren(emptyMsg);
             return;
         }
@@ -539,10 +689,10 @@
             }
             const items = getCart();
             if (items.length === 0) {
-                showToast('Hãy thêm ít nhất một chai nước hoa trước khi thanh toán.');
+                showToast(t('shell', 'toastCheckoutEmpty', 'Hãy thêm ít nhất một chai nước hoa trước khi thanh toán.'));
                 return;
             }
-            showToast('Đơn hàng demo đã sẵn sàng — sẽ nối vào /checkout/onepage của Bagisto.');
+            showToast(t('shell', 'toastCheckoutDemo', 'Đơn hàng demo đã sẵn sàng — sẽ nối vào /checkout/onepage của Bagisto.'));
         });
 
         document.addEventListener('keydown', (e) => {
@@ -579,21 +729,21 @@
                     });
                     const data = await res.json().catch(() => null);
                     if (res.ok && data) {
-                        showToast(data.message || `Đã đăng ký nhận bản tin Maison P&H cho ${email}`);
+                        showToast(data.message || t('shell', 'toastNewsletterSubscribed', 'Đã đăng ký nhận bản tin Maison P&H cho :email', { email }));
                         if (data.ok) {
                             emailInput.value = '';
                         }
                         return;
                     }
-                    showToast(data?.message || 'Email không hợp lệ hoặc không thể đăng ký lúc này.');
+                    showToast(data?.message || t('shell', 'toastNewsletterInvalid', 'Email không hợp lệ hoặc không thể đăng ký lúc này.'));
                     return;
                 } catch {
-                    showToast('Lỗi kết nối, vui lòng thử lại.');
+                    showToast(t('shell', 'toastConnectionError', 'Lỗi kết nối, vui lòng thử lại.'));
                     return;
                 }
             }
 
-            showToast(`Đã ghi nhận thư mời bộ sưu tập mới cho ${email}`);
+            showToast(t('shell', 'toastNewsletterDemo', 'Đã ghi nhận thư mời bộ sưu tập mới cho :email', { email }));
             emailInput.value = '';
         });
 

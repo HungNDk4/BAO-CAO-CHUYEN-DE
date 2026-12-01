@@ -1,3 +1,10 @@
+@php
+    $footerCatalogCount = $counts['all'] ?? $catalog['counts']['all'] ?? count($catalog['items'] ?? []);
+    if ($footerCatalogCount <= 0) {
+        $footerCatalogCount = app(\App\Services\MaisonCatalogService::class)->getCabinetCatalog()['counts']['all'];
+    }
+    $footerShippingInfo = $shippingInfo ?? app(\App\Services\MaisonCatalogService::class)->getShippingConfig();
+@endphp
 <footer class="maison-footer">
     <div class="footer-grid">
         <div class="footer-brand">
@@ -12,58 +19,55 @@
                 </div>
                 <span class="brand-sub">Atelier de Parfums</span>
             </a>
-            <p class="footer-manifesto">Tuyển chọn những tuyệt tác hương thơm từ những nhà điều hương danh tiếng. Mỗi chai nước hoa là một câu chuyện mang theo bên mình.</p>
+            <p class="footer-manifesto">{{ trans('shop::maison.cabinet.footer.manifesto', ['count' => $footerCatalogCount]) }}</p>
             <div class="footer-badges">
-                <span>Chính hãng 100%</span>
-                <span>Đóng gói 2 lớp</span>
-                <span>@include('shop::partials.maison-shipping-label')</span>
+                <span>{{ trans('shop::maison.cabinet.footer.badge-authentic') }}</span>
+                <span>{{ trans('shop::maison.cabinet.footer.badge-packaging') }}</span>
+                <span>@include('shop::partials.maison-shipping-label', ['shippingInfo' => $footerShippingInfo])</span>
             </div>
         </div>
 
         <div class="footer-col">
-            <h3>Bộ sưu tập</h3>
+            <h3>{{ trans('shop::maison.cabinet.footer.collections-title') }}</h3>
             <ul class="footer-links">
-                <li><a href="{{ route('shop.cabinet.index') }}#collection">Tủ nước hoa</a></li>
-                <li><a href="{{ route('shop.cabinet.index') }}#mood">Chọn theo cảm giác</a></li>
-                <li><a href="{{ route('shop.search.index') }}">Tìm kiếm toàn cửa hàng</a></li>
-                <li><a href="{{ route('shop.compare.index') }}">So sánh mùi hương</a></li>
+                <li><a href="{{ route('shop.cabinet.index') }}#collection">{{ trans('shop::maison.cabinet.footer.cabinet-link', ['count' => $footerCatalogCount]) }}</a></li>
+                <li><a href="{{ route('shop.search.index') }}">{{ trans('shop::maison.cabinet.footer.search-all-link') }}</a></li>
+                <li><a href="{{ route('shop.cabinet.index') }}#mood">{{ trans('shop::maison.cabinet.footer.mood-link') }}</a></li>
+                <li><a href="{{ route('shop.maison.about') }}">{{ trans('shop::maison.cabinet.footer.about-link') }}</a></li>
+                <li><a href="{{ route('shop.order_tracking.index') }}">{{ trans('shop::maison.cabinet.footer.tracking-link') }}</a></li>
             </ul>
         </div>
 
         <div class="footer-col">
-            <h3>Trải nghiệm &amp; Tài khoản</h3>
+            <h3>{{ trans('shop::maison.cabinet.footer.experience-title') }}</h3>
             <ul class="footer-links">
-                <li><a href="{{ route('shop.home.index') }}">Câu chuyện dưới biển ↗</a></li>
-                <li><a href="{{ route('shop.checkout.cart.index') }}">Giỏ hàng của bạn</a></li>
-                <li><a href="{{ route('shop.checkout.onepage.index') }}">Thanh toán đơn hàng</a></li>
-                <li><a href="{{ route('shop.order_tracking.index') }}">{{ app()->getLocale() === 'en' ? 'Order Tracking' : 'Tra cứu đơn hàng' }}</a></li>
-                @auth('customer')
-                    <li><a href="{{ route('shop.customers.account.index') }}">Tài khoản khách hàng</a></li>
-                @else
-                    <li><a href="{{ route('shop.customer.session.index') }}">Đăng nhập / Đăng ký</a></li>
-                @endauth
+                <li><a href="{{ route('shop.maison.authenticity') }}">{{ trans('shop::maison.cabinet.footer.authenticity-link') }}</a></li>
+                <li><a href="{{ route('shop.maison.care') }}">{{ trans('shop::maison.cabinet.footer.care-link') }}</a></li>
+                <li><a href="{{ route('shop.maison.faq') }}">{{ trans('shop::maison.cabinet.footer.faq-link') }}</a></li>
+                <li><a href="{{ route('shop.maison.contact') }}">{{ trans('shop::maison.cabinet.footer.booking-link') }}</a></li>
+                <li><a href="{{ route('shop.home.index') }}">{{ trans('shop::maison.cabinet.footer.ocean-link') }}</a></li>
             </ul>
         </div>
 
         <div class="footer-col">
-            <h3>Atelier &amp; Thư mời</h3>
+            <h3>{{ trans('shop::maison.cabinet.footer.atelier-title') }}</h3>
             <p class="footer-atelier-meta">
-                <strong>TP. Hồ Chí Minh · Hà Nội</strong><br>
-                09:00 — 21:30 · Thứ 2 – Chủ nhật<br>
+                <strong>{{ trans('shop::maison.cabinet.footer.cities') }}</strong><br>
+                {{ trans('shop::maison.cabinet.footer.hours') }}<br>
                 concierge@maisonph.vn
             </p>
             <form class="footer-newsletter" id="footer-newsletter-form">
-                <input type="email" required placeholder="Email nhận thư mời bộ sưu tập..." aria-label="Email nhận thư mời">
-                <button type="submit">Đăng ký</button>
+                <input type="email" required placeholder="{{ trans('shop::maison.cabinet.footer.newsletter-placeholder') }}" aria-label="{{ trans('shop::maison.cabinet.footer.newsletter-aria') }}">
+                <button type="submit">{{ trans('shop::maison.cabinet.footer.newsletter-submit') }}</button>
             </form>
         </div>
     </div>
 
     <div class="footer-bottom">
-        <span>© {{ date('Y') }} Maison P&amp;H · Parfumerie de Niche &amp; Couture. Hương thơm ở lại thật lâu.</span>
+        <span>© {{ date('Y') }} Maison P&amp;H · Parfumerie de Niche &amp; Couture. {{ trans('shop::maison.cabinet.footer.copyright-tagline') }}</span>
         <div class="footer-bottom-links">
             <a href="{{ route('shop.home.index') }}">Ocean Story</a>
-            <a class="footer-top-btn" href="#top">Lên đầu trang ↑</a>
+            <a class="footer-top-btn" href="#top">{{ trans('shop::maison.cabinet.footer.back-to-top') }}</a>
         </div>
     </div>
 </footer>

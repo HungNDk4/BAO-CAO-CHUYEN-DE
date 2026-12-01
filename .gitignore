@@ -77,3 +77,8 @@ mockdata/*.zip
 
 # 6. KHÔNG commit symlink public/storage để tránh lỗi text rác trên Windows
 public/storage
+
+/public/themes/shop/default/maison/ocean/_originals_backup/
+/public/themes/shop/default/maison/ocean/turntable/
+/public/themes/shop/default/maison/ocean/veo-inputs/
+/public/themes/shop/default/maison/ocean/veo-outputs/

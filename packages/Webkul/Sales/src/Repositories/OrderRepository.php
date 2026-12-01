@@ -138,59 +138,16 @@ class OrderRepository extends Repository
      */
     public function cancel($orderOrId, bool $force = false)
     {
-        /* order */
-        $order = $this->resolveOrderInstance($orderOrId);
+        return DB::transaction(function () use ($orderOrId, $force) {
+            $order = $this->resolveOrderInstance($orderOrId);
+            $result = $this->cancelRemainingItems($order, $force);
 
-        /* check wether order can be cancelled or not */
-        if (! $order->canCancel($force)) {
-            return false;
-        }
-
-        Event::dispatch('sales.order.cancel.before', $order);
-
-        foreach ($order->items as $item) {
-            if (! $item->canCancel($force)) {
-                continue;
+            if ($orderOrId instanceof Order) {
+                $orderOrId->refresh();
             }
 
-            $orderItems = [];
-
-            if ($item->getTypeInstance()->isComposite()) {
-                foreach ($item->children as $child) {
-                    $orderItems[] = $child;
-                }
-            } else {
-                $orderItems[] = $item;
-            }
-
-            foreach ($orderItems as $orderItem) {
-                $this->orderItemRepository->returnQtyToProductInventory($orderItem);
-
-                if ($orderItem->qty_ordered) {
-                    $orderItem->qty_canceled += $orderItem->qty_to_cancel;
-                    $orderItem->save();
-
-                    if (
-                        $orderItem->parent
-                        && $orderItem->parent->qty_ordered
-                    ) {
-                        $orderItem->parent->qty_canceled += $orderItem->parent->qty_to_cancel;
-                        $orderItem->parent->save();
-                    }
-                } else {
-                    $orderItem->parent->qty_canceled += $orderItem->parent->qty_to_cancel;
-                    $orderItem->parent->save();
-                }
-            }
-
-            $this->downloadableLinkPurchasedRepository->updateStatus($item, 'expired');
-        }
-
-        $this->updateOrderStatus($order);
-
-        Event::dispatch('sales.order.cancel.after', $order);
-
-        return true;
+            return $result;
+        });
     }
 
     /**
@@ -403,6 +360,62 @@ class OrderRepository extends Repository
     }
 
     /**
+     * Cancel eligible quantities and publish the resulting status while the order is locked.
+     */
+    protected function cancelRemainingItems(Order $order, bool $force): bool
+    {
+        if (! $order->canCancel($force)) {
+            return false;
+        }
+
+        Event::dispatch('sales.order.cancel.before', $order);
+
+        foreach ($order->items as $item) {
+            if (! $item->canCancel($force)) {
+                continue;
+            }
+
+            $orderItems = [];
+
+            if ($item->getTypeInstance()->isComposite()) {
+                foreach ($item->children as $child) {
+                    $orderItems[] = $child;
+                }
+            } else {
+                $orderItems[] = $item;
+            }
+
+            foreach ($orderItems as $orderItem) {
+                $this->orderItemRepository->returnQtyToProductInventory($orderItem);
+
+                if ($orderItem->qty_ordered) {
+                    $orderItem->qty_canceled += $orderItem->qty_to_cancel;
+                    $orderItem->save();
+
+                    if (
+                        $orderItem->parent
+                        && $orderItem->parent->qty_ordered
+                    ) {
+                        $orderItem->parent->qty_canceled += $orderItem->parent->qty_to_cancel;
+                        $orderItem->parent->save();
+                    }
+                } else {
+                    $orderItem->parent->qty_canceled += $orderItem->parent->qty_to_cancel;
+                    $orderItem->parent->save();
+                }
+            }
+
+            $this->downloadableLinkPurchasedRepository->updateStatus($item, 'expired');
+        }
+
+        $this->updateOrderStatus($order);
+
+        Event::dispatch('sales.order.cancel.after', $order);
+
+        return true;
+    }
+
+    /**
      * This method will find order if id is given else pass the order as it is.
      *
      * @param  Order|int  $orderOrId
@@ -410,8 +423,8 @@ class OrderRepository extends Repository
      */
     protected function resolveOrderInstance($orderOrId)
     {
-        return $orderOrId instanceof Order
-            ? $orderOrId
-            : $this->findOrFail($orderOrId);
+        $orderId = $orderOrId instanceof Order ? $orderOrId->getKey() : $orderOrId;
+
+        return $this->getModel()->newQuery()->lockForUpdate()->findOrFail($orderId);
     }
 }
