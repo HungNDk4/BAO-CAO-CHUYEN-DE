@@ -7,12 +7,7 @@
     <div class="maison-ribbon">
         <span>MAISON P&amp;H · <strong>PARFUMERIE DE NICHE &amp; COUTURE</strong></span>
         <span>
-            <a href="{{ route('shop.search.index') }}">{{ trans('shop::maison.cabinet.ribbon.all-products') }}</a> ·
-            @auth('customer')
-                <a href="{{ route('shop.customers.account.index') }}">{{ auth()->guard('customer')->user()->first_name }}</a>
-            @else
-                <a href="{{ route('shop.customer.session.index') }}">{{ trans('shop::maison.cabinet.ribbon.sign-in') }}</a>
-            @endauth
+            <a href="{{ route('shop.search.index') }}">{{ trans('shop::maison.cabinet.ribbon.all-products') }}</a>
             · <a href="{{ route('shop.checkout.cart.index') }}">{{ trans('shop::maison.cabinet.ribbon.cart') }}</a>
             · <a href="{{ route('shop.order_tracking.index') }}">{{ trans('shop::maison.cabinet.ribbon.order-tracking') }}</a>
             · <a href="{{ $viUrl }}" @style(['font-weight: 700; color: #faf0d4;' => app()->getLocale() === 'vi'])>VI</a> / <a href="{{ $enUrl }}" @style(['font-weight: 700; color: #faf0d4;' => app()->getLocale() === 'en'])>EN</a>
@@ -47,11 +42,11 @@
                 <span>{{ trans('shop::maison.cabinet.nav.search-label') }}</span>
                 <kbd>⌘K</kbd>
             </button>
-            @include('shop::partials.maison-account-action')
             <button type="button" class="action-bag" data-open-cart aria-label="{{ trans('shop::maison.cabinet.nav.bag-aria') }}">
                 <span>{{ trans('shop::maison.cabinet.nav.bag-label') }}</span>
                 <span class="bag-count">0</span>
             </button>
+            @include('shop::partials.maison-account-action')
         </div>
     </div>
 </header>

@@ -326,6 +326,15 @@
                     },
                 },
 
+                mounted() {
+                    this.$nextTick(() => {
+                        if (! this.hasHydrated) {
+                            this.hasHydrated = true;
+                            this.getProducts();
+                        }
+                    });
+                },
+
                 watch: {
                     filterKey() {
                         if (this.hasHydrated) {
@@ -372,7 +381,7 @@
                             filter: false,
                         };
 
-                        this.$axios.get(("{{ route('shop.api.products.index') }}"), {
+                        this.$axios.get(("{{ route('shop.api.products.index', [], false) }}"), {
                             params: this.queryParams
                         })
                             .then(response => {
