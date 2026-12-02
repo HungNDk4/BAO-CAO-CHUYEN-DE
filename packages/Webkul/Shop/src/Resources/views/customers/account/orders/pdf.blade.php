@@ -113,7 +113,7 @@
 
             body {
                 font-size: 10px;
-                color: #091341;
+                color: #1b3343;
                 font-family: "{{ $fontFamily['regular'] }}";
             }
 
@@ -122,23 +122,22 @@
             }
 
             .page-content {
-                padding: 12px;
+                padding: 24px 30px;
             }
 
             .page-header {
-                border-bottom: 1px solid #E9EFFC;
+                border-bottom: 2px solid #b6a078;
                 text-align: center;
                 font-size: 24px;
                 text-transform: uppercase;
-                color: #000DBB;
-                padding: 24px 0;
+                color: #203d50;
+                padding: 18px 0;
                 margin: 0;
             }
 
             .logo-container {
-                position: absolute;
-                top: 20px;
-                left: 20px;
+                text-align: center;
+                padding: 14px 0 0;
             }
 
             .logo-container.rtl {
@@ -168,8 +167,8 @@
             }
 
             table thead th {
-                background-color: #E9EFFC;
-                color: #000DBB;
+                background-color: #203d50;
+                color: #ffffff;
                 padding: 6px 18px;
                 text-align: left;
             }
@@ -180,7 +179,7 @@
 
             table tbody td {
                 padding: 9px 18px;
-                border-bottom: 1px solid #E9EFFC;
+                border-bottom: 1px solid #efede7;
                 text-align: left;
                 vertical-align: top;
             }
@@ -199,7 +198,7 @@
                 width: 250px;
                 padding-top: 5px;
                 padding-bottom: 5px;
-                background-color: #E9EFFC;
+                background-color: #efede7;
                 white-space: nowrap;
             }
 
@@ -213,6 +212,12 @@
 
             .summary table td {
                 padding: 5px 10px;
+            }
+
+            .summary tbody tr:last-child td {
+                background-color: #203d50;
+                color: #ffffff;
+                padding: 9px 10px;
             }
 
             .summary table td:nth-child(2) {
@@ -240,7 +245,7 @@
                     style="max-height: 48px; width: auto;"
                 />
             @else
-                <span style="font-size: 20px; font-weight: bold; color: #091341;">Maison P&amp;H</span>
+                <span style="font-size: 20px; font-weight: bold; color: #1b3343;">Maison P&amp;H</span>
             @endif
         </div>
 

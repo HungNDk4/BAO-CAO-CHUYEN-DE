@@ -241,3 +241,194 @@ main.maison-bagisto-main nav[aria-label="Breadcrumb"] a:hover {
     color: #c3d5e3;
     font-size: 14px;
 }
+
+/* === PRODUCT CARD IMAGE PROPORTIONS (/search & category listings) === */
+main.maison-bagisto-main .group > .relative.max-h-\[300px\].overflow-hidden {
+    width: 100%;
+    max-width: 100% !important;
+    height: 215px !important;
+    max-height: 215px !important;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 45%, rgba(78, 118, 150, 0.42), rgba(36, 58, 78, 0.88)) !important;
+    border-radius: 10px 10px 0 0;
+}
+
+main.maison-bagisto-main .group > .relative.max-h-\[300px\].overflow-hidden > a,
+main.maison-bagisto-main .group.relative.max-h-\[258px\].overflow-hidden > a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+main.maison-bagisto-main .group > .relative.max-h-\[300px\].overflow-hidden > a > img,
+main.maison-bagisto-main .group.relative.max-h-\[258px\].overflow-hidden > a > img {
+    min-width: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    background-color: transparent !important;
+    border-radius: 6px;
+}
+
+main.maison-bagisto-main .group > .relative.max-h-\[300px\].overflow-hidden > a > .shimmer,
+main.maison-bagisto-main .group.relative.max-h-\[258px\].overflow-hidden > a > .shimmer {
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+}
+
+main.maison-bagisto-main .group.relative.max-h-\[258px\].overflow-hidden {
+    width: 200px;
+    max-width: 200px !important;
+    height: 200px !important;
+    max-height: 200px !important;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 45%, rgba(78, 118, 150, 0.42), rgba(36, 58, 78, 0.88)) !important;
+    border-radius: 10px;
+}
+
+@media (max-width: 640px) {
+    main.maison-bagisto-main .group > .relative.max-h-\[300px\].overflow-hidden {
+        height: 168px !important;
+        max-height: 168px !important;
+        padding: 12px;
+    }
+
+    main.maison-bagisto-main .group.relative.max-h-\[258px\].overflow-hidden {
+        width: 136px;
+        max-width: 136px !important;
+        height: 136px !important;
+        max-height: 136px !important;
+        padding: 10px;
+    }
+}
+
+/* === MOBILE & DRAWER CONTRAST POLISH FOR BAGISTO VUE PAGES === */
+body.maison-bagisto-body {
+    overflow-x: clip;
+}
+
+main.maison-bagisto-main {
+    overflow-x: clip;
+}
+
+main.maison-bagisto-main .hover\:bg-gray-100:hover,
+main.maison-bagisto-main .hover\:bg-zinc-100:hover,
+main.maison-bagisto-main .hover\:bg-zinc-50:hover,
+main.maison-bagisto-main .hover\:bg-gray-50:hover,
+main.maison-bagisto-main .fixed.z-\[1000\] li:hover > div,
+main.maison-bagisto-main .fixed.z-\[1000\] li:focus-within > div {
+    background-color: rgba(240, 218, 170, 0.16) !important;
+    color: #faf0d4 !important;
+}
+
+main.maison-bagisto-main .fixed.z-\[1000\] li label {
+    color: #f8fafc !important;
+}
+
+main.maison-bagisto-main .fixed.bottom-0 {
+    background-color: #1c3144 !important;
+    border-top: 1px solid rgba(240, 218, 170, 0.32) !important;
+    color: #f8fafc !important;
+    padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: 0 -10px 28px rgba(8, 18, 30, 0.45);
+    z-index: 35 !important;
+}
+
+main.maison-bagisto-main .fixed.bottom-0:has(.fixed.z-\[1000\]:not([style*="display: none"])) {
+    z-index: 75 !important;
+}
+
+main.maison-bagisto-main .fixed.z-\[1000\] {
+    background-color: #1f3548 !important;
+    color: #f8fafc !important;
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
+    z-index: 1000 !important;
+}
+
+main.maison-bagisto-main .fixed.z-\[1000\] .icon-cancel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(240, 218, 170, 0.45);
+    background: rgba(240, 218, 170, 0.14);
+    color: #faf0d4 !important;
+    font-size: 20px !important;
+}
+
+main.maison-bagisto-main .panel-side {
+    min-width: 0 !important;
+    width: 100%;
+    padding-bottom: 24px;
+}
+
+main.maison-bagisto-main p.mb-4.mt-8.text-center.text-xs.text-zinc-500 {
+    display: none;
+}
+
+main.maison-bagisto-main .social-login-links,
+main.maison-bagisto-main [class*="social-login"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+@media (max-width: 767px) {
+    body.maison-bagisto-body .maison-footer {
+        padding-bottom: max(92px, calc(env(safe-area-inset-bottom) + 76px));
+    }
+
+    main.maison-bagisto-main {
+        padding-bottom: 48px;
+    }
+
+    main.maison-bagisto-main input:not([type="checkbox"]):not([type="radio"]),
+    main.maison-bagisto-main select,
+    main.maison-bagisto-main textarea {
+        font-size: 16px !important;
+        min-height: 44px;
+    }
+
+    main.maison-bagisto-main .primary-button,
+    main.maison-bagisto-main .secondary-button,
+    .maison-page-btn {
+        min-height: 44px;
+    }
+
+    .maison-page-btn {
+        padding: 0 12px;
+    }
+
+    main.maison-bagisto-main .text-lg.font-semibold {
+        white-space: normal;
+    }
+
+    .maison-loyalty-meta {
+        text-align: left !important;
+        width: 100%;
+    }
+
+    .maison-loyalty-meta > div {
+        justify-content: flex-start !important;
+    }
+
+    main.maison-bagisto-main .social-login-links,
+    main.maison-bagisto-main [class*="social-login"] {
+        justify-content: center;
+    }
+}

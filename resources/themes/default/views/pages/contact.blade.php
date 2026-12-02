@@ -44,6 +44,7 @@
 
                 <form method="POST" action="{{ route('shop.maison.contact.submit') }}" class="mp-form-grid">
                     @csrf
+                    @foreach ($errors->all() as $error)<p role="alert">{{ $error }}</p>@endforeach
                     <div class="mp-field">
                         <label for="mp-name">{{ trans('shop::maison.pages.contact.field-name') }}</label>
                         <input id="mp-name" name="name" type="text" required value="{{ old('name', auth('customer')->user()?->name) }}" placeholder="{{ trans('shop::maison.pages.contact.field-name-ph') }}">
@@ -57,15 +58,12 @@
                         <input id="mp-email" name="email" type="email" value="{{ old('email', auth('customer')->user()?->email) }}" placeholder="{{ trans('shop::maison.pages.contact.field-email-ph') }}">
                     </div>
                     <div class="mp-field">
-                        <label for="mp-date">{{ trans('shop::maison.pages.contact.field-date') }}</label>
-                        <input id="mp-date" name="preferred_date" type="date" value="{{ old('preferred_date') }}">
-                    </div>
-                    <div class="mp-field mp-field--full">
-                        <label for="mp-salon">{{ trans('shop::maison.pages.contact.field-salon') }}</label>
-                        <select id="mp-salon" name="salon" required>
-                            <option value="hcm" @selected(old('salon') === 'hcm')>{{ trans('shop::maison.pages.contact.salon-hcm') }}</option>
-                            <option value="hn" @selected(old('salon') === 'hn')>{{ trans('shop::maison.pages.contact.salon-hn') }}</option>
-                            <option value="online" @selected(old('salon') === 'online')>{{ trans('shop::maison.pages.contact.salon-online') }}</option>
+                        <label for="mp-slot">{{ trans('shop::atelier.slot') }}</label>
+                        <select id="mp-slot" name="slot_id" required>
+                            <option value="">{{ trans($slots->isEmpty() ? 'shop::atelier.empty' : 'shop::atelier.slot') }}</option>
+                            @foreach ($slots as $slot)
+                                <option value="{{ $slot->id }}" @selected((int) old('slot_id') === $slot->id)>{{ trans('shop::maison.pages.contact.salon-'.$slot->salon) }} · {{ $slot->starts_at }} · {{ trans('shop::atelier.remaining', ['n' => $slot->capacity - $slot->occupied]) }}</option>
+                            @endforeach
                         </select>
                     </div>
                     <div class="mp-field mp-field--full">
@@ -73,10 +71,49 @@
                         <textarea id="mp-mood" name="mood" rows="3" placeholder="{{ trans('shop::maison.pages.contact.field-mood-ph') }}">{{ old('mood') }}</textarea>
                     </div>
                     <div class="mp-field mp-field--full">
-                        <button type="submit" class="mp-btn-gold">{{ trans('shop::maison.pages.contact.submit-btn') }} ↗</button>
+                        <button @disabled($slots->isEmpty()) type="submit" class="mp-btn-gold">{{ trans('shop::maison.pages.contact.submit-btn') }} ↗</button>
                     </div>
                 </form>
             </div>
+        </div>
+    </section>
+    <section class="mp-section">
+        <div class="mp-form-card">
+            <h2 class="mp-section-title" style="margin-bottom: 10px;">{{ trans('shop::atelier.manage') }}</h2>
+            <form method="post" action="{{ route('shop.maison.booking.manage') }}" class="mp-form-grid">
+                @csrf
+                <div class="mp-field">
+                    <label for="mp-lookup-ref">{{ trans('shop::atelier.reference') }}</label>
+                    <input id="mp-lookup-ref" name="reference" type="text" required value="{{ $booking->reference ?? '' }}" placeholder="ATELIER-XXXX">
+                </div>
+                <div class="mp-field">
+                    <label for="mp-lookup-phone">{{ trans('shop::maison.pages.contact.field-phone') }}</label>
+                    <input id="mp-lookup-phone" name="phone" type="tel" required value="{{ $booking->phone ?? '' }}" placeholder="{{ trans('shop::maison.pages.contact.field-phone-ph') }}">
+                </div>
+                <div class="mp-field mp-field--full">
+                    <button class="mp-btn-gold" name="action" value="view">{{ trans('shop::atelier.view') }} ↗</button>
+                </div>
+                @isset($booking)
+                    <div class="mp-field mp-field--full mp-booking-status">
+                        <p>{{ $booking->starts_at }} · {{ trans('shop::maison.pages.contact.salon-'.$booking->salon) }} · <strong>{{ trans('shop::atelier.'.$booking->status) }}</strong></p>
+                    </div>
+                    @if (in_array($booking->status, ['pending', 'confirmed']))
+                        <div class="mp-field mp-field--full">
+                            <label for="mp-move-slot">{{ trans('shop::atelier.slot') }}</label>
+                            <select id="mp-move-slot" name="slot_id" aria-label="{{ trans('shop::atelier.slot') }}">
+                                <option value="">{{ trans('shop::atelier.slot') }}</option>
+                                @foreach ($slots as $slot)
+                                    <option value="{{ $slot->id }}">{{ trans('shop::maison.pages.contact.salon-'.$slot->salon) }} · {{ $slot->starts_at }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="mp-field mp-field--full mp-booking-actions">
+                            <button class="mp-btn-gold" name="action" value="move">{{ trans('shop::atelier.move') }}</button>
+                            <button class="mp-btn-outline" name="action" value="cancel">{{ trans('shop::atelier.cancel') }}</button>
+                        </div>
+                    @endif
+                @endisset
+            </form>
         </div>
     </section>
 @endsection

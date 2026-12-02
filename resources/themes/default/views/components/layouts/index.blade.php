@@ -7,8 +7,11 @@
 ])
 
 @php
+    $isAppearancePreview = (bool) request()->attributes->get(\Webkul\Theme\Repositories\SectionRepository::PREVIEWING);
     $shippingInfo = $maisonCatalogService->getShippingConfig();
-    $catalog = $maisonCatalogService->getCabinetCatalog();
+    $catalog = $isAppearancePreview
+        ? ['items' => [], 'bySku' => []]
+        : $maisonCatalogService->getCabinetCatalog();
     $maisonProducts = $catalog['bySku'];
     $maisonGiftTiers = app(\App\Services\MaisonGiftService::class)->getTiers();
     $maisonI18n = $maisonCatalogService->getFrontendI18n();
@@ -50,8 +53,8 @@
             href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
         />
 
-        <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/shop-shell.css') }}?v=7">
-        <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/maison-bagisto-theme.css') }}?v=3">
+        <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/shop-shell.css') }}?v=mobile3">
+        <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/maison-bagisto-theme.css') }}?v=7">
 
         @stack('styles')
 
@@ -99,9 +102,17 @@
             </main>
 
             {!! view_render_event('bagisto.shop.layout.content.after') !!}
+
+            @if ($isAppearancePreview && $hasFeature)
+                <x-shop::layouts.services />
+            @endif
+
+            @if ($isAppearancePreview && $hasFooter)
+                <x-shop::layouts.footer />
+            @endif
         </div>
 
-        @if ($hasFooter)
+        @if (! $isAppearancePreview && $hasFooter)
             @include('shop::partials.maison-footer')
         @endif
 
@@ -152,7 +163,7 @@
         {!! view_render_event('bagisto.shop.layout.vue-app-mount.after') !!}
 
         <script defer src="{{ asset('themes/shop/default/maison/js/catalog-data.js') }}?v=4"></script>
-        <script defer src="{{ asset('themes/shop/default/maison/js/shop-shell.js') }}?v=10"></script>
+        <script defer src="{{ asset('themes/shop/default/maison/js/shop-shell.js') }}?v=mobile2"></script>
 
         <script type="text/javascript">
             {!! core()->getConfigData('general.content.custom_scripts.custom_javascript') !!}

@@ -326,6 +326,31 @@
                     },
                 },
 
+                mounted() {
+                    this.handleResize = () => {
+                        this.isMobile = window.innerWidth <= 767;
+                    };
+
+                    window.addEventListener('resize', this.handleResize, { passive: true });
+
+                    this.initialLoadTimer = setTimeout(() => {
+                        if (! this.hasHydrated) {
+                            this.hasHydrated = true;
+                            this.getProducts();
+                        }
+                    }, 120);
+                },
+
+                beforeUnmount() {
+                    if (this.handleResize) {
+                        window.removeEventListener('resize', this.handleResize);
+                    }
+
+                    if (this.initialLoadTimer) {
+                        clearTimeout(this.initialLoadTimer);
+                    }
+                },
+
                 watch: {
                     filterKey() {
                         if (this.hasHydrated) {

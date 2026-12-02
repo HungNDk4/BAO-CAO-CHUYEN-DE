@@ -19,11 +19,16 @@
         </span>
     </div>
     <div class="maison-nav">
-        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="{{ trans('shop::maison.cabinet.nav.open-menu-aria') }}">☰</button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-controls="nav-links" aria-expanded="false" aria-label="{{ trans('shop::maison.cabinet.nav.open-menu-aria') }}">☰</button>
         <nav class="nav-links" id="nav-links" aria-label="{{ trans('shop::maison.cabinet.nav.main-aria') }}">
             <a href="{{ route('shop.cabinet.index') }}#collection" class="{{ request()->routeIs('shop.cabinet.index') ? 'active' : '' }}">{{ trans('shop::maison.cabinet.nav.cabinet') }}</a>
             <a href="{{ route('shop.maison.about') }}" class="{{ request()->routeIs('shop.maison.about') ? 'active' : '' }}">{{ trans('shop::maison.cabinet.nav.about') }}</a>
             <a href="{{ route('shop.home.index') }}">{{ trans('shop::maison.cabinet.nav.ocean-story') }}</a>
+                <div class="mobile-nav-extra">
+                    <a href="{{ route('shop.search.index') }}">{{ trans('shop::maison.cabinet.ribbon.all-products') }}</a>
+                    <a href="{{ route('shop.order_tracking.index') }}">{{ trans('shop::maison.cabinet.ribbon.order-tracking') }}</a>
+                    <div><a href="{{ $viUrl }}" lang="vi" hreflang="vi">VI</a> / <a href="{{ $enUrl }}" lang="en" hreflang="en">EN</a></div>
+                </div>
         </nav>
 
         <a class="brand-crest" href="{{ route('shop.cabinet.index') }}">

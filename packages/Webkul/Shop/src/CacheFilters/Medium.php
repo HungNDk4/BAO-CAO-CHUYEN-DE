@@ -16,9 +16,6 @@ class Medium
      */
     public function applyFilter($image)
     {
-        /**
-         * If the current url is product image
-         */
         if (Str::contains(url()->current(), '/product')) {
             $width = core()->getConfigData('catalog.products.cache_medium_image.width') != ''
                 ? core()->getConfigData('catalog.products.cache_medium_image.width')
@@ -28,16 +25,13 @@ class Medium
                 ? core()->getConfigData('catalog.products.cache_medium_image.height')
                 : 360;
 
-            return $image->cover((int) $width, (int) $height);
+            return $image->scaleDown((int) $width, (int) $height);
         } elseif (Str::contains(url()->current(), '/category')) {
             return $image->cover(110, 110);
         } elseif (Str::contains(url()->current(), '/attribute_option')) {
             return $image->cover(210, 210);
         }
 
-        /**
-         * Slider image dimensions
-         */
         return $image->cover(1024, 372);
     }
 }

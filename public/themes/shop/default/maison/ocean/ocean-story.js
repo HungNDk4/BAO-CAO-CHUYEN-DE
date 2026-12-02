@@ -641,10 +641,20 @@
         }
     });
 
+    let touchPanel = null;
+    let touchPanelStartTop = 0;
+
     window.addEventListener('touchstart', (event) => {
         touchStartY = null;
         touchStartX = null;
+        touchPanel = null;
+        touchPanelStartTop = 0;
         if (event.touches.length !== 1 || event.target.closest?.('.bottle-3d-ready')) return;
+        const panel = event.target.closest?.('.story-panel');
+        if (panel && panel.scrollHeight > panel.clientHeight + 2) {
+            touchPanel = panel;
+            touchPanelStartTop = panel.scrollTop;
+        }
         touchStartY = event.touches[0].clientY;
         touchStartX = event.touches[0].clientX;
     }, { passive: true });
@@ -652,18 +662,29 @@
     window.addEventListener('touchcancel', () => {
         touchStartY = null;
         touchStartX = null;
+        touchPanel = null;
     }, { passive: true });
 
     window.addEventListener('touchend', (event) => {
         if (touchStartY === null || isTransitioning) return;
         const endY = event.changedTouches[0]?.clientY;
         const endX = event.changedTouches[0]?.clientX;
-        if (typeof endY !== 'number' || typeof endX !== 'number') return;
+        const panel = touchPanel;
+        const startTop = touchPanelStartTop;
         const deltaY = touchStartY - endY;
         const deltaX = Math.abs(touchStartX - endX);
         touchStartY = null;
         touchStartX = null;
+        touchPanel = null;
+        if (typeof endY !== 'number' || typeof endX !== 'number') return;
         if (deltaX > Math.abs(deltaY) || Math.abs(deltaY) < 42) return;
+        if (panel) {
+            const atTop = startTop <= 2 && panel.scrollTop <= 2;
+            const atBottom = startTop + panel.clientHeight >= panel.scrollHeight - 4
+                && panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 4;
+            if (deltaY > 0 && !atBottom) return;
+            if (deltaY < 0 && !atTop) return;
+        }
         if (deltaY > 0 && currentChapter < chapterConfig.length - 1) {
             goToChapter(currentChapter + 1, false);
         } else if (deltaY < 0 && currentChapter > 0) {

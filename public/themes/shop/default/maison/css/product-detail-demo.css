@@ -760,6 +760,26 @@
 }
 
 @media (max-width: 640px) {
+    .breadcrumb {
+        flex-wrap: wrap;
+        row-gap: 4px;
+        column-gap: 6px;
+        padding: 14px 5vw 0;
+        font-size: 11px;
+    }
+
+    .breadcrumb a,
+    .breadcrumb span {
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .breadcrumb strong {
+        flex: 1 1 100%;
+        font-size: 12.5px;
+        line-height: 1.45;
+    }
+
     .visual {
         min-height: 420px;
     }
@@ -774,5 +794,11 @@
 
     #hero-bottle {
         height: 260px;
+    }
+
+    .size-btn,
+    .qty-btn,
+    .add-btn {
+        min-height: 44px;
     }
 }

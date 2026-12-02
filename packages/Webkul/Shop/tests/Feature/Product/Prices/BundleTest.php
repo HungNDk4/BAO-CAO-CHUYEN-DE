@@ -82,7 +82,7 @@ it('should fails the validation error when the certain inputs not provided when 
 
         $bundleOptions['bundle_option_quantities'][$bundleOption->id] = 1;
 
-        $bundleOptions['bundle_options'][$bundleOption->id] = [$bundleOption->id];
+        $bundleOptions['bundle_options'][$bundleOption->id] = $bundleOption->bundle_option_products->pluck('id')->all();
     }
 
     // Act and Assert.
@@ -174,7 +174,7 @@ it('should add a bundle product to the cart with a cart rule of the no coupon ty
 
         $bundleOptions['bundle_option_quantities'][$bundleOption->id] = 1;
 
-        $bundleOptions['bundle_options'][$bundleOption->id] = [$bundleOption->id];
+        $bundleOptions['bundle_options'][$bundleOption->id] = $bundleOption->bundle_option_products->pluck('id')->all();
     }
 
     // Act and Assert.
@@ -275,7 +275,7 @@ it('should fails the validation error when the certain inputs not provided when 
 
         $bundleOptions['bundle_option_quantities'][$bundleOption->id] = 1;
 
-        $bundleOptions['bundle_options'][$bundleOption->id] = [$bundleOption->id];
+        $bundleOptions['bundle_options'][$bundleOption->id] = $bundleOption->bundle_option_products->pluck('id')->all();
     }
 
     // Act and Assert.
@@ -367,7 +367,7 @@ it('should add a bundle product to the cart with a cart rule of the no coupon ty
 
         $bundleOptions['bundle_option_quantities'][$bundleOption->id] = 1;
 
-        $bundleOptions['bundle_options'][$bundleOption->id] = [$bundleOption->id];
+        $bundleOptions['bundle_options'][$bundleOption->id] = $bundleOption->bundle_option_products->pluck('id')->all();
     }
 
     // Act and Assert.
@@ -468,7 +468,7 @@ it('should fails the validation error when the certain inputs not provided when 
 
         $bundleOptions['bundle_option_quantities'][$bundleOption->id] = 1;
 
-        $bundleOptions['bundle_options'][$bundleOption->id] = [$bundleOption->id];
+        $bundleOptions['bundle_options'][$bundleOption->id] = $bundleOption->bundle_option_products->pluck('id')->all();
     }
 
     // Act and Assert.
@@ -564,7 +564,7 @@ it('should add a bundle product to the cart with a cart rule of the no coupon ty
 
         $bundleOptions['bundle_option_quantities'][$bundleOption->id] = 1;
 
-        $bundleOptions['bundle_options'][$bundleOption->id] = [$bundleOption->id];
+        $bundleOptions['bundle_options'][$bundleOption->id] = $bundleOption->bundle_option_products->pluck('id')->all();
     }
 
     // Act and Assert.
@@ -667,7 +667,7 @@ it('should fails the validation error when the certain inputs not provided when 
 
         $bundleOptions['bundle_option_quantities'][$bundleOption->id] = 1;
 
-        $bundleOptions['bundle_options'][$bundleOption->id] = [$bundleOption->id];
+        $bundleOptions['bundle_options'][$bundleOption->id] = $bundleOption->bundle_option_products->pluck('id')->all();
     }
 
     // Act and Assert.
@@ -763,7 +763,7 @@ it('should add a bundle product to the cart with a cart rule of the no coupon ty
 
         $bundleOptions['bundle_option_quantities'][$bundleOption->id] = 1;
 
-        $bundleOptions['bundle_options'][$bundleOption->id] = [$bundleOption->id];
+        $bundleOptions['bundle_options'][$bundleOption->id] = $bundleOption->bundle_option_products->pluck('id')->all();
     }
 
     // Act and Assert.
@@ -866,7 +866,7 @@ it('should fails the validation error when the certain inputs not provided when 
     foreach ($product->bundle_options as $bundleOption) {
         $grandTotal += $bundleOption->product->price;
 
-        $bundleOptions['bundle_options'][$bundleOption->id] = [$bundleOption->id];
+        $bundleOptions['bundle_options'][$bundleOption->id] = $bundleOption->bundle_option_products->pluck('id')->all();
     }
 
     $cart = cart()->addProduct($product, [
@@ -968,7 +968,7 @@ it('should add a bundle product to the cart with a cart rule of the specific cou
     foreach ($product->bundle_options as $bundleOption) {
         $grandTotal += $bundleOption->product->price;
 
-        $bundleOptions['bundle_options'][$bundleOption->id] = [$bundleOption->id];
+        $bundleOptions['bundle_options'][$bundleOption->id] = $bundleOption->bundle_option_products->pluck('id')->all();
     }
 
     $cart = cart()->addProduct($product, [
@@ -1079,7 +1079,7 @@ it('should fails the validation error when certain inputs not provided when add 
     foreach ($product->bundle_options as $bundleOption) {
         $grandTotal += $bundleOption->product->price;
 
-        $bundleOptions['bundle_options'][$bundleOption->id] = [$bundleOption->id];
+        $bundleOptions['bundle_options'][$bundleOption->id] = $bundleOption->bundle_option_products->pluck('id')->all();
     }
 
     $cart = cart()->addProduct($product, [
@@ -1181,7 +1181,7 @@ it('should add a bundle product to the cart with a cart rule of the specific cou
     foreach ($product->bundle_options as $bundleOption) {
         $grandTotal += $bundleOption->product->price;
 
-        $bundleOptions['bundle_options'][$bundleOption->id] = [$bundleOption->id];
+        $bundleOptions['bundle_options'][$bundleOption->id] = $bundleOption->bundle_option_products->pluck('id')->all();
     }
 
     $cart = cart()->addProduct($product, [
@@ -1292,7 +1292,7 @@ it('should fails the validation error when the certain inputs not provided when 
     foreach ($product->bundle_options as $bundleOption) {
         $grandTotal += $bundleOption->product->price;
 
-        $bundleOptions['bundle_options'][$bundleOption->id] = [$bundleOption->id];
+        $bundleOptions['bundle_options'][$bundleOption->id] = $bundleOption->bundle_option_products->pluck('id')->all();
     }
 
     $cart = cart()->addProduct($product, [
@@ -1396,7 +1396,7 @@ it('should add a bundle product to the cart with a cart rule of the specific cou
     foreach ($product->bundle_options as $bundleOption) {
         $grandTotal += $bundleOption->product->price;
 
-        $bundleOptions['bundle_options'][$bundleOption->id] = [$bundleOption->id];
+        $bundleOptions['bundle_options'][$bundleOption->id] = $bundleOption->bundle_option_products->pluck('id')->all();
     }
 
     $cart = cart()->addProduct($product, [
@@ -1511,7 +1511,7 @@ it('should fails the validation error when the certain inputs not provided when 
     foreach ($product->bundle_options as $bundleOption) {
         $grandTotal += $bundleOption->product->price;
 
-        $bundleOptions['bundle_options'][$bundleOption->id] = [$bundleOption->id];
+        $bundleOptions['bundle_options'][$bundleOption->id] = $bundleOption->bundle_option_products->pluck('id')->all();
     }
 
     $cart = cart()->addProduct($product, [
@@ -1617,7 +1617,7 @@ it('should add a bundle product to the cart with a cart rule of the specific cou
     foreach ($product->bundle_options as $bundleOption) {
         $grandTotal += $bundleOption->product->price;
 
-        $bundleOptions['bundle_options'][$bundleOption->id] = [$bundleOption->id];
+        $bundleOptions['bundle_options'][$bundleOption->id] = $bundleOption->bundle_option_products->pluck('id')->all();
     }
 
     $cart = cart()->addProduct($product, [
@@ -1713,7 +1713,7 @@ it('should check tax is applying for the bundle product into the cart for bundle
     foreach ($product->bundle_options as $bundleOption) {
         $grandTotal += $bundleOption->product->price;
 
-        $bundleOptions['bundle_options'][$bundleOption->id] = [$bundleOption->id];
+        $bundleOptions['bundle_options'][$bundleOption->id] = $bundleOption->bundle_option_products->pluck('id')->all();
     }
 
     $cart = cart()->addProduct($product, [
@@ -1799,7 +1799,7 @@ it('should fails the validation error when the certain inputs not provided check
             'customer_group_id' => 1,
         ]);
 
-        $bundleOptions['bundle_options'][$option->id] = [$option->id];
+        $bundleOptions['bundle_options'][$option->id] = $option->bundle_option_products->pluck('id')->all();
 
         $bundleOptions['bundle_option_quantities'][$option->id] = $quantity;
 
@@ -1872,7 +1872,7 @@ it('should check customer group price for guest customer with fixed price type f
             'customer_group_id' => 1,
         ]);
 
-        $bundleOptions['bundle_options'][$option->id] = [$option->id];
+        $bundleOptions['bundle_options'][$option->id] = $option->bundle_option_products->pluck('id')->all();
 
         $bundleOptions['bundle_option_quantities'][$option->id] = $quantity;
 
@@ -1945,7 +1945,7 @@ it('should fails the validation error when the certain inputs not provided when 
             'customer_group_id' => 2,
         ]);
 
-        $bundleOptions['bundle_options'][$option->id] = [$option->id];
+        $bundleOptions['bundle_options'][$option->id] = $option->bundle_option_products->pluck('id')->all();
 
         $bundleOptions['bundle_option_quantities'][$option->id] = $quantity;
 
@@ -2017,7 +2017,7 @@ it('should check customer group price for general customer with fixed price type
             'customer_group_id' => 2,
         ]);
 
-        $bundleOptions['bundle_options'][$option->id] = [$option->id];
+        $bundleOptions['bundle_options'][$option->id] = $option->bundle_option_products->pluck('id')->all();
 
         $bundleOptions['bundle_option_quantities'][$option->id] = $quantity;
 
@@ -2095,7 +2095,7 @@ it('should fails the validation error when the certain inputs not provided when 
             'customer_group_id' => 3,
         ]);
 
-        $bundleOptions['bundle_options'][$option->id] = [$option->id];
+        $bundleOptions['bundle_options'][$option->id] = $option->bundle_option_products->pluck('id')->all();
 
         $bundleOptions['bundle_option_quantities'][$option->id] = $quantity;
 
@@ -2168,7 +2168,7 @@ it('should check customer group price for wholesaler customer with fixed price t
             'customer_group_id' => 3,
         ]);
 
-        $bundleOptions['bundle_options'][$option->id] = [$option->id];
+        $bundleOptions['bundle_options'][$option->id] = $option->bundle_option_products->pluck('id')->all();
 
         $bundleOptions['bundle_option_quantities'][$option->id] = $quantity;
 
@@ -2252,7 +2252,7 @@ it('should fails the validation error when the certain inputs not provided when 
             'customer_group_id' => 1,
         ]);
 
-        $bundleOptions['bundle_options'][$option->id] = [$option->id];
+        $bundleOptions['bundle_options'][$option->id] = $option->bundle_option_products->pluck('id')->all();
 
         $bundleOptions['bundle_option_quantities'][$option->id] = $quantity;
 
@@ -2325,7 +2325,7 @@ it('should check customer group price for guest customer with discount price typ
             'customer_group_id' => 1,
         ]);
 
-        $bundleOptions['bundle_options'][$option->id] = [$option->id];
+        $bundleOptions['bundle_options'][$option->id] = $option->bundle_option_products->pluck('id')->all();
 
         $bundleOptions['bundle_option_quantities'][$option->id] = $quantity;
 
@@ -2400,7 +2400,7 @@ it('should fails the validation error when the certain inputs not provided when 
             'customer_group_id' => 2,
         ]);
 
-        $bundleOptions['bundle_options'][$option->id] = [$option->id];
+        $bundleOptions['bundle_options'][$option->id] = $option->bundle_option_products->pluck('id')->all();
 
         $bundleOptions['bundle_option_quantities'][$option->id] = $quantity;
 
@@ -2473,7 +2473,7 @@ it('should check customer group price for general customer with discount price t
             'customer_group_id' => 2,
         ]);
 
-        $bundleOptions['bundle_options'][$option->id] = [$option->id];
+        $bundleOptions['bundle_options'][$option->id] = $option->bundle_option_products->pluck('id')->all();
 
         $bundleOptions['bundle_option_quantities'][$option->id] = $quantity;
 
@@ -2552,7 +2552,7 @@ it('should fails the validation error when the certain inputs not provided when 
             'customer_group_id' => 3,
         ]);
 
-        $bundleOptions['bundle_options'][$option->id] = [$option->id];
+        $bundleOptions['bundle_options'][$option->id] = $option->bundle_option_products->pluck('id')->all();
 
         $bundleOptions['bundle_option_quantities'][$option->id] = $quantity;
 
@@ -2625,7 +2625,7 @@ it('should check customer group price for wholesaler customer with discount pric
             'customer_group_id' => 3,
         ]);
 
-        $bundleOptions['bundle_options'][$option->id] = [$option->id];
+        $bundleOptions['bundle_options'][$option->id] = $option->bundle_option_products->pluck('id')->all();
 
         $bundleOptions['bundle_option_quantities'][$option->id] = $quantity;
 
@@ -2709,7 +2709,7 @@ it('should fails the validation error when the certain inputs not provided when 
 
         $bundleOptions['bundle_option_quantities'][$bundleOption->id] = 1;
 
-        $bundleOptions['bundle_options'][$bundleOption->id] = [$bundleOption->id];
+        $bundleOptions['bundle_options'][$bundleOption->id] = $bundleOption->bundle_option_products->pluck('id')->all();
     }
 
     // Act and Assert.
@@ -2785,7 +2785,7 @@ it('should check discount price if catalog rule applied for percentage price for
 
         $bundleOptions['bundle_option_quantities'][$bundleOption->id] = 1;
 
-        $bundleOptions['bundle_options'][$bundleOption->id] = [$bundleOption->id];
+        $bundleOptions['bundle_options'][$bundleOption->id] = $bundleOption->bundle_option_products->pluck('id')->all();
     }
 
     // Act and Assert.
@@ -2865,7 +2865,7 @@ it('should fails the validation error when the certain inputs not provided when 
 
         $bundleOptions['bundle_option_quantities'][$bundleOption->id] = 1;
 
-        $bundleOptions['bundle_options'][$bundleOption->id] = [$bundleOption->id];
+        $bundleOptions['bundle_options'][$bundleOption->id] = $bundleOption->bundle_option_products->pluck('id')->all();
     }
 
     // Act and Assert.
@@ -2941,7 +2941,7 @@ it('should check discount price if catalog rule applied for percentage price for
 
         $bundleOptions['bundle_option_quantities'][$bundleOption->id] = 1;
 
-        $bundleOptions['bundle_options'][$bundleOption->id] = [$bundleOption->id];
+        $bundleOptions['bundle_options'][$bundleOption->id] = $bundleOption->bundle_option_products->pluck('id')->all();
     }
 
     // Act and Assert.
@@ -3023,7 +3023,7 @@ it('should fails the validation error when the certain inputs not provided when 
 
         $bundleOptions['bundle_option_quantities'][$bundleOption->id] = 1;
 
-        $bundleOptions['bundle_options'][$bundleOption->id] = [$bundleOption->id];
+        $bundleOptions['bundle_options'][$bundleOption->id] = $bundleOption->bundle_option_products->pluck('id')->all();
     }
 
     // Act and Assert.
@@ -3099,7 +3099,7 @@ it('should check discount price if catalog rule applied for percentage price for
 
         $bundleOptions['bundle_option_quantities'][$bundleOption->id] = 1;
 
-        $bundleOptions['bundle_options'][$bundleOption->id] = [$bundleOption->id];
+        $bundleOptions['bundle_options'][$bundleOption->id] = $bundleOption->bundle_option_products->pluck('id')->all();
     }
 
     // Act and Assert.
@@ -3182,7 +3182,7 @@ it('should fails the validation error when the certain inputs not provided when 
 
         $bundleOptions['bundle_option_quantities'][$bundleOption->id] = 1;
 
-        $bundleOptions['bundle_options'][$bundleOption->id] = [$bundleOption->id];
+        $bundleOptions['bundle_options'][$bundleOption->id] = $bundleOption->bundle_option_products->pluck('id')->all();
     }
 
     // Act and Assert.
@@ -3257,7 +3257,7 @@ it('should check discount price if catalog rule applied for fixed price for bund
 
         $bundleOptions['bundle_option_quantities'][$bundleOption->id] = 1;
 
-        $bundleOptions['bundle_options'][$bundleOption->id] = [$bundleOption->id];
+        $bundleOptions['bundle_options'][$bundleOption->id] = $bundleOption->bundle_option_products->pluck('id')->all();
     }
 
     // Act and Assert.
@@ -3340,7 +3340,7 @@ it('should fails the validation error when the certain inputs not provided when 
 
         $bundleOptions['bundle_option_quantities'][$bundleOption->id] = 1;
 
-        $bundleOptions['bundle_options'][$bundleOption->id] = [$bundleOption->id];
+        $bundleOptions['bundle_options'][$bundleOption->id] = $bundleOption->bundle_option_products->pluck('id')->all();
     }
 
     // Act and Assert.
@@ -3419,7 +3419,7 @@ it('should check discount price if catalog rule applied for fixed price for bund
 
         $bundleOptions['bundle_option_quantities'][$bundleOption->id] = 1;
 
-        $bundleOptions['bundle_options'][$bundleOption->id] = [$bundleOption->id];
+        $bundleOptions['bundle_options'][$bundleOption->id] = $bundleOption->bundle_option_products->pluck('id')->all();
     }
 
     // Act and Assert.
@@ -3504,7 +3504,7 @@ it('should fails the validation error when the certain inputs not provided when 
 
         $bundleOptions['bundle_option_quantities'][$bundleOption->id] = 1;
 
-        $bundleOptions['bundle_options'][$bundleOption->id] = [$bundleOption->id];
+        $bundleOptions['bundle_options'][$bundleOption->id] = $bundleOption->bundle_option_products->pluck('id')->all();
     }
 
     // Act and Assert.
@@ -3583,7 +3583,7 @@ it('should check discount price if catalog rule applied for fixed price for bund
 
         $bundleOptions['bundle_option_quantities'][$bundleOption->id] = 1;
 
-        $bundleOptions['bundle_options'][$bundleOption->id] = [$bundleOption->id];
+        $bundleOptions['bundle_options'][$bundleOption->id] = $bundleOption->bundle_option_products->pluck('id')->all();
     }
 
     // Act and Assert.

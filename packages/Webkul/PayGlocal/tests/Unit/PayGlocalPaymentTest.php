@@ -19,12 +19,20 @@ function testKeyPair(): array
         return $keys;
     }
 
-    $resource = openssl_pkey_new([
+    $config = [
         'private_key_bits' => 2048,
         'private_key_type' => OPENSSL_KEYTYPE_RSA,
-    ]);
+    ];
 
-    openssl_pkey_export($resource, $privateKey);
+    $opensslConfig = getenv('OPENSSL_CONF') ?: dirname(PHP_BINARY).DIRECTORY_SEPARATOR.'extras'.DIRECTORY_SEPARATOR.'ssl'.DIRECTORY_SEPARATOR.'openssl.cnf';
+
+    if (is_string($opensslConfig) && is_file($opensslConfig)) {
+        $config['config'] = $opensslConfig;
+    }
+
+    $resource = openssl_pkey_new($config);
+
+    openssl_pkey_export($resource, $privateKey, null, $config);
 
     return $keys = [
         'public' => openssl_pkey_get_details($resource)['key'],

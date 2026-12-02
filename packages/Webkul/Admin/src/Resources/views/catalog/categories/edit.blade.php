@@ -9,6 +9,20 @@
 
     {!! view_render_event('bagisto.admin.catalog.categories.edit.before', ['category' => $category]) !!}
 
+    @if ($affected)
+        <p>{{ trans('shop::atelier.orphans', ['n' => $affected]) }}</p>
+        @if ($replacements->isNotEmpty() && bouncer()->hasPermission('catalog.products.edit'))
+            <form method="post" action="{{ route('admin.catalog.categories.replace', $category->id) }}" class="my-3 flex gap-3">
+                @csrf
+                <select name="target" required aria-label="{{ trans('shop::atelier.replacement') }}">
+                    <option value="">{{ trans('shop::atelier.replacement') }}</option>
+                    @foreach ($replacements as $item)<option v-pre value="{{ $item->id }}">{{ $item->name }}</option>@endforeach
+                </select>
+                <button class="secondary-button">{{ trans('shop::atelier.assign') }}</button>
+            </form>
+        @endif
+    @endif
+
     <!-- Category Edit Form -->
     <x-admin::form
         :action="route('admin.catalog.categories.update', $category->id)"

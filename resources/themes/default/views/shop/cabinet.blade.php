@@ -24,8 +24,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/shop-shell.css') }}?v=7">
-    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/shop-home-demo.css') }}?v=11">
+    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/shop-shell.css') }}?v=mobile3">
+    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/shop-home-demo.css') }}?v=14">
     @if (! empty($categories))
         <script>
             localStorage.setItem('categories', JSON.stringify(@json($categories)));
@@ -50,10 +50,10 @@
             products: @json($bagistoProducts)
         };
     </script>
-    <script defer src="{{ asset('themes/shop/default/maison/js/catalog-data.js') }}?v=4"></script>
-    <script defer src="{{ asset('themes/shop/default/maison/js/cutout-map.js') }}?v=2"></script>
-    <script defer src="{{ asset('themes/shop/default/maison/js/shop-shell.js') }}?v=10"></script>
-    <script defer src="{{ asset('themes/shop/default/maison/js/shop-home-demo.js') }}?v=12"></script>
+    <script defer src="{{ asset('themes/shop/default/maison/js/catalog-data.js') }}?v=5"></script>
+    <script defer src="{{ asset('themes/shop/default/maison/js/cutout-map.js') }}?v=3"></script>
+    <script defer src="{{ asset('themes/shop/default/maison/js/shop-shell.js') }}?v=mobile2"></script>
+    <script defer src="{{ asset('themes/shop/default/maison/js/shop-home-demo.js') }}?v=16"></script>
 </head>
 <body id="top">
     <div class="grain" aria-hidden="true"></div>
@@ -74,11 +74,16 @@
             </span>
         </div>
         <div class="maison-nav">
-            <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="{{ trans('shop::maison.cabinet.nav.open-menu-aria') }}">☰</button>
+            <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-controls="nav-links" aria-expanded="false" aria-label="{{ trans('shop::maison.cabinet.nav.open-menu-aria') }}">☰</button>
             <nav class="nav-links" id="nav-links" aria-label="{{ trans('shop::maison.cabinet.nav.main-aria') }}">
                 <a href="#collection" class="active">{{ trans('shop::maison.cabinet.nav.cabinet') }}</a>
                 <a href="#mood">{{ trans('shop::maison.cabinet.nav.mood') }}</a>
                 <a href="{{ route('shop.maison.about') }}">{{ trans('shop::maison.cabinet.nav.about') }}</a>
+                <div class="mobile-nav-extra">
+                    <a href="{{ route('shop.search.index') }}">{{ trans('shop::maison.cabinet.ribbon.all-products') }}</a>
+                    <a href="{{ route('shop.order_tracking.index') }}">{{ trans('shop::maison.cabinet.ribbon.order-tracking') }}</a>
+                    <div><a href="{{ $viUrl }}" lang="vi" hreflang="vi">VI</a> / <a href="{{ $enUrl }}" lang="en" hreflang="en">EN</a></div>
+                </div>
             </nav>
 
             <a class="brand-crest" href="{{ route('shop.cabinet.index') }}">
@@ -171,13 +176,13 @@
                 <a href="{{ $bagistoProducts['PERFUME-0102']['url'] ?? route('shop.search.index', ['query' => 'Bleu de Chanel']) }}" class="duet-product bleu">
                     <span class="duet-number">02</span>
                     <span class="duet-glow"></span>
-                    <img src="{{ asset('themes/shop/default/maison/media/bleu-bottle.png') }}" alt="Bleu de Chanel Parfum">
+                    <img src="{{ asset('themes/shop/default/maison/media/bleu-aligned.png') }}" alt="Bleu de Chanel Parfum">
                     <span class="duet-info"><span class="duet-brand">CHANEL · PARFUM</span><strong>Bleu de Chanel</strong><span>{{ trans('shop::maison.cabinet.duet.bleu-caption') }}</span></span>
                 </a>
                 <a href="{{ $bagistoProducts['PERFUME-0153']['url'] ?? route('shop.search.index', ['query' => 'Santal 33']) }}" class="duet-product santal">
                     <span class="duet-number">03</span>
                     <span class="duet-glow"></span>
-                    <img src="{{ asset('themes/shop/default/maison/media/santal-bottle.png') }}" alt="Le Labo Santal 33">
+                    <img src="{{ asset('themes/shop/default/maison/media/santal-aligned.png') }}" alt="Le Labo Santal 33">
                     <span class="duet-info"><span class="duet-brand">LE LABO · EAU DE PARFUM</span><strong>Santal 33</strong><span>{{ trans('shop::maison.cabinet.duet.santal-caption') }}</span></span>
                 </a>
             </div>
@@ -210,10 +215,9 @@
             <div class="filters">
                 <div class="tabs" role="tablist" aria-label="{{ trans('shop::maison.cabinet.catalog.tabs-aria') }}">
                     <button type="button" class="active" data-filter="all">{{ trans('shop::maison.categories.all') }} <small>{{ $counts['all'] }}</small></button>
-                    <button type="button" data-filter="men">{{ trans('shop::maison.categories.men') }} <small>{{ $counts['men'] }}</small></button>
-                    <button type="button" data-filter="women">{{ trans('shop::maison.categories.women') }} <small>{{ $counts['women'] }}</small></button>
-                    <button type="button" data-filter="niche">{{ trans('shop::maison.categories.niche') }} <small>{{ $counts['niche'] }}</small></button>
-                    <button type="button" data-filter="decant">{{ trans('shop::maison.categories.decant') }} <small>{{ $counts['decant'] }}</small></button>
+                    @foreach ($catalog['tabs'] as $key => $label)
+                        <button type="button" data-filter="{{ $key }}">{{ $label }} <small>{{ $counts[$key] }}</small></button>
+                    @endforeach
                 </div>
                 <div class="filter-right">
                     <span class="active-mood-pill" id="active-mood-pill" hidden>
@@ -250,29 +254,37 @@
             <div class="mood-head">
                 <p class="overline">{{ trans('shop::maison.cabinet.mood.overline') }}</p>
                 <h2>{{ trans('shop::maison.cabinet.mood.title-line-1') }}<br><i>{{ trans('shop::maison.cabinet.mood.title-italic') }}</i></h2>
-                <p class="mood-desc">{{ trans('shop::maison.cabinet.mood.desc') }}</p>
+                <p class="mood-desc">{{ trans('shop::atelier.scent-guide') }}</p>
             </div>
-            <div class="mood-list">
-                <button type="button" data-mood="biển" data-label="{{ trans('shop::maison.cabinet.mood.sea-label') }}">
-                    <span>{{ trans('shop::maison.cabinet.mood.sea-label') }}</span>
-                    <small>{{ trans('shop::maison.cabinet.mood.sea-notes') }}</small>
-                </button>
-                <button type="button" data-mood="hoa" data-label="{{ trans('shop::maison.cabinet.mood.floral-label') }}">
-                    <span>{{ trans('shop::maison.cabinet.mood.floral-label') }}</span>
-                    <small>{{ trans('shop::maison.cabinet.mood.floral-notes') }}</small>
-                </button>
-                <button type="button" data-mood="gỗ" data-label="{{ trans('shop::maison.cabinet.mood.wood-label') }}">
-                    <span>{{ trans('shop::maison.cabinet.mood.wood-label') }}</span>
-                    <small>{{ trans('shop::maison.cabinet.mood.wood-notes') }}</small>
-                </button>
-                <button type="button" data-mood="vani" data-label="{{ trans('shop::maison.cabinet.mood.vanilla-label') }}">
-                    <span>{{ trans('shop::maison.cabinet.mood.vanilla-label') }}</span>
-                    <small>{{ trans('shop::maison.cabinet.mood.vanilla-notes') }}</small>
-                </button>
-                <button type="button" data-mood="khói" data-label="{{ trans('shop::maison.cabinet.mood.smoke-label') }}">
-                    <span>{{ trans('shop::maison.cabinet.mood.smoke-label') }}</span>
-                    <small>{{ trans('shop::maison.cabinet.mood.smoke-notes') }}</small>
-                </button>
+            <div class="scent-guide">
+                @foreach (['season' => ['spring', 'summer', 'autumn', 'winter'], 'occasion' => ['daily', 'work', 'outing', 'dating', 'evening', 'party', 'travel', 'formal'], 'warmth' => ['gentle', 'alluring', 'bright', 'elegant', 'mysterious', 'serene', 'cool', 'balanced', 'warm'], 'note' => []] as $facet => $options)
+                    <section data-scent-step="{{ $facet }}" @if (! $loop->first) hidden @endif>
+                        <header class="scent-heading">
+                            <h3 tabindex="-1">{{ trans('shop::atelier.'.$facet.'-filter') }}</h3>
+                            <small>{{ $loop->iteration }} / {{ $loop->count }}</small>
+                        </header>
+                        <div class="mood-list">
+                            @foreach ($options as $option)
+                                <button type="button" data-choice="{{ $option }}"><span>{{ trans('shop::atelier.'.$option) }}</span></button>
+                            @endforeach
+                        </div>
+                        <div class="scent-nav">
+                            @unless ($loop->first)
+                                <button type="button" data-back>← {{ trans('shop::atelier.scent-back') }}</button>
+                            @endunless
+                            <button type="button" data-choice="">{{ trans('shop::atelier.any') }} →</button>
+                        </div>
+                    </section>
+                @endforeach
+                <section data-scent-done hidden>
+                    <h3 tabindex="-1">{{ trans('shop::atelier.scent-selection') }}</h3>
+                    <p data-scent-summary></p>
+                    <label><input id="remember-mood" type="checkbox"> {{ trans('shop::atelier.remember') }}</label>
+                    <div class="scent-nav">
+                        <button type="button" data-back>← {{ trans('shop::atelier.scent-back') }}</button>
+                        <a href="#collection" id="scent-results">{{ trans('shop::atelier.results') }} →</a>
+                    </div>
+                </section>
             </div>
         </section>
 

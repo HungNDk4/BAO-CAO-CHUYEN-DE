@@ -34,6 +34,11 @@ return [
         'route' => 'admin.sales.orders.index',
         'sort' => 2,
     ], [
+        'key' => 'sales.atelier',
+        'name' => 'shop::atelier.title',
+        'route' => ['admin.maison.agenda', 'admin.maison.open', 'admin.maison.update'],
+        'sort' => 15,
+    ], [
         'key' => 'sales.orders',
         'name' => 'admin::app.acl.orders',
         'route' => [
@@ -400,6 +405,7 @@ return [
         'route' => [
             'admin.catalog.categories.edit',
             'admin.catalog.categories.update',
+            'admin.catalog.categories.replace',
             'admin.catalog.categories.mass_update',
         ],
         'sort' => 2,
