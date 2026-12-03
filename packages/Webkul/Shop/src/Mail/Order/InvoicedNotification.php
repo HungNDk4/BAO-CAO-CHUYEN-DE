@@ -57,28 +57,14 @@ class InvoicedNotification extends Mailable
      */
     public function attachments(): array
     {
-        try {
-            $orderCurrencyCode = $this->invoice->order->order_currency_code;
-
-            $pdfContent = $this->generatePdf(
-                view('shop::customers.account.orders.pdf', [
+        return [
+            Attachment::fromData(
+                fn () => $this->generatePdf(view('shop::customers.account.orders.pdf', [
                     'invoice' => $this->invoice,
-                    'orderCurrencyCode' => $orderCurrencyCode,
-                ])->render(),
-                'invoice-'.$this->invoice->created_at->format('d-m-Y')
-            );
-
-            return [
-                Attachment::fromData(
-                    fn () => $pdfContent,
-                    'invoice-'.$this->invoice->id.'.pdf'
-                )->withMime('application/pdf'),
-            ];
-
-        } catch (\Exception $e) {
-            report($e);
-
-            return [];
-        }
+                    'orderCurrencyCode' => $this->invoice->order->order_currency_code,
+                ])->render()),
+                'invoice-'.$this->invoice->id.'.pdf'
+            )->withMime('application/pdf'),
+        ];
     }
 }

@@ -1,4 +1,4 @@
-@component('shop::emails.layout')
+﻿@component('shop::emails.layout', ['message' => $message ?? null])
     <div style="margin-bottom: 34px;">
         <!-- Title -->
         <span style="font-size: 22px;font-weight: 600;color: #121A26">
@@ -9,7 +9,7 @@
 
         <!-- Customer Name -->
         <p style="font-size: 16px;color: #5E5E5E;line-height: 24px;">
-            @lang('shop::app.rma.mail.status.heading', ['name' => $rma->order->customer->name]),👋
+            @lang('shop::app.rma.mail.status.heading', ['name' => $rma->order->customer->name]),ðŸ‘‹
         </p>
 
         <!-- RMA ID -->

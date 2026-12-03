@@ -166,16 +166,15 @@ class TranslationsChecker extends Command
             return;
         }
 
-        $enFiles = $this->getPhpFiles($enPath);
+        $enFilesRel = $this->getRelativePhpFiles($enPath);
 
-        if ($enFiles->isEmpty()) {
+        if ($enFilesRel->isEmpty()) {
             return;
         }
 
-        $enFilesRel = $enFiles->map(fn ($f) => Str::after($f, $enPath.'/'));
-
         $existingLocales = collect(File::directories($langRoot))
             ->map(fn ($d) => basename($d))
+            ->reject(fn ($directory) => $name === 'Root' && $directory === 'vendor')
             ->sort()
             ->values();
 
@@ -258,9 +257,7 @@ class TranslationsChecker extends Command
             ]);
         }
 
-        $localeFiles = $this->getPhpFiles($localePath);
-
-        $localeFilesRel = $localeFiles->map(fn ($f) => Str::after($f, $localePath.'/'));
+        $localeFilesRel = $this->getRelativePhpFiles($localePath);
 
         $extraFiles = $localeFilesRel->diff($enFilesRel)->values();
 
@@ -918,9 +915,9 @@ class TranslationsChecker extends Command
     }
 
     /**
-     * Get all PHP files in a directory recursively.
+     * List PHP translation paths relative to a locale on every supported filesystem.
      */
-    protected function getPhpFiles(string $dir): Collection
+    protected function getRelativePhpFiles(string $dir): Collection
     {
         if (! File::isDirectory($dir)) {
             return collect();
@@ -928,7 +925,7 @@ class TranslationsChecker extends Command
 
         return collect(File::allFiles($dir))
             ->filter(fn ($file) => $file->getExtension() === 'php')
-            ->map(fn ($file) => $file->getPathname())
+            ->map(fn ($file) => str_replace('\\', '/', $file->getRelativePathname()))
             ->sort()
             ->values();
     }

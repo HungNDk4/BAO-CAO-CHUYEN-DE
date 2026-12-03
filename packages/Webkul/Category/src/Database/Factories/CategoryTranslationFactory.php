@@ -23,8 +23,8 @@ class CategoryTranslationFactory extends Factory
             'name' => $this->faker->word,
             'slug' => $this->faker->unique()->slug,
             'description' => $this->faker->sentence(),
-            'locale' => 'en',
-            'locale_id' => 1,
+            'locale' => app()->getLocale(),
+            'locale_id' => core()->getCurrentLocale()->id,
         ];
     }
 }

@@ -1,4 +1,4 @@
-@php
+﻿@php
     $statusIntroKey = 'shop::app.eu_withdrawal.emails.confirmation.intro_'.$withdrawal->status;
     $statusIntroKey = trans()->has($statusIntroKey) ? $statusIntroKey : 'shop::app.eu_withdrawal.emails.confirmation.intro';
 
@@ -6,14 +6,14 @@
     $titleKey = trans()->has($titleKey) ? $titleKey : 'shop::app.eu_withdrawal.emails.confirmation.title';
 @endphp
 
-@component('shop::emails.layout')
+@component('shop::emails.layout', ['message' => $message ?? null])
     <div style="margin-bottom: 34px;">
         <span style="font-size: 22px;font-weight: 600;color: #121A26;">
             @lang($titleKey)
         </span> <br>
 
         <p style="font-size: 16px;color: #5E5E5E;line-height: 24px;">
-            @lang('shop::app.emails.dear', ['customer_name' => $withdrawal->customer_email]), 👋
+            @lang('shop::app.emails.dear', ['customer_name' => $withdrawal->customer_email]), ðŸ‘‹
         </p>
 
         <p style="font-size: 16px;color: #5E5E5E;line-height: 24px;">

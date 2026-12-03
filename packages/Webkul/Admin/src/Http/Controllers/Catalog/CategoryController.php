@@ -3,6 +3,7 @@
 namespace Webkul\Admin\Http\Controllers\Catalog;
 
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Event;
@@ -113,7 +114,21 @@ class CategoryController extends Controller
 
         $attributes = $this->attributeRepository->findWhere(['is_filterable' => 1]);
 
-        return view('admin::catalog.categories.edit', compact('category', 'categories', 'attributes'));
+        $subtree = $this->categoryRepository->subtreeIds([$id]);
+        $affected = $this->categoryRepository->exclusivelyAssigned($subtree)->count();
+        $replacements = $affected ? $this->categoryRepository->whereNotIn('id', $subtree)->where('status', 1)->whereNotNull('parent_id')->get() : collect();
+
+        return view('admin::catalog.categories.edit', compact('category', 'categories', 'attributes', 'affected', 'replacements'));
+    }
+
+    /** Reassign products which would lose their final category. */
+    public function replaceCategory(Request $request, int $id)
+    {
+        bouncer()->allow('catalog.products.edit');
+        $input = $request->validate(['target' => 'required|integer|min:1']);
+        $this->categoryRepository->assignReplacement($id, (int) $input['target']);
+
+        return back();
     }
 
     /**
@@ -170,6 +185,10 @@ class CategoryController extends Controller
             ], 400);
         }
 
+        if ($affected = $this->categoryRepository->exclusivelyAssigned($this->categoryRepository->subtreeIds([$id]))->count()) {
+            return new JsonResponse(['message' => trans('shop::atelier.orphans', ['n' => $affected])], 409);
+        }
+
         try {
             Event::dispatch('catalog.category.delete.before', $id);
 
@@ -195,6 +214,9 @@ class CategoryController extends Controller
         $suppressFlash = true;
 
         $categoryIds = $massDestroyRequest->input('indices');
+        if ($affected = $this->categoryRepository->exclusivelyAssigned($this->categoryRepository->subtreeIds($categoryIds))->count()) {
+            return new JsonResponse(['message' => trans('shop::atelier.orphans', ['n' => $affected])], 409);
+        }
 
         foreach ($categoryIds as $categoryId) {
             $category = $this->categoryRepository->find($categoryId);

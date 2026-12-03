@@ -35,6 +35,7 @@ it('should show category edit page', function () {
 
 it('should return listing items of categories', function () {
     // Arrange.
+    $existing = CategoryTranslation::where('locale', app()->getLocale())->distinct()->count('category_id');
     $category = (new CategoryFaker)->factory()->create();
 
     // Act and Assert.
@@ -45,7 +46,7 @@ it('should return listing items of categories', function () {
     ])
         ->assertOk()
         ->assertJsonPath('records.0.category_id', $category->id)
-        ->assertJsonPath('meta.total', 2);
+        ->assertJsonPath('meta.total', $existing + 1);
 });
 
 it('should show the parent category of each category in the listing', function () {
@@ -303,12 +304,12 @@ it('should fails the validation with certain provided inputs', function () {
     $this->loginAsAdmin();
 
     putJson(route('admin.catalog.categories.update', $category->id), [
-        'en' => [
+        core()->getRequestedLocaleCode() => [
             'name' => $name = fake()->name(),
             'slug' => $category->slug,
             'description' => $description = substr(fake()->paragraph(), 0, 50),
         ],
-        'locale' => config('app.locale'),
+        'locale' => core()->getRequestedLocaleCode(),
         'attributes' => $attributes,
         'position' => rand(1, 5),
         'logo_path' => [
@@ -333,12 +334,12 @@ it('should update a category', function () {
     $this->loginAsAdmin();
 
     putJson(route('admin.catalog.categories.update', $category->id), [
-        'en' => $data = [
+        core()->getRequestedLocaleCode() => $data = [
             'name' => fake()->name(),
             'description' => substr(fake()->paragraph(), 0, 50),
             'slug' => $category->slug,
         ],
-        'locale' => config('app.locale'),
+        'locale' => core()->getRequestedLocaleCode(),
         'attributes' => $attributes,
         'position' => rand(1, 5),
         'logo_path' => [
@@ -371,7 +372,7 @@ it('should delete a category', function () {
 
     deleteJson(route('admin.catalog.categories.delete', $category->id))
         ->assertOk()
-        ->assertSeeText(trans('admin::app.catalog.categories.delete-success'));
+        ->assertJsonPath('message', trans('admin::app.catalog.categories.delete-success'));
 
     $this->assertDatabaseMissing('categories', [
         'id' => $category->id,
@@ -389,7 +390,7 @@ it('should delete mass categories', function () {
         'indices' => $categories->pluck('id')->toArray(),
     ]))
         ->assertOk()
-        ->assertSeeText(trans('admin::app.catalog.categories.delete-success'));
+        ->assertJsonPath('message', trans('admin::app.catalog.categories.delete-success'));
 
     foreach ($categories as $category) {
         $this->assertDatabaseMissing('categories', [
@@ -410,7 +411,7 @@ it('should update mass categories', function () {
         'value' => 1,
     ]))
         ->assertOk()
-        ->assertSeeText(trans('admin::app.catalog.categories.update-success'));
+        ->assertJsonPath('message', trans('admin::app.catalog.categories.update-success'));
 
     foreach ($categories as $category) {
         $this->assertModelWise([
@@ -427,6 +428,7 @@ it('should update mass categories', function () {
 it('should search categories with mega search', function () {
     // Arrange.
     $category = (new CategoryFaker)->factory()->create();
+    $category->translate(app()->getLocale())->update(['name' => 'Maison-'.fake()->uuid()]);
 
     // Act and Assert.
     $this->loginAsAdmin();
@@ -448,5 +450,5 @@ it('should show the tree view of categories', function () {
 
     getJson(route('admin.catalog.categories.tree'))
         ->assertOk()
-        ->assertJsonPath('data.0.id', $category->id);
+        ->assertJsonFragment(['id' => $category->id, 'parent_id' => $category->parent_id]);
 });

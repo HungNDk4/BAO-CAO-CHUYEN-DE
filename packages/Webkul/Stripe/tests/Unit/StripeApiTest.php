@@ -98,7 +98,7 @@ it('should refuse an event it cannot trust', function (string $case) {
 it('should convert an amount from the smallest unit of its currency', function () {
     Currency::updateOrCreate(['code' => 'JPY'], ['name' => 'Japanese Yen', 'symbol' => '¥', 'decimal' => 0]);
 
-    expect($this->stripe->fromStripeAmount(13250, core()->getBaseCurrencyCode()))->toBe(13250 / (10 ** (core()->getBaseCurrency()->decimal ?? 2)))
+    expect($this->stripe->fromStripeAmount(13250, core()->getBaseCurrencyCode()))->toBe((float) (13250 / (10 ** (core()->getBaseCurrency()->decimal ?? 2))))
         ->and($this->stripe->fromStripeAmount(1500, 'jpy'))->toBe(1500.0)
         ->and($this->stripe->fromStripeAmount(1500, 'zzz'))->toBe(15.0);
 });

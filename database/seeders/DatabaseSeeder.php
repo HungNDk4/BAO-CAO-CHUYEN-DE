@@ -15,5 +15,8 @@ class DatabaseSeeder extends Seeder
     public function run()
     {
         $this->call(BagistoDatabaseSeeder::class);
+        $this->call(MaisonLoyaltySeeder::class);
+        $this->call(MaisonMoodSeeder::class);
+        $this->call(MaisonCatalogPhotoSeeder::class);
     }
 }
