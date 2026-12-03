@@ -44,7 +44,6 @@
                 <li><a href="{{ route('shop.maison.authenticity') }}">{{ trans('shop::maison.cabinet.footer.authenticity-link') }}</a></li>
                 <li><a href="{{ route('shop.maison.care') }}">{{ trans('shop::maison.cabinet.footer.care-link') }}</a></li>
                 <li><a href="{{ route('shop.maison.faq') }}">{{ trans('shop::maison.cabinet.footer.faq-link') }}</a></li>
-                <li><a href="{{ route('shop.maison.contact') }}">{{ trans('shop::maison.cabinet.footer.booking-link') }}</a></li>
                 <li><a href="{{ route('shop.home.index') }}">{{ trans('shop::maison.cabinet.footer.ocean-link') }}</a></li>
             </ul>
         </div>

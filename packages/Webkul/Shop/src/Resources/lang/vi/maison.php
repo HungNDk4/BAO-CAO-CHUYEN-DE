@@ -416,7 +416,7 @@ return [
         'salon-south-desc' => 'Không gian thử hương yên tĩnh với hơn 100 tuyệt tác niche & couture, tư vấn trực tiếp theo cá tính và hoàn cảnh sử dụng.',
         'salon-north-kicker' => 'SALON BẮC BỘ',
         'salon-north-title' => 'Hà Nội',
-        'salon-north-desc' => 'Phòng trải nghiệm tầng hương theo mùa, dịch vụ gói quà thủ công, viết thiệp tay và khắc tên cho các phiên bản quà tặng đặc biệt.',
+        'salon-north-desc' => 'Không gian khám phá các tầng hương theo mùa của Maison.',
         'salon-hours-label' => 'Giờ mở cửa:',
         'salon-contact-label' => 'Liên hệ:',
         'cta-lead' => 'Sẵn sàng tìm thấy mùi hương mang tên riêng của bạn?',

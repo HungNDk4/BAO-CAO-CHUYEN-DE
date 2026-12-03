@@ -22,12 +22,6 @@ return [
         'sort' => 2,
         'icon' => 'icon-sales',
     ], [
-        'key' => 'sales.atelier',
-        'name' => 'shop::atelier.title',
-        'route' => 'admin.maison.agenda',
-        'sort' => 15,
-        'icon' => '',
-    ], [
         'key' => 'sales.orders',
         'name' => 'admin::app.components.layouts.sidebar.orders',
         'route' => 'admin.sales.orders.index',

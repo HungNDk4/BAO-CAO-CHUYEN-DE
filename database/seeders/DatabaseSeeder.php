@@ -18,6 +18,5 @@ class DatabaseSeeder extends Seeder
         $this->call(MaisonLoyaltySeeder::class);
         $this->call(MaisonMoodSeeder::class);
         $this->call(MaisonCatalogPhotoSeeder::class);
-        $this->call(MaisonWrapSeeder::class);
     }
 }

@@ -1,5 +1,8 @@
 # Bàn giao kiểm thử backend — Maison P&H
 
+**Cập nhật 03/12/2026.** Đặt lịch thử mùi, quản lý lịch ở admin và gói quà tính phí đã được gỡ. Những kết quả liên quan bên dưới là lịch sử kiểm thử ngày 02/12. Khi test bản hiện tại, hãy kiểm tra các URL cũ trả 404, giỏ hàng không còn phí gói quà và chức năng thay thế danh mục qua MaisonCategoryReplacementTest. Voucher và quà tặng kèm theo giá trị đơn vẫn là quyền lợi riêng.
+
+
 ## Mục tiêu và điểm vào
 
 Repo Bagisto/Laravel. Chạy từ thư mục có `artisan`, `phpunit.xml` và `vendor/bin/pest`. Cấu hình suite nằm trong `phpunit.xml`; `tests/Pest.php` ghép thư mục với lớp test của package. “Chạy toàn bộ” ở đây là chạy mọi suite đăng ký, rồi kiểm tra riêng các tích hợp mà test dùng mock. Một bài Pest xanh với Mail fake chỉ xác nhận ứng dụng yêu cầu gửi thư.
