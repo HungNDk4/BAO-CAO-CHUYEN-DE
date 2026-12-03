@@ -124,7 +124,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/ocean/ocean-story.css') }}?v=mobile3">
+    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/ocean/ocean-story.css') }}?v=mobile4">
     <script defer src="{{ asset('themes/shop/default/maison/ocean/ocean-story.js') }}?v=mobile3"></script>
     <script defer src="{{ asset('themes/shop/default/maison/ocean/ocean-audio.js') }}?v=3"></script>
 </head>
@@ -210,6 +210,9 @@
                 </dl>
                 <p class="story-panel-mood">{{ trans('landing.profondo_mood') }}</p>
             </article>
+            <a class="chapter-advance" href="#bleu" data-chapter-jump="2">
+                Bleu de Chanel <span aria-hidden="true">↓</span>
+            </a>
         </section>
 
         <section class="chapter-slide chapter-showcase" id="bleu" data-chapter="2" aria-hidden="true">
@@ -243,6 +246,9 @@
                 </dl>
                 <p class="story-panel-mood">{{ trans('landing.bleu_mood') }}</p>
             </article>
+            <a class="chapter-advance" href="#santal" data-chapter-jump="3">
+                Santal 33 <span aria-hidden="true">↓</span>
+            </a>
         </section>
 
         <section class="chapter-slide chapter-showcase" id="santal" data-chapter="3" aria-hidden="true">
