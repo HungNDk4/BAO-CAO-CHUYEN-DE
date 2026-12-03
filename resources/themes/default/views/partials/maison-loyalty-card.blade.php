@@ -35,7 +35,7 @@
                     <span style="font-size: 15px; font-style: italic; color: #e4edf4; margin-left: 8px;">{{ $loyalty['currentTier']['english'] }}</span>
                 </h3>
             </div>
-            <div style="text-align: right;">
+            <div class="maison-loyalty-meta" style="text-align: right;">
                 <div style="display: inline-flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end;">
                     @if ($customer->is_verified)
                         <span style="display: inline-block; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(216, 234, 246, 0.4); background: rgba(216, 234, 246, 0.14); color: #dff0fa; font-size: 11.5px; font-weight: 500;">

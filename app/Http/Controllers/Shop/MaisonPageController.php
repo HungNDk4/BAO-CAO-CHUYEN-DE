@@ -7,7 +7,6 @@ namespace App\Http\Controllers\Shop;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 use Webkul\Sales\Repositories\OrderCommentRepository;
 use Webkul\Sales\Repositories\OrderRepository;
@@ -47,52 +46,6 @@ class MaisonPageController extends Controller
     public function faq(): View
     {
         return view('shop::pages.faq');
-    }
-
-    /**
-     * Display the atelier contact and private tasting booking page.
-     */
-    public function contact(): View
-    {
-        return view('shop::pages.contact');
-    }
-
-    /**
-     * Validate and record an atelier private tasting or concierge inquiry.
-     */
-    public function submitContact(Request $request): RedirectResponse
-    {
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:120'],
-            'phone' => ['required', 'string', 'max:32'],
-            'email' => ['nullable', 'email', 'max:160'],
-            'salon' => ['required', 'string', 'in:hcm,hn,online'],
-            'preferred_date' => ['nullable', 'date'],
-            'mood' => ['nullable', 'string', 'max:500'],
-        ]);
-
-        $salonLabel = match ($validated['salon']) {
-            'hcm' => trans('shop::maison.pages.contact.salon-hcm'),
-            'hn' => trans('shop::maison.pages.contact.salon-hn'),
-            default => trans('shop::maison.pages.contact.salon-online'),
-        };
-
-        Log::info('Maison P&H Atelier booking received', [
-            'name' => $validated['name'],
-            'phone' => $validated['phone'],
-            'email' => $validated['email'] ?? null,
-            'salon' => $validated['salon'],
-            'preferred_date' => $validated['preferred_date'] ?? null,
-            'mood' => $validated['mood'] ?? null,
-            'locale' => app()->getLocale(),
-        ]);
-
-        session()->flash('success', trans('shop::maison.pages.contact.success-msg', [
-            'name' => $validated['name'],
-            'salon' => $salonLabel,
-        ]));
-
-        return redirect()->route('shop.maison.contact');
     }
 
     /**

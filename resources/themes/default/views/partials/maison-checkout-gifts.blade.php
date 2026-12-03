@@ -59,3 +59,26 @@
         @endif
     </div>
 @endif
+@if ($cartInstance && request()->routeIs('shop.checkout.onepage.index'))
+    <details class="mt-4" @if ($cartInstance->maison_gift_wrap) open @endif>
+        <summary>{{ trans('shop::atelier.gift-buy') }}</summary>
+        <form method="post" action="{{ route('shop.maison.gift.save') }}" class="grid gap-3 p-3">
+            @csrf
+            <input type="hidden" name="checkout" value="1">
+            <label><input type="checkbox" name="wrap" value="1" @checked($cartInstance->maison_gift_wrap) onchange="this.form.querySelector('fieldset').hidden = !this.checked"> {{ trans('shop::atelier.gift-buy') }}</label>
+            <fieldset @if (!$cartInstance->maison_gift_wrap) hidden @endif>
+                <label>{{ trans('shop::atelier.card') }} <textarea name="message" maxlength="240" v-pre>{{ $cartInstance->maison_gift_message }}</textarea></label>
+                <label><input type="radio" name="style" value="" @checked(!$cartInstance->items->contains(fn($item) => str_starts_with($item->sku ?? '', 'MAISON-WRAP-')))> {{ trans('shop::atelier.card-only') }}</label>
+                @foreach (['standard','luxury'] as $style)
+                    @php($wrapProduct = app(\Webkul\Product\Repositories\ProductRepository::class)->findOneByField('sku','MAISON-WRAP-'.strtoupper($style)))
+                    <label style="display:inline-grid;width:46%;margin:8px 1%;gap:4px">
+                        <img width="220" height="165" src="{{ asset('themes/shop/default/maison/media/wrap-'.$style.'.webp') }}" alt="{{ trans('shop::atelier.'.$style) }}">
+                        <span><input type="radio" name="style" value="{{ $style }}" @checked($cartInstance->items->contains('sku', $wrapProduct?->sku)) @disabled(!$wrapProduct?->status || $wrapProduct->price <= 0)> {{ trans('shop::atelier.'.$style) }}</span>
+                        <small>{{ $wrapProduct?->price > 0 ? core()->currency($wrapProduct->price) : trans('shop::atelier.price-pending') }}</small>
+                    </label>
+                @endforeach
+            </fieldset>
+            <button type="submit">{{ trans('shop::atelier.save') }}</button>
+        </form>
+    </details>
+@endif

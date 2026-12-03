@@ -93,7 +93,7 @@ class CartController extends APIController
             ], Response::HTTP_BAD_REQUEST);
         } catch (\Exception $exception) {
             return response()->json([
-                'redirect_uri' => route('shop.product_or_category.index', $product->url_key),
+                'redirect_uri' => filled($product->url_key) ? route('shop.product_or_category.index', $product->url_key) : null,
                 'message' => $exception->getMessage(),
             ], Response::HTTP_BAD_REQUEST);
         }

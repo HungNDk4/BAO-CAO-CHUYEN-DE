@@ -49,8 +49,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/shop-shell.css') }}?v=6">
-    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/product-detail-demo.css') }}?v=4">
+    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/shop-shell.css') }}?v=mobile3">
+    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/product-detail-demo.css') }}?v=5">
     <script>
         window.MAISON_BAGISTO = {
             locale: '{{ app()->getLocale() }}',
@@ -73,7 +73,7 @@
     </script>
     <script defer src="{{ asset('themes/shop/default/maison/js/catalog-data.js') }}?v=4"></script>
     <script defer src="{{ asset('themes/shop/default/maison/js/cutout-map.js') }}?v=2"></script>
-    <script defer src="{{ asset('themes/shop/default/maison/js/shop-shell.js') }}?v=9"></script>
+    <script defer src="{{ asset('themes/shop/default/maison/js/shop-shell.js') }}?v=mobile2"></script>
     <script defer src="{{ asset('themes/shop/default/maison/js/product-detail-bagisto.js') }}?v=9"></script>
 </head>
 <body id="top">
@@ -90,11 +90,16 @@
             </span>
         </div>
         <div class="maison-nav">
-            <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="{{ trans('shop::maison.cabinet.nav.open-menu-aria') }}">☰</button>
+            <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-controls="nav-links" aria-expanded="false" aria-label="{{ trans('shop::maison.cabinet.nav.open-menu-aria') }}">☰</button>
             <nav class="nav-links" id="nav-links" aria-label="{{ trans('shop::maison.cabinet.nav.main-aria') }}">
                 <a href="{{ route('shop.cabinet.index') }}#collection">{{ trans('shop::maison.cabinet.nav.cabinet') }}</a>
                 <a href="{{ route('shop.maison.about') }}">{{ trans('shop::maison.cabinet.nav.about') }}</a>
                 <a href="#dossier">{{ trans('shop::maison.cabinet.nav.dossier') }}</a>
+                <div class="mobile-nav-extra">
+                    <a href="{{ route('shop.search.index') }}">{{ trans('shop::maison.cabinet.ribbon.all-products') }}</a>
+                    <a href="{{ route('shop.order_tracking.index') }}">{{ trans('shop::maison.cabinet.ribbon.order-tracking') }}</a>
+                    <div><a href="{{ $viUrl }}" lang="vi" hreflang="vi">VI</a> / <a href="{{ $enUrl }}" lang="en" hreflang="en">EN</a></div>
+                </div>
             </nav>
 
             <a class="brand-crest" href="{{ route('shop.cabinet.index') }}">
@@ -142,7 +147,7 @@
                     <div class="spotlight"></div>
                     <span class="zoom-badge" id="zoom-badge" hidden>{{ trans('shop::maison.pdp.zoom-badge') }}</span>
                     <div id="bottle-stage-inner" class="bottle-stage-inner">
-                        <img id="hero-bottle" src="{{ $productBaseImage['large_image_url'] ?? '' }}" alt="{{ $product->name }}">
+                        <img id="hero-bottle" src="{{ $productBaseImage['large_image_url'] ?? '' }}" data-placeholder="{{ product_image()->getPlaceholderUrl('large') }}" alt="{{ $product->name }}">
                     </div>
                 </div>
                 <div class="shelf"><span></span></div>

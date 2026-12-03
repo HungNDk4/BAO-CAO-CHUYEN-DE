@@ -299,12 +299,24 @@ $searchInstead = $suggestion ? $query : null;
                     },
 
                     mounted() {
+                        this.handleResize = () => {
+                            this.isMobile = window.innerWidth <= 767;
+                        };
+
+                        window.addEventListener('resize', this.handleResize, { passive: true });
+
                         this.$nextTick(() => {
                             if (!this.hasHydrated) {
                                 this.hasHydrated = true;
                                 this.getProducts();
                             }
                         });
+                    },
+
+                    beforeUnmount() {
+                        if (this.handleResize) {
+                            window.removeEventListener('resize', this.handleResize);
+                        }
                     },
 
                     watch: {

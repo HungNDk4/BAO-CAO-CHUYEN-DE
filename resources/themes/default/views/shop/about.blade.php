@@ -22,7 +22,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/shop-shell.css') }}?v=6">
+    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/shop-shell.css') }}?v=mobile3">
     <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/css/maison-about.css') }}?v=2">
     <script>
         window.MAISON_BAGISTO = {
@@ -44,7 +44,7 @@
         };
     </script>
     <script defer src="{{ asset('themes/shop/default/maison/js/catalog-data.js') }}?v=4"></script>
-    <script defer src="{{ asset('themes/shop/default/maison/js/shop-shell.js') }}?v=9"></script>
+    <script defer src="{{ asset('themes/shop/default/maison/js/shop-shell.js') }}?v=mobile2"></script>
 </head>
 <body id="top">
     <div class="grain" aria-hidden="true"></div>

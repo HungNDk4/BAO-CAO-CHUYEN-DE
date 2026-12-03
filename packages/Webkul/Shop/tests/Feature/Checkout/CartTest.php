@@ -1825,7 +1825,7 @@ it('should fails the validation error when the product id not provided add a bun
 
         $bundleOptions['bundle_option_quantities'][$bundleOption->id] = 1;
 
-        $bundleOptions['bundle_options'][$bundleOption->id] = [$bundleOption->id];
+        $bundleOptions['bundle_options'][$bundleOption->id] = $bundleOption->bundle_option_products->pluck('id')->all();
     }
 
     // Act and Assert.
@@ -1879,7 +1879,7 @@ it('should add a bundle product to the cart for guest user', function () {
 
         $bundleOptions['bundle_option_quantities'][$bundleOption->id] = 1;
 
-        $bundleOptions['bundle_options'][$bundleOption->id] = [$bundleOption->id];
+        $bundleOptions['bundle_options'][$bundleOption->id] = $bundleOption->bundle_option_products->pluck('id')->all();
     }
 
     // Act and Assert.
@@ -1949,7 +1949,7 @@ it('should add a bundle product to the cart for customer', function () {
 
         $bundleOptions['bundle_option_quantities'][$bundleOption->id] = 1;
 
-        $bundleOptions['bundle_options'][$bundleOption->id] = [$bundleOption->id];
+        $bundleOptions['bundle_options'][$bundleOption->id] = $bundleOption->bundle_option_products->pluck('id')->all();
     }
 
     // Act and Assert.

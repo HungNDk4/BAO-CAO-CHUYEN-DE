@@ -1,2 +1,9 @@
 *
 !.gitignore
+!/default/
+!/default/views/
+!/default/views/pages/
+!/default/views/pages/gift.blade.php
+!/default/views/pages/gift-finder.blade.php
+
+!/default/views/pages/season-coast.blade.php

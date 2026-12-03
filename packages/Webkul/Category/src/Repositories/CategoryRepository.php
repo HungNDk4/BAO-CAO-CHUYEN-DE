@@ -34,6 +34,37 @@ class CategoryRepository extends Repository
         return Category::class;
     }
 
+    /** Return all category IDs removed by deleting the selected subtrees. */
+    public function subtreeIds(array $ids): array
+    {
+        $all = collect();
+        foreach ($this->model->whereKey($ids)->get() as $node) {
+            $all = $all->merge($node->descendants()->pluck('id'))->push($node->id);
+        }
+
+        return $all->unique()->values()->all();
+    }
+
+    /** Find products whose last category assignment is in a selected subtree. */
+    public function exclusivelyAssigned(array $ids)
+    {
+        return DB::table('product_categories')->whereIn('category_id', $ids)
+            ->whereNotIn('product_id', DB::table('product_categories')->select('product_id')->whereNotIn('category_id', $ids))
+            ->distinct()->pluck('product_id');
+    }
+
+    /** Add a replacement assignment before the merchant removes a category. */
+    public function assignReplacement(int $source, int $target): void
+    {
+        DB::transaction(function () use ($source, $target) {
+            $sourceNode = $this->model->findOrFail($source);
+            $targetNode = $this->model->lockForUpdate()->findOrFail($target);
+            $ids = $this->subtreeIds([$source]);
+            abort_if(! $targetNode->status || ! $targetNode->parent_id || ! $targetNode->isDescendantOf($sourceNode->ancestors()->whereNull('parent_id')->first() ?? $sourceNode) || in_array($target, $ids), 422);
+            $targetNode->products()->syncWithoutDetaching($this->exclusivelyAssigned($ids)->all());
+        });
+    }
+
     /**
      * Get categories.
      *

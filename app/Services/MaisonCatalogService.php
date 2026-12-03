@@ -54,6 +54,7 @@ class MaisonCatalogService
     public function getCabinetCatalog(): array
     {
         $items = [];
+        $moodKeys = $this->attributeOptionRepository->all()->pluck('admin_name', 'id');
         $page = 1;
         $channelId = core()->getCurrentChannel()?->id;
         $optionLabels = $this->loadOptionLabelMap();
@@ -70,7 +71,14 @@ class MaisonCatalogService
                 ]);
 
                 foreach ($paginator as $product) {
-                    $category = $this->resolveCategoryKey($product);
+                    $placements = $this->categoryPlacements($product);
+                    $category = reset($placements);
+                    $moods = $moodKeys->only(explode(',', (string) $product->maison_mood))->values()->all();
+                    if (! $moods) {
+                        $moods = match ($moodKeys->get((int) $product->fragrance_family)) {
+                            'woody' => ['gỗ'], 'floral' => ['hoa'], default => [],
+                        };
+                    }
                     $baseImage = product_image()->getProductBaseImage($product);
                     $price = (float) ($product->getTypeInstance()->getMinimalPrice() ?? $product->price ?? 0);
                     $capacity = $optionLabels[(int) ($product->capacity ?? 0)] ?? '';
@@ -90,6 +98,9 @@ class MaisonCatalogService
                         'volume' => $capacity,
                         'concentration' => $concentration,
                         'fragranceFamily' => $fragranceFamily,
+                        'moods' => $moods,
+                        'categoryKeys' => array_keys($placements),
+                        'placements' => $placements,
                         'notes' => $notes,
                         'url' => $product->url_key
                             ? route('shop.product_or_category.index', $product->url_key)
@@ -130,17 +141,14 @@ class MaisonCatalogService
             return strcmp($a['sku'], $b['sku']);
         });
 
-        $counts = [
-            'all' => count($items),
-            'men' => count(array_filter($items, fn (array $i) => $i['category'] === 'men')),
-            'women' => count(array_filter($items, fn (array $i) => $i['category'] === 'women')),
-            'niche' => count(array_filter($items, fn (array $i) => $i['category'] === 'niche')),
-            'decant' => count(array_filter($items, fn (array $i) => $i['category'] === 'decant')),
-        ];
-
+        $counts = ['all' => count($items)];
+        $tabs = [];
         $bySku = [];
-
         foreach ($items as $item) {
+            foreach ($item['placements'] as $key => $placement) {
+                $tabs[$key] = $placement['label'];
+                $counts[$key] = ($counts[$key] ?? 0) + 1;
+            }
             $bySku[$item['sku']] = $item;
         }
 
@@ -148,6 +156,7 @@ class MaisonCatalogService
             'items' => $items,
             'bySku' => $bySku,
             'counts' => $counts,
+            'tabs' => $tabs,
         ];
     }
 
@@ -249,35 +258,22 @@ class MaisonCatalogService
     /**
      * Resolve category filter key and localized label from product categories.
      */
-    protected function resolveCategoryKey(object $product): array
+    protected function categoryPlacements(object $product): array
     {
-        $categories = $product->categories ?? collect();
-
-        foreach ($categories as $category) {
-            $slug = strtolower((string) ($category->slug ?? ''));
-            $id = (int) $category->id;
-
-            if ($id === 13 || str_contains($slug, 'chiet') || str_contains($slug, 'mini')) {
-                return ['key' => 'decant', 'label' => trans('shop::maison.categories.decant')];
+        $placements = [];
+        $root = core()->getCurrentChannel()?->root_category;
+        foreach ($product->categories->sortBy('id') as $category) {
+            if (! $category->status || ($root && ! $category->isDescendantOf($root))) {
+                continue;
             }
-
-            if ($id === 10 || preg_match('/(^|-)nam(-|$)/', $slug)) {
-                return ['key' => 'men', 'label' => trans('shop::maison.categories.men')];
-            }
-
-            if ($id === 11 || preg_match('/(^|-)nu(-|$)/', $slug)) {
-                return ['key' => 'women', 'label' => trans('shop::maison.categories.women')];
-            }
-
-            if ($id === 12 || str_contains($slug, 'unisex') || str_contains($slug, 'niche')) {
-                return ['key' => 'niche', 'label' => trans('shop::maison.categories.niche')];
-            }
+            $key = match ((int) $category->id) {
+                10 => 'men', 11 => 'women', 12 => 'niche', 13 => 'decant',
+                default => 'category-'.$category->id,
+            };
+            $placements[$key] = ['key' => $key, 'label' => $category->name];
         }
 
-        return [
-            'key' => 'niche',
-            'label' => trans('shop::maison.categories.curated'),
-        ];
+        return $placements ?: ['curated' => ['key' => 'curated', 'label' => trans('shop::maison.categories.curated')]];
     }
 
     /**

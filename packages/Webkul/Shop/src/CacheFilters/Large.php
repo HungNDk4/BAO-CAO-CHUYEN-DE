@@ -16,9 +16,6 @@ class Large
      */
     public function applyFilter($image)
     {
-        /**
-         * If the current url is product image
-         */
         if (Str::contains(url()->current(), '/product')) {
             $width = core()->getConfigData('catalog.products.cache_large_image.width') != ''
                 ? core()->getConfigData('catalog.products.cache_large_image.width')
@@ -28,16 +25,13 @@ class Large
                 ? core()->getConfigData('catalog.products.cache_large_image.height')
                 : 610;
 
-            return $image->cover((int) $width, (int) $height);
+            return $image->scaleDown((int) $width, (int) $height);
         } elseif (Str::contains(url()->current(), '/category')) {
             return $image->cover(165, 165);
         } elseif (Str::contains(url()->current(), '/attribute_option')) {
             return $image->cover(330, 330);
         }
 
-        /**
-         * Slider image dimensions
-         */
         return $image->cover(1280, 467);
     }
 }

@@ -58,7 +58,7 @@
 
     let catalog = editorialList;
 
-    if (bagisto && Array.isArray(bagisto.dbItems) && bagisto.dbItems.length > 0) {
+    if (bagisto && Array.isArray(bagisto.dbItems)) {
         const editorialBySku = Object.fromEntries(editorialList.map((item) => [item.sku, item]));
         catalog = bagisto.dbItems.map((dbItem) => {
             const ed = editorialBySku[dbItem.sku] || {};
@@ -72,14 +72,15 @@
                 price: dbItem.price > 0 ? Number(dbItem.price) : (ed.price || 0),
                 image: ed.transparent ? ed.image : (dbItem.image || ed.image || ''),
                 transparent: Boolean(ed.transparent),
-                category: dbItem.category || ed.category || 'niche',
+                category: dbItem.category,
+                categoryKeys: dbItem.categoryKeys,
                 categoryLabel: dbItem.categoryLabel || ed.categoryLabel || t('categories', 'curated', 'Tuyển chọn'),
                 brand: ed.brand || dbItem.brand || 'MAISON P&H',
                 concentration: ed.concentration || dbItem.concentration || '',
                 volume: ed.volume || dbItem.volume || '',
                 fragranceFamily: dbItem.fragranceFamily || '',
                 hoverNote: ed.hoverNote || dbItem.shortDescription || t('shell', 'defaultHoverNote', 'Tuyển chọn chính hãng tại Maison P&H.'),
-                moods: ed.moods || [],
+                moods: dbItem.moods || [],
                 notes: (searchLocale !== 'vi' && dbItem.notes && (dbItem.notes.top || dbItem.notes.heart || dbItem.notes.base))
                     ? dbItem.notes
                     : ((ed.notes && (ed.notes.top || ed.notes.heart || ed.notes.base))
@@ -620,9 +621,24 @@
 
         const menuBtn = document.getElementById('mobile-menu-btn');
         const navLinks = document.getElementById('nav-links');
-        menuBtn?.addEventListener('click', () => {
-            navLinks?.classList.toggle('mobile-open');
+        function setMenuOpen(open) {
+            navLinks?.classList.toggle('mobile-open', open);
+            menuBtn?.setAttribute('aria-expanded', String(open));
+        }
+        menuBtn?.addEventListener('click', () => setMenuOpen(menuBtn.getAttribute('aria-expanded') !== 'true'));
+        navLinks?.addEventListener('click', event => {
+            if (event.target.closest('a')) setMenuOpen(false);
         });
+        document.addEventListener('click', event => {
+            if (!navLinks?.contains(event.target) && !menuBtn?.contains(event.target)) setMenuOpen(false);
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && menuBtn?.getAttribute('aria-expanded') === 'true') {
+                setMenuOpen(false);
+                menuBtn.focus();
+            }
+        });
+        window.matchMedia('(max-width: 980px)').addEventListener('change', () => setMenuOpen(false));
 
         document.querySelectorAll('[data-user-menu]').forEach((wrap) => {
             const toggle = wrap.querySelector('[data-user-menu-toggle]');

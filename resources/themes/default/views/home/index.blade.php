@@ -1,3 +1,83 @@
+@if (! empty($preview))
+    @php
+        $channel = core()->getCurrentChannel();
+    @endphp
+
+    @push ('meta')
+        <meta name="title" content="{{ $channel->home_seo['meta_title'] ?? '' }}" />
+        <meta name="description" content="{{ $channel->home_seo['meta_description'] ?? '' }}" />
+        <meta name="keywords" content="{{ $channel->home_seo['meta_keywords'] ?? '' }}" />
+    @endPush
+
+    @push('scripts')
+        @if (! empty($categories))
+            <script>
+                localStorage.setItem('categories', JSON.stringify(@json($categories)));
+            </script>
+        @endif
+    @endpush
+
+    <x-shop::layouts>
+        <x-slot:title>
+            {{ $channel->home_seo['meta_title'] ?? '' }}
+        </x-slot>
+
+        @foreach ($sections as $section)
+            @php
+                $data = $section->options;
+                $marks = ! $section->getTypeInstance()?->rendersInLayout();
+            @endphp
+
+            @if ($marks)
+                <div
+                    data-section-id="{{ $section->id }}"
+                    data-section-name="{{ $section->name }}"
+                >
+            @endif
+
+            @switch ($section->type)
+                @case (\Webkul\Theme\Enums\SectionTypeEnum::IMAGE_CAROUSEL->value)
+                    <x-shop::carousel
+                        :options="$section->getTypeInstance()?->sanitize((array) $data) ?? $data"
+                        aria-label="{{ trans('shop::app.home.index.image-carousel') }}"
+                    />
+                    @break
+                @case (\Webkul\Theme\Enums\SectionTypeEnum::STATIC_CONTENT->value)
+                    @if (! empty($data['css']))
+                        @push ('styles')
+                            <style>{!! $data['css'] !!}</style>
+                        @endpush
+                    @endif
+                    @if (! empty($data['html']))
+                        {!! $data['html'] !!}
+                    @endif
+                    @break
+                @case (\Webkul\Theme\Enums\SectionTypeEnum::CATEGORY_CAROUSEL->value)
+                    <x-shop::categories.carousel
+                        :title="$data['title'] ?? ''"
+                        :src="route('shop.api.categories.index', $data['filters'] ?? [])"
+                        :navigation-link="route('shop.home.index')"
+                        aria-label="{{ trans('shop::app.home.index.categories-carousel') }}"
+                    />
+                    @break
+                @case (\Webkul\Theme\Enums\SectionTypeEnum::PRODUCT_CAROUSEL->value)
+                    <x-shop::products.carousel
+                        :title="$data['title'] ?? ''"
+                        :src="route('shop.api.products.index', $data['filters'] ?? [])"
+                        :navigation-link="route('shop.search.index', $data['filters'] ?? [])"
+                        aria-label="{{ trans('shop::app.home.index.product-carousel') }}"
+                    />
+                    @break
+            @endswitch
+
+            @if ($marks)
+                </div>
+            @endif
+        @endforeach
+
+        @include('shop::home.preview-bridge')
+    </x-shop::layouts>
+@else
 @inject ('productRepository', 'Webkul\Product\Repositories\ProductRepository')
 
 @php
@@ -44,8 +124,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/ocean/ocean-story.css') }}?v=33">
-    <script defer src="{{ asset('themes/shop/default/maison/ocean/ocean-story.js') }}?v=33"></script>
+    <link rel="stylesheet" href="{{ asset('themes/shop/default/maison/ocean/ocean-story.css') }}?v=mobile3">
+    <script defer src="{{ asset('themes/shop/default/maison/ocean/ocean-story.js') }}?v=mobile3"></script>
     <script defer src="{{ asset('themes/shop/default/maison/ocean/ocean-audio.js') }}?v=3"></script>
 </head>
 <body class="guided-ocean" data-ocean-depth="0">
@@ -207,3 +287,4 @@
     </main>
 </body>
 </html>
+@endif

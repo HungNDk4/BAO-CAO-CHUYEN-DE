@@ -1,8 +1,17 @@
 <?php
 
 use App\Services\SepayPaymentService;
+use Webkul\Customer\Models\Customer;
+use Webkul\Faker\Helpers\Product;
+use Webkul\Sales\Models\Invoice;
+use Webkul\Sales\Models\Order;
+use Webkul\Sales\Models\OrderAddress;
+use Webkul\Sales\Models\OrderItem;
+use Webkul\Sales\Models\OrderPayment;
+use Webkul\Sales\Models\OrderTransaction;
 use Webkul\Sales\Repositories\InvoiceRepository;
 use Webkul\Sales\Repositories\OrderTransactionRepository;
+use Webkul\Shop\Mail\Order\InvoicedNotification;
 
 it('rejects sepay webhook requests without a valid apikey', function () {
     config()->set('perfume_payment.sepay.api_token', 'secret-sepay-token');
@@ -138,4 +147,89 @@ it('signs gateway fields in exact sepay official sdk order', function () {
 it('renders the english order tracking route', function () {
     $this->get(route('shop.order_tracking.index'))
         ->assertOk();
+});
+
+it('creates only one invoice and one transaction with pdf email attachment when sepay callback is sent twice', function () {
+    config()->set('perfume_payment.sepay.gateway.secret_key', 'spsk_idempotent_secret');
+    config()->set('perfume_payment.sepay.gateway.ipn_secret_key', '');
+
+    $product = (new Product)->getSimpleProductFactory()->create();
+    $customer = Customer::factory()->create();
+
+    $order = Order::factory()->create([
+        'customer_id' => $customer->id,
+        'customer_email' => $customer->email,
+        'customer_first_name' => $customer->first_name,
+        'customer_last_name' => $customer->last_name,
+        'status' => Order::STATUS_PENDING,
+        'grand_total' => 2500000,
+        'base_grand_total' => 2500000,
+        'sub_total' => 2500000,
+        'base_sub_total' => 2500000,
+        'order_currency_code' => 'VND',
+        'base_currency_code' => 'VND',
+    ]);
+
+    OrderItem::factory()->create([
+        'order_id' => $order->id,
+        'product_id' => $product->id,
+        'sku' => $product->sku,
+        'name' => $product->name,
+        'type' => $product->type,
+        'qty_ordered' => 1,
+        'qty_invoiced' => 0,
+        'price' => 2500000,
+        'base_price' => 2500000,
+        'total' => 2500000,
+        'base_total' => 2500000,
+    ]);
+
+    OrderPayment::factory()->create([
+        'order_id' => $order->id,
+        'method' => 'moneytransfer',
+        'method_title' => 'SePay Bank Transfer',
+    ]);
+
+    OrderAddress::factory()->create([
+        'order_id' => $order->id,
+        'address_type' => OrderAddress::ADDRESS_TYPE_BILLING,
+        'customer_id' => $customer->id,
+        'email' => $customer->email,
+    ]);
+
+    $payload = [
+        'notification_type' => 'ORDER_PAID',
+        'order' => [
+            'order_status' => 'CAPTURED',
+            'order_amount' => '2500000.00',
+            'order_invoice_number' => 'DH'.$order->increment_id,
+        ],
+        'transaction' => [
+            'transaction_id' => 'SEPAY_DUP_'.$order->increment_id,
+            'transaction_status' => 'APPROVED',
+        ],
+    ];
+
+    $this->withHeader('X-Secret-Key', 'spsk_idempotent_secret')
+        ->postJson(route('shop.webhooks.sepay'), $payload)
+        ->assertOk()
+        ->assertJsonPath('status', 'processed');
+
+    $this->withHeader('X-Secret-Key', 'spsk_idempotent_secret')
+        ->postJson(route('shop.webhooks.sepay'), $payload)
+        ->assertOk()
+        ->assertJsonPath('status', 'already_processed');
+
+    $invoices = Invoice::where('order_id', $order->id)->get();
+    $transactions = OrderTransaction::where('order_id', $order->id)->get();
+
+    expect($invoices)->toHaveCount(1)
+        ->and($transactions)->toHaveCount(1);
+
+    $mailable = new InvoicedNotification($invoices->first());
+    $attachments = $mailable->attachments();
+
+    expect($attachments)->toHaveCount(1)
+        ->and($attachments[0]->as)->toBe('invoice-'.$invoices->first()->id.'.pdf')
+        ->and($attachments[0]->mime)->toBe('application/pdf');
 });

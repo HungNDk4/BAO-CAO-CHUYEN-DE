@@ -20,7 +20,107 @@
     const clearMoodBtn = document.getElementById('clear-mood');
 
     let currentCategory = 'all';
-    let currentMood = '';
+    const guide = document.querySelector('.scent-guide');
+    const steps = [...document.querySelectorAll('[data-scent-step]')];
+    const choices = {};
+    let stepIndex = 0;
+    const normalize = value => value.toLocaleLowerCase().trim();
+    const profiles = [
+        [/citrus|cam chanh|marine|biển|tươi mát/i, ['spring','summer','work','outing','cool','daily','travel','bright','serene']],
+        [/floral|hoa|trái cây/i, ['spring','summer','work','outing','balanced','dating','daily','gentle','elegant']],
+        [/wood|gỗ/i, ['autumn','winter','work','evening','warm','formal','dating','elegant','serene','mysterious']],
+        [/oriental|phương đông|vani|khói|hổ phách/i, ['autumn','winter','evening','outing','warm','party','dating','alluring','mysterious']]
+    ];
+    const productFacets = new Map(catalog.map(product => {
+        const family = [product.fragranceFamily,...(product.moods || [])].join(' ');
+        const notes = Object.values(product.notes || {}).flatMap(row => String(row).split(/[·,;]/)).map(normalize).filter(Boolean);
+        return [product.sku, {tags: profiles.filter(([pattern]) => pattern.test(family)).flatMap(([,tags])=>tags), notes}];
+    }));
+    const rememberMood = document.getElementById('remember-mood');
+    const preferenceKey = 'maison-scent-preference-v1';
+
+    function matchesChoice(product, key, value) {
+        return !value || product[key === 'note' ? 'notes' : 'tags'].includes(value);
+    }
+
+    function savePreference() {
+        try {
+            if (rememberMood.checked) localStorage.setItem(preferenceKey, JSON.stringify({ facets: choices }));
+            else localStorage.removeItem(preferenceKey);
+        } catch {}
+    }
+
+    function showStep(focus = true) {
+        const done = guide.querySelector('[data-scent-done]');
+        steps.forEach((step, index) => { step.hidden = index !== stepIndex; });
+        done.hidden = stepIndex !== steps.length;
+        const step = steps[stepIndex];
+        if (step) {
+            const key = step.dataset.scentStep;
+            const candidates = [...productFacets.values()].filter(product => steps.slice(0, stepIndex).every(previous => {
+                const facet = previous.dataset.scentStep;
+                return matchesChoice(product, facet, choices[facet]);
+            }));
+            if (key === 'note') {
+                const notes = [...new Set(candidates.flatMap(product => product.notes))].sort((a,b) => a.localeCompare(b, searchLocale));
+                step.querySelector('.mood-list').replaceChildren(...notes.map(note => {
+                    const button = document.createElement('button');
+                    button.type = 'button';
+                    button.dataset.choice = note;
+                    button.append(document.createElement('span'));
+                    button.firstChild.textContent = note;
+                    return button;
+                }));
+            }
+            step.querySelectorAll('[data-choice]').forEach(button => {
+                button.disabled = !candidates.some(product => matchesChoice(product, key, button.dataset.choice)) && !!button.dataset.choice;
+                button.setAttribute('aria-pressed', String(button.dataset.choice === choices[key]));
+            });
+        }
+        const labels = steps.flatMap(section => {
+            const value = choices[section.dataset.scentStep];
+            const match = [...section.querySelectorAll('[data-choice]')].find(button => button.dataset.choice === value);
+            return value ? [match?.textContent.trim() || value] : [];
+        });
+        const summary = labels.join(' · ');
+        guide.querySelector('[data-scent-summary]').textContent = summary || steps[0].querySelector('[data-choice=""]').textContent.replace('→', '').trim();
+        activeMoodPill.hidden = !summary;
+        activeMoodLabel.textContent = summary;
+        if (focus) (step || done).querySelector('h3').focus({ preventScroll: true });
+    }
+
+    if (guide) {
+        try {
+            const saved = JSON.parse(localStorage.getItem(preferenceKey));
+            if (saved?.facets) {
+                for (const step of steps) {
+                    const key = step.dataset.scentStep;
+                    const value = saved.facets[key];
+                    if (typeof value === 'string' && [...productFacets.values()].some(product => matchesChoice(product, key, value))) choices[key] = value;
+                }
+                rememberMood.checked = true;
+            }
+        } catch {}
+        showStep(false);
+        rememberMood.addEventListener('change', savePreference);
+        guide.addEventListener('click', event => {
+            const button = event.target.closest('button');
+            if (!button) return;
+            if (button.hasAttribute('data-back')) stepIndex--;
+            else if (button.hasAttribute('data-choice')) {
+                const key = steps[stepIndex].dataset.scentStep;
+                if (choices[key] !== button.dataset.choice) {
+                    steps.slice(stepIndex + 1).forEach(step => delete choices[step.dataset.scentStep]);
+                }
+                choices[key] = button.dataset.choice;
+                stepIndex++;
+                savePreference();
+                renderShelves();
+            } else return;
+            showStep();
+        });
+    }
+
     let filteredItems = [];
     let activeIndex = 0;
     let wheelCooldown = 0;
@@ -196,7 +296,7 @@
         article.dataset.sku = p.sku;
 
         const cutouts = window.MAISON_CUTOUTS || {};
-        const cutoutSrc = p.transparent ? p.image : (cutouts[p.sku] || '');
+        const cutoutSrc = ['PERFUME-0153','PERFUME-0102'].includes(p.sku) ? p.image : (cutouts[p.sku] || (p.transparent ? p.image : ''));
         const isCutout = Boolean(cutoutSrc);
         const imgSrc = cutoutSrc || p.image;
         const visualHTML = isCutout
@@ -231,11 +331,10 @@
         const term = (cabinetSearch?.value || '').trim().toLocaleLowerCase(searchLocale);
 
         filteredItems = catalog.filter((p) => {
-            const matchCat = currentCategory === 'all' || p.category === currentCategory;
-            const matchMood = !currentMood || (p.moods || []).includes(currentMood);
+            const matchCat = currentCategory === 'all' || (p.categoryKeys || [p.category]).includes(currentCategory);
             const hay = `${p.fullName} ${p.brand || ''} ${p.categoryLabel || ''} ${(p.moods || []).join(' ')} ${p.notes?.top || ''} ${p.notes?.heart || ''} ${p.notes?.base || ''}`.toLocaleLowerCase(searchLocale);
             const matchText = !term || hay.includes(term);
-            return matchCat && matchMood && matchText;
+            return matchCat && matchText && Object.entries(choices).every(([key, value]) => matchesChoice(productFacets.get(p.sku), key, value));
         });
 
         if (resultCount) {
@@ -332,25 +431,11 @@
 
     cabinetSearch?.addEventListener('input', renderShelves);
 
-    document.querySelectorAll('.mood-list button').forEach((btn) => {
-        btn.addEventListener('click', () => {
-            currentCategory = 'all';
-            document.querySelector('.tabs .active')?.classList.remove('active');
-            document.querySelector('.tabs [data-filter="all"]')?.classList.add('active');
-
-            currentMood = btn.dataset.mood;
-            if (activeMoodLabel && activeMoodPill) {
-                activeMoodLabel.textContent = btn.dataset.label;
-                activeMoodPill.hidden = false;
-            }
-            renderShelves();
-            document.getElementById('collection')?.scrollIntoView({ behavior: 'smooth' });
-        });
-    });
-
     clearMoodBtn?.addEventListener('click', () => {
-        currentMood = '';
-        if (activeMoodPill) activeMoodPill.hidden = true;
+        for (const key of Object.keys(choices)) delete choices[key];
+        stepIndex = 0;
+        savePreference();
+        showStep(false);
         renderShelves();
     });
 
