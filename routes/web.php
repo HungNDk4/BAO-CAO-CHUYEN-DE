@@ -1,7 +1,5 @@
 <?php
 
-use App\Http\Controllers\Shop\MaisonBookingController;
-use App\Http\Controllers\Shop\MaisonGiftController;
 use App\Http\Controllers\Shop\MaisonPageController;
 use Illuminate\Support\Facades\Route;
 use Webkul\Admin\Http\Controllers\Catalog\CategoryController;
@@ -20,9 +18,6 @@ Route::get('/maison-media/{path}', function (string $path) {
 
 Route::middleware(['shop'])->group(function () {
     Route::view('/bon-mua', 'shop::pages.season-coast')->name('shop.maison.seasons');
-    Route::get('/fragrance-gifts', [MaisonGiftController::class, 'finder'])->name('shop.maison.gift.finder');
-    Route::get('/gift-wrapping', [MaisonGiftController::class, 'edit'])->name('shop.maison.gift.edit');
-    Route::post('/gift-wrapping', [MaisonGiftController::class, 'save'])->name('shop.maison.gift.save');
     Route::get('/shop', function (CategoryRepository $categoryRepository) {
         $categories = CategoryTreeResource::collection(
             $categoryRepository->getVisibleCategoryTree(core()->getCurrentChannel()->root_category_id)
@@ -39,11 +34,6 @@ Route::middleware(['shop'])->group(function () {
         Route::get('/authenticity-returns', 'authenticity')->name('shop.maison.authenticity');
         Route::get('/fragrance-care', 'care')->name('shop.maison.care');
         Route::get('/faq', 'faq')->name('shop.maison.faq');
-        Route::get('/atelier-booking', [MaisonBookingController::class, 'contact'])->name('shop.maison.contact');
-        Route::post('/atelier-booking/manage', [MaisonBookingController::class, 'manage'])->middleware('throttle:10,1')->name('shop.maison.booking.manage');
-        Route::post('/atelier-booking', [MaisonBookingController::class, 'submit'])
-            ->middleware('throttle:10,1')
-            ->name('shop.maison.contact.submit');
     });
 
     Route::middleware(['customer'])->group(function () {
@@ -66,8 +56,3 @@ Route::middleware(['shop'])->group(function () {
 Route::post(config('app.admin_url').'/catalog/categories/{id}/replacement', [CategoryController::class, 'replaceCategory'])
     ->middleware('admin')->whereNumber('id')->name('admin.catalog.categories.replace');
 
-Route::prefix(config('app.admin_url').'/atelier')->middleware('admin')->controller(MaisonBookingController::class)->group(function () {
-    Route::get('/', 'agenda')->name('admin.maison.agenda');
-    Route::post('/slots', 'open')->name('admin.maison.open');
-    Route::post('/bookings/{id}', 'update')->whereNumber('id')->name('admin.maison.update');
-});

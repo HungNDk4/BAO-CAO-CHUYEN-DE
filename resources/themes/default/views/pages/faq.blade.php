@@ -54,15 +54,11 @@
                 <summary>{{ trans('shop::maison.pages.faq.q7') }}</summary>
                 <div class="mp-faq-answer">{{ trans('shop::maison.pages.faq.a7') }}</div>
             </details>
-            <details class="mp-faq-item" data-faq-cat="auth">
-                <summary>{{ trans('shop::maison.pages.faq.q8') }}</summary>
-                <div class="mp-faq-answer">{{ trans('shop::maison.pages.faq.a8') }}</div>
-            </details>
         </div>
 
         <div class="mp-cta-band">
             <p>{{ trans('shop::maison.pages.authenticity.cta-title') }}</p>
-            <a class="mp-btn-gold" href="{{ route('shop.maison.contact') }}">{{ trans('shop::maison.pages.authenticity.cta-btn') }} ↗</a>
+            <a class="mp-btn-gold" href="{{ route('shop.home.contact_us') }}">{{ trans('shop::app.home.contact.title') }} ↗</a>
         </div>
     </section>
 @endsection

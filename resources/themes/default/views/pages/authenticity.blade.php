@@ -81,7 +81,7 @@
 
         <div class="mp-cta-band">
             <p>{{ trans('shop::maison.pages.authenticity.cta-title') }}</p>
-            <a class="mp-btn-gold" href="{{ route('shop.maison.contact') }}">{{ trans('shop::maison.pages.authenticity.cta-btn') }} ↗</a>
+            <a class="mp-btn-gold" href="{{ route('shop.home.contact_us') }}">{{ trans('shop::app.home.contact.title') }} ↗</a>
         </div>
     </section>
 @endsection

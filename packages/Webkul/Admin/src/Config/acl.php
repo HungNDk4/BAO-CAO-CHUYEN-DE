@@ -34,11 +34,6 @@ return [
         'route' => 'admin.sales.orders.index',
         'sort' => 2,
     ], [
-        'key' => 'sales.atelier',
-        'name' => 'shop::atelier.title',
-        'route' => ['admin.maison.agenda', 'admin.maison.open', 'admin.maison.update'],
-        'sort' => 15,
-    ], [
         'key' => 'sales.orders',
         'name' => 'admin::app.acl.orders',
         'route' => [

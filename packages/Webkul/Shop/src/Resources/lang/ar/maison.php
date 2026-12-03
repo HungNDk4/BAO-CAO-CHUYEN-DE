@@ -416,7 +416,7 @@ return [
         'salon-south-desc' => 'A tranquil tasting space housing 100+ niche and couture fragrances, with tailored consultations for your signature style and occasion.',
         'salon-north-kicker' => 'NORTHERN SALON',
         'salon-north-title' => 'Hanoi',
-        'salon-north-desc' => 'Seasonal scent discovery room offering hand-wrapped gift boxing, handwritten cards, and bespoke gifting consultation.',
+        'salon-north-desc' => 'Discover the season’s fragrances at the Maison.',
         'salon-hours-label' => 'Hours:',
         'salon-contact-label' => 'Concierge:',
         'cta-lead' => 'Ready to find the fragrance that carries your name?',

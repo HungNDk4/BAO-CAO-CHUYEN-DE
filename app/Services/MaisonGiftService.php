@@ -8,7 +8,6 @@ use Carbon\Carbon;
 use Webkul\CartRule\Repositories\CartRuleCouponUsageRepository;
 use Webkul\CartRule\Repositories\CartRuleCustomerRepository;
 use Webkul\CartRule\Repositories\CartRuleRepository;
-use Webkul\Checkout\Repositories\CartRepository;
 use Webkul\Sales\Repositories\OrderCommentRepository;
 
 /**
@@ -235,15 +234,6 @@ class MaisonGiftService
      */
     public function attachGiftNoteToOrder(object $order): void
     {
-        $cart = $order->cart_id ? app(CartRepository::class)->find($order->cart_id) : null;
-        if ($cart?->maison_gift_wrap) {
-            $this->orderCommentRepository->create([
-                'order_id' => $order->id,
-                'comment' => trans('shop::atelier.fulfillment', ['message' => $cart->maison_gift_message ?? '—']),
-                'customer_notified' => 0,
-            ]);
-        }
-
         $subtotal = (float) ($order->sub_total ?? $order->grand_total ?? 0);
         $resolved = $this->resolveForAmount($subtotal);
 
