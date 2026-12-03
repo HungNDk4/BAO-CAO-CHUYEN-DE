@@ -55,4 +55,3 @@ Route::middleware(['shop'])->group(function () {
 });
 Route::post(config('app.admin_url').'/catalog/categories/{id}/replacement', [CategoryController::class, 'replaceCategory'])
     ->middleware('admin')->whereNumber('id')->name('admin.catalog.categories.replace');
-
