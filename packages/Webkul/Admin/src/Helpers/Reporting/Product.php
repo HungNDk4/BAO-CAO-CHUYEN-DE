@@ -176,6 +176,14 @@ class Product extends AbstractReporting
             ->leftJoin('product_channels', 'product_inventories.product_id', '=', 'product_channels.product_id')
             ->select('*', DB::raw('SUM(qty) as total_qty'))
             ->whereIn('channel_id', $this->channelIds)
+            ->whereExists(function ($query) {
+                $query->select(DB::raw(1))
+                    ->from('product_attribute_values')
+                    ->join('attributes', 'product_attribute_values.attribute_id', '=', 'attributes.id')
+                    ->whereColumn('product_attribute_values.product_id', 'product_inventories.product_id')
+                    ->where('attributes.code', 'status')
+                    ->where('product_attribute_values.boolean_value', 1);
+            })
             ->groupBy('product_inventories.product_id')
             ->orderBy('total_qty', 'ASC')
             ->limit($limit)
